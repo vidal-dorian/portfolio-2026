@@ -16,7 +16,8 @@ un grand écran courbé par projet, et la couleur de chaque image qui repeint la
 | `images/salle/` | Une image 3D par écran, en 1600 × 822. |
 | `images/` | Captures d'écran, montrées dans les pages détaillées. |
 | `outils/scenes.py` | Le script Blender qui calcule les images de la salle. Il ne sert pas au site. |
-| `_headers` | En-têtes HTTP de sécurité, lus par Cloudflare Pages. |
+| `_headers` | En-têtes HTTP de sécurité, lus par Cloudflare. |
+| `wrangler.jsonc`, `.assetsignore` | Configuration de la mise en ligne et fichiers exclus. |
 
 `design-system/salle.js` est la copie du moteur d'origine avec quelques ajouts, listés en tête du
 fichier. En cas de mise à jour du design system, ils sont à reporter.
@@ -79,10 +80,11 @@ Le site est statique. `_headers` impose une *Content-Security-Policy* qui n'auto
 fichiers du site : aucun script, style ou police externe, et rien en ligne dans le HTML. Toute
 ressource externe ajoutée plus tard (mesure d'audience, Web Analytics…) doit y être déclarée.
 
-## Mise en ligne sur Cloudflare Pages
+## Mise en ligne sur Cloudflare
 
-*Framework preset* : `None`, *Build command* : vide, *Build output directory* : `/`,
-*Production branch* : `master`. Chaque `git push` sur `master` republie le site.
+Le site est un Worker Cloudflare qui ne sert que des fichiers. Chaque `git push` sur `master` le
+republie, et chaque branche reçoit une adresse d'aperçu. `wrangler.jsonc` contient la
+configuration ; `.assetsignore` liste ce qui ne doit pas être mis en ligne (`.git`, `outils/`…).
 
 ## Crédits
 

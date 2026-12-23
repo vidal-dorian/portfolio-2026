@@ -1,5 +1,5 @@
-# En-têtes HTTP de sécurité, appliqués par Cloudflare Pages à toutes les réponses.
-# Documentation : https://developers.cloudflare.com/pages/configuration/headers/
+# En-têtes HTTP de sécurité, appliqués par Cloudflare à toutes les réponses.
+# Documentation : https://developers.cloudflare.com/workers/static-assets/headers/
 #
 # Content-Security-Policy : le navigateur refuse tout ce qui n'est pas listé.
 #   - scripts et images : uniquement ceux du site (plus data: pour le favicon)

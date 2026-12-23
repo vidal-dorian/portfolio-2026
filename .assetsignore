@@ -1,0 +1,10 @@
+# Fichiers du dépôt qui ne font pas partie du site (même syntaxe que .gitignore)
+.git
+.gitignore
+.assetsignore
+.claude
+.wrangler
+node_modules
+README.md
+outils
+wrangler.jsonc
