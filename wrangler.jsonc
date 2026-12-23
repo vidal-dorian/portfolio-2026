@@ -1,0 +1,10 @@
+{
+  // Reprend la configuration que Cloudflare générait à chaque déploiement.
+  // Les fichiers à ne pas mettre en ligne sont listés dans .assetsignore.
+  "name": "portfolio-2026",
+  "compatibility_date": "2026-10-06",
+  "observability": { "enabled": true },
+  "assets": { "directory": "." },
+  // Aperçu de chaque branche : le bloc est obligatoire, même vide.
+  "previews": {}
+}

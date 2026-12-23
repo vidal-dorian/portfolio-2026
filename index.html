@@ -1,694 +1,385 @@
 <!DOCTYPE html>
 <html lang="fr">
 <!--
-    Portfolio de Dorian Vidal : une seule page, sans build ni dépendance.
+    Portfolio de Dorian Vidal, avec le design system « Salle de projection ». Aucun build.
 
-    Ordre du fichier : barre fixe, le défilé (une diapositive de présentation puis une par
-    projet), la page « À propos » (à propos, stack, contact), puis une page par projet. Les
-    pages sont des <dialog> plein écran.
+    Ordre du fichier : la galerie (un <article> par écran, que site.js donne au moteur 3D),
+    le contact, la page « À propos », puis une page détaillée par projet (des <dialog>).
     Mode d'emploi (modifier un texte, ajouter un projet, déployer) : voir README.md.
 -->
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dorian Vidal — Développeur logiciel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dorian Vidal, développeur logiciel</title>
     <meta name="description" content="Portfolio de Dorian Vidal, étudiant en BUT Informatique à Rodez : API REST en C#, PHP, Java et Python. Disponible pour un stage ou une alternance.">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23dc2a0c'/><text x='50' y='70' font-size='56' font-weight='900' font-family='sans-serif' text-anchor='middle' fill='%23f8f8f8'>DV</text></svg>">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <meta name="theme-color" content="#050607">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23050607'/><path d='M14 14Q50 26 88 30V70Q50 74 14 86Z' fill='%23d8ff3e'/></svg>">
+    <link rel="preload" href="design-system/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="design-system/tokens.css">
+    <link rel="stylesheet" href="design-system/salle.css">
+    <link rel="stylesheet" href="site.css">
+    <script src="vendor/three.min.js" defer></script>
+    <script src="design-system/salle.js" defer></script>
+    <script src="site.js" defer></script>
 </head>
 <body>
-    <!-- Flèche réutilisée partout avec <use href="#i-arrow"> -->
-    <svg class="sprite" aria-hidden="true">
-        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M2 12h20M14 4l8 8-8 8"/></symbol>
-    </svg>
-
-    <header class="bar">
-        <a class="logo" href="#accueil">Dorian<span>.</span>Vidal</a>
-        <p class="status">Disponible (stage / alternance)</p>
-        <p class="place">Rodez, France<span class="clock"></span></p>
-        <nav aria-label="Pages">
-            <a href="#a-propos">À propos</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
-
-    <!-- ==================== LE DÉFILÉ ==================== -->
-    <!-- L'accueil est un défilé plein écran : une diapositive de présentation, puis une par
-         projet. Sur grand écran il est horizontal (on glisse, ou molette, clavier, points en
-         bas à gauche) ; sur téléphone et tablette à la verticale il descend, comme une page
-         ordinaire, et les points passent sur le bord droit. -->
     <main>
-        <div class="deck" id="projets">
-            <!-- Diapositive 00 : présentation -->
-            <section class="slide hero" id="accueil">
-                <h1 class="sr">Dorian Vidal, développeur logiciel</h1>
-                <p class="hero-title" aria-hidden="true">Développeur <span class="swap">logiciel</span></p>
-                <div class="hero-side">
-                    <p class="hero-lead">
-                        Passionné par le développement logiciel et les nouvelles technologies.
-                        Actuellement en 3<sup>e</sup> année de BUT Informatique, je construis des solutions
-                        élégantes et efficaces.
+        <!-- ==================== LA GALERIE ==================== -->
+        <!-- site.js lit ces articles puis les remplace par la scène 3D. Sans JavaScript, ils
+             restent affichés tels quels. -->
+        <section id="projets" class="repli" aria-label="Projets">
+            <article data-principal>
+                <img src="images/salle/rodez.webp" alt="Une ville sur sa butte au lever du jour, dominée par une cathédrale de grès rose" width="1600" height="822">
+                <p class="date">Rodez, France</p>
+                <h1>Développeur logiciel</h1>
+                <p class="texte">Je suis en troisième année de BUT Informatique à l'IUT de Rodez. Je fais des API, des applications web et des logiciels de bureau.</p>
+                <p class="technique">Disponible en stage ou en alternance</p>
+                <a href="#a-propos">À propos</a>
+            </article>
+            <article>
+                <img src="images/salle/api-itop.webp" alt="Une allée de serveurs éclairée en bleu" width="1600" height="822" loading="lazy">
+                <p class="date">Avril à août 2026</p>
+                <h2>API iTop</h2>
+                <p class="texte">Une API REST interne, faite en stage. Les applications de l'entreprise s'en servent pour tenir à jour l'inventaire informatique dans iTop.</p>
+                <p class="suite">Serveurs, bases de données, applications web, instances logicielles : chaque élément du parc a son modèle. L'API traduit les demandes en requêtes OQL et les envoie à iTop.</p>
+                <p class="technique">C#, ASP.NET Core, OQL</p>
+                <a href="#api-itop">Lire le détail</a>
+            </article>
+            <article>
+                <img src="images/salle/synchro-itop.webp" alt="Six tuyaux orange et blancs qui se rejoignent dans un seul" width="1600" height="822" loading="lazy">
+                <p class="date">Avril à août 2026</p>
+                <h2>Synchro iTop</h2>
+                <p class="texte">Les données fournisseurs et clients arrivent toutes seules dans iTop. Avant ce projet de stage, elles étaient saisies à la main.</p>
+                <p class="suite">Le collecteur interroge des API externes, range les données au format d'iTop et les réconcilie. La première version échouait en silence ; celle-ci dit ce qui ne va pas.</p>
+                <p class="technique">PHP, OAuth2, ETL</p>
+                <a href="#synchro-itop">Lire le détail</a>
+            </article>
+            <article>
+                <img src="images/salle/revisst.webp" alt="Un mur vert de cases reliées, avec un cône, un extincteur et une croix en relief" width="1600" height="822" loading="lazy">
+                <p class="date">2025</p>
+                <h2>ReviSST</h2>
+                <p class="texte">Une application de bureau pour réviser le secourisme au travail. On replace les pictogrammes dans la grille, contre la montre.</p>
+                <p class="suite">Elle s'adresse aux Sauveteurs Secouristes du Travail. Chaque personne a son profil et ses scores, mode de jeu par mode de jeu.</p>
+                <p class="technique">Java, JavaFX, JSON</p>
+                <a href="#revisst">Lire le détail</a>
+            </article>
+            <article>
+                <img src="images/salle/wemember.webp" alt="Un ballon de rugby sur la pelouse, devant les poteaux" width="1600" height="822" loading="lazy">
+                <p class="date">2025</p>
+                <h2>Wemember</h2>
+                <p class="texte">Un site pour gérer une association, montré ici avec un club de rugby. Les membres s'inscrivent et déposent leurs documents.</p>
+                <p class="suite">Chaque rôle voit ce qui le concerne. L'administration suit le club depuis un tableau de bord et exporte les données en PDF.</p>
+                <p class="technique">PHP, MySQL, Bootstrap</p>
+                <a href="#wemember">Lire le détail</a>
+            </article>
+            <article>
+                <img src="images/salle/livreo.webp" alt="Une maquette de ville blanche traversée par une tournée rouge" width="1600" height="822" loading="lazy">
+                <p class="date">2026, en cours</p>
+                <h2>Livreo</h2>
+                <p class="texte">La gestion de tournées de livraison, en équipe. L'atelier prépare les colis sur PC, le chauffeur suit sa tournée sur Android.</p>
+                <p class="suite">L'application du chauffeur affiche les colis et les points de livraison sur une carte, même hors ligne. Prochaine étape : calculer la meilleure boucle de livraison.</p>
+                <p class="technique">Java 21, Spring Boot, Android, Docker</p>
+                <a href="#livreo">Lire le détail</a>
+            </article>
+            <article>
+                <img src="images/salle/watchd.webp" alt="Des rangées de fauteuils de cinéma rouges" width="1600" height="822" loading="lazy">
+                <p class="date">Septembre 2026</p>
+                <h2>Watchd</h2>
+                <p class="texte">Ma collection de films et de séries. Je cherche un titre, je l'ajoute, je note ce que j'ai vu et ce qu'il me reste à voir.</p>
+                <p class="suite">La recherche passe par l'API TMDB et répond pendant la frappe. Les films d'une même saga se regroupent, et les séries se suivent saison par saison.</p>
+                <p class="technique">PHP, SQLite, API TMDB</p>
+                <a href="#watchd">Lire le détail</a>
+            </article>
+            <article>
+                <img src="images/salle/gestionprojet.webp" alt="Des barres de planning en relief sur un sol vert" width="1600" height="822" loading="lazy">
+                <p class="date">Août à octobre 2026</p>
+                <h2>GestionProjet-IUT</h2>
+                <p class="texte">Un outil de suivi de projet pour les équipes étudiantes. Chacun saisit ses heures, les sprints viennent de GitHub.</p>
+                <p class="suite">Le burndown et le diagramme de Gantt se mettent à jour avec les issues. L'outil rédige aussi les comptes-rendus Scrum en Word et exporte les heures en Excel.</p>
+                <p class="technique">Python, FastAPI, React, TypeScript</p>
+                <a href="#gestionprojet">Lire le détail</a>
+            </article>
+        </section>
+
+        <!-- ==================== CONTACT ==================== -->
+        <section id="contact" class="sp-contact" aria-labelledby="t-contact">
+            <div>
+                <h2 id="t-contact">Je cherche une alternance. <span>Écrivez-moi.</span></h2>
+                <div class="sp-ligne">
+                    <p class="adresses">
+                        <a class="mail" href="mailto:dorian.vidal@iut-rodez.fr">dorian.vidal@iut-rodez.fr</a>
+                        <a href="https://www.linkedin.com/in/dorian-vidal-08867138a/" target="_blank" rel="noopener">LinkedIn</a>
+                        <a href="https://github.com/vidal-dorian" target="_blank" rel="noopener">GitHub</a>
                     </p>
-                    <p class="actions">
-                        <a class="btn light" href="#s-api-itop">Voir mes 7 projets<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                        <a class="btn light ghost" href="#contact">Me contacter</a>
-                    </p>
-                    <p class="links">
-                        <a class="link" href="#s-api-itop">Stage<sup>[ 2 ]</sup><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                        <a class="link" href="#s-revisst">SAE<sup>[ 3 ]</sup><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                        <a class="link" href="#s-watchd">Perso<sup>[ 2 ]</sup><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                    </p>
+                    <button type="button" class="sp-btn copier" aria-live="polite">Copier l'adresse</button>
                 </div>
-
-                <!-- Tirages de travers : ils se redressent au survol et ouvrent la page du projet -->
-                <div class="prints">
-                    <a class="print" href="#revisst">
-                        <img src="images/GrilleRevisst.webp" alt="" width="1276" height="850">
-                        <span>03 — ReviSST</span>
-                    </a>
-                    <a class="print" href="#wemember">
-                        <img src="images/AccueilWemember.png" alt="" width="1905" height="912">
-                        <span>04 — Wemember</span>
-                    </a>
-                    <a class="print" href="#watchd">
-                        <img src="images/Watchd.jpg" alt="" width="800" height="600">
-                        <span>06 — Watchd</span>
-                    </a>
-                    <a class="print" href="#gestionprojet">
-                        <img src="images/GestionProjetDashboard.png" alt="" width="1440" height="900">
-                        <span>07 — GestionProjet-IUT</span>
-                    </a>
-                </div>
-
-                <!-- Invitation à défiler : affichée seulement quand le défilé est vertical -->
-                <p class="hint" aria-hidden="true">Défiler<svg class="i"><use href="#i-arrow"/></svg></p>
-            </section>
-
-            <!-- Une diapositive par projet. La scène (stage ink / stage red) donne sa couleur à
-                 tout l'écran ; le titre géant la traverse. Toute la diapositive est un lien vers
-                 la page du projet (les <dialog> en bas du fichier). -->
-                <a class="slide sheet" id="s-api-itop" href="#api-itop">
-                    <div class="sheet-head">
-                        <p class="tag">01 / 07 — Stage — Avril – août 2026</p>
-                        <h3>API iTop</h3>
-                        <p class="sheet-desc">Une API REST interne qui fait communiquer les applications de l'entreprise avec iTop pour mettre à jour la CMDB.</p>
-                        <ul class="chips"><li>C#</li><li>ASP.NET Core</li><li>OQL</li></ul>
-                        <span class="btn light">Voir le projet<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-                    </div>
-                    <div class="stage ink" data-label="Schéma du projet">
-                        <div class="flow">
-                            <div class="node"><small>Source</small><b>Applications internes</b></div>
-                            <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                            <div class="node hot"><small>API REST</small><b>C# / ASP.NET Core</b></div>
-                            <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                            <div class="node"><small>ITSM / CMDB</small><b>iTop</b></div>
-                        </div>
-                    </div>
-                </a>
-
-                <a class="slide sheet" id="s-synchro-itop" href="#synchro-itop">
-                    <div class="sheet-head">
-                        <p class="tag">02 / 07 — Stage — Avril – août 2026</p>
-                        <h3>Synchro iTop</h3>
-                        <p class="sheet-desc">La synchronisation automatique de données fournisseurs et clients vers le CMDB iTop, à la place d'une saisie manuelle.</p>
-                        <ul class="chips"><li>PHP</li><li>OAuth2</li><li>ETL</li></ul>
-                        <span class="btn light">Voir le projet<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-                    </div>
-                    <div class="stage red" data-label="Schéma du projet">
-                        <div class="flow">
-                            <div class="node"><small>Sources</small><b>API externes</b></div>
-                            <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                            <div class="node hot"><small>Collecte</small><b>Collector PHP</b></div>
-                            <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                            <div class="node"><small>Export</small><b>CSV</b></div>
-                            <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                            <div class="node"><small>ITSM / CMDB</small><b>iTop</b></div>
-                        </div>
-                    </div>
-                </a>
-
-                <a class="slide sheet" id="s-revisst" href="#revisst">
-                    <div class="sheet-head">
-                        <p class="tag">03 / 07 — SAE — 2025</p>
-                        <h3>ReviSST</h3>
-                        <p class="sheet-desc">Une application desktop pour réviser les situations et les pictogrammes des Sauveteurs Secouristes du Travail.</p>
-                        <ul class="chips"><li>Java</li><li>JavaFX</li><li>JSON</li></ul>
-                        <span class="btn light">Voir le projet<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-                    </div>
-                    <div class="stage ink" data-label="Viewport — 1276 × 850">
-                        <img class="shot" src="images/GrilleRevisst.webp" alt="Écran « Grille » de l'application ReviSST" width="1276" height="850">
-                    </div>
-                </a>
-
-                <a class="slide sheet" id="s-wemember" href="#wemember">
-                    <div class="sheet-head">
-                        <p class="tag">04 / 07 — SAE — 2025</p>
-                        <h3>Wemember</h3>
-                        <p class="sheet-desc">Une plateforme web pour gérer une association : authentification, rôles, documents et tableau de bord.</p>
-                        <ul class="chips"><li>PHP</li><li>MySQL</li><li>Bootstrap</li></ul>
-                        <span class="btn light">Voir le projet<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-                    </div>
-                    <div class="stage red" data-label="Viewport — 1905 × 912">
-                        <img class="shot" src="images/AccueilWemember.png" alt="Page d'accueil de Wemember" width="1905" height="912">
-                    </div>
-                </a>
-
-                <a class="slide sheet" id="s-livreo" href="#livreo">
-                    <div class="sheet-head">
-                        <p class="tag">05 / 07 — SAE en cours — 2026</p>
-                        <h3>Livreo</h3>
-                        <p class="sheet-desc">La gestion de tournées de livraison : une interface Atelier sur PC, une API et une application Android pour les chauffeurs.</p>
-                        <ul class="chips"><li>Java 21</li><li>Spring Boot</li><li>Android</li><li>Docker</li></ul>
-                        <span class="btn light">Voir le projet<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-                    </div>
-                    <div class="stage ink" data-label="Schéma du projet">
-                        <div class="flow">
-                            <div class="node"><small>Sur PC</small><b>Interface Atelier</b></div>
-                            <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                            <div class="node hot"><small>API</small><b>Spring Boot</b></div>
-                            <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                            <div class="node"><small>Chauffeurs</small><b>Application Android</b></div>
-                        </div>
-                    </div>
-                </a>
-
-                <a class="slide sheet" id="s-watchd" href="#watchd">
-                    <div class="sheet-head">
-                        <p class="tag">06 / 07 — Perso — Septembre 2026</p>
-                        <h3>Watchd</h3>
-                        <p class="sheet-desc">Une application web pour gérer sa collection de films et de séries, branchée sur l'API TMDB.</p>
-                        <ul class="chips"><li>PHP</li><li>SQLite</li><li>API TMDB</li></ul>
-                        <span class="btn light">Voir le projet<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-                    </div>
-                    <div class="stage red" data-label="Viewport — 800 × 600">
-                        <img class="shot" src="images/Watchd.jpg" alt="Collection Watchd : grille d'affiches avec recherche et filtres" width="800" height="600">
-                    </div>
-                </a>
-
-                <a class="slide sheet" id="s-gestionprojet" href="#gestionprojet">
-                    <div class="sheet-head">
-                        <p class="tag">07 / 07 — Perso — Août – octobre 2026</p>
-                        <h3>GestionProjet-IUT</h3>
-                        <p class="sheet-desc">Un outil web de suivi de projet agile : heures de travail, sprints GitHub, burndown et diagramme de Gantt.</p>
-                        <ul class="chips"><li>Python</li><li>FastAPI</li><li>React</li><li>TypeScript</li></ul>
-                        <span class="btn light">Voir le projet<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-                    </div>
-                    <div class="stage ink" data-label="Viewport — 1440 × 900">
-                        <img class="shot" src="images/GestionProjetDashboard.png" alt="Dashboard de GestionProjet-IUT : heures par contributeur, par user story et par catégorie" width="1440" height="900">
-                    </div>
-                </a>
-        </div>
-
-        <!-- Bas de l'écran : un point par diapositive (dans le même ordre) à gauche, les liens
-             directs à droite -->
-        <nav class="dots" aria-label="Diapositives">
-            <a href="#accueil" aria-label="Présentation"></a>
-            <a href="#s-api-itop" aria-label="01 — API iTop"></a>
-            <a href="#s-synchro-itop" aria-label="02 — Synchro iTop"></a>
-            <a href="#s-revisst" aria-label="03 — ReviSST"></a>
-            <a href="#s-wemember" aria-label="04 — Wemember"></a>
-            <a href="#s-livreo" aria-label="05 — Livreo"></a>
-            <a href="#s-watchd" aria-label="06 — Watchd"></a>
-            <a href="#s-gestionprojet" aria-label="07 — GestionProjet-IUT"></a>
-        </nav>
-        <p class="socials">
-            <a href="https://www.linkedin.com/in/dorian-vidal-08867138a/" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://github.com/vidal-dorian" target="_blank" rel="noopener">GitHub</a>
-            <a href="mailto:dorian.vidal@iut-rodez.fr">Email</a>
-        </p>
+            </div>
+        </section>
     </main>
 
-    <!-- ==================== À PROPOS, STACK, CONTACT ==================== -->
-    <!-- Une page <dialog> comme celles des projets, ouverte par #a-propos, #competences ou
-         #contact (script.js ouvre la page qui contient l'ancre, puis fait défiler jusqu'à elle). -->
-    <dialog class="work about" id="a-propos" aria-labelledby="t-a-propos">
-        <nav class="work-bar" aria-label="Navigation de la page">
-            <a class="btn light ghost small" href="#projets"><svg class="i back" aria-hidden="true"><use href="#i-arrow"/></svg>Retour</a>
-            <p>Dorian Vidal</p>
-            <a class="btn light small" href="#contact">Contact<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <!-- ==================== À PROPOS ==================== -->
+    <dialog class="page" id="a-propos" aria-labelledby="t-a-propos">
+        <nav class="barre" aria-label="Navigation de la page">
+            <a class="sp-marque" href="#projets">Dorian Vidal</a>
+            <a class="sp-btn" href="#contact">Contact</a>
+            <a class="sp-btn" href="#projets">Fermer</a>
         </nav>
-        <section>
-            <header class="head">
-                <p class="tag">Qui suis-je</p>
-                <h2 class="big" id="t-a-propos">À propos</h2>
+        <img class="bande" src="images/salle/rodez.webp" alt="" width="1600" height="822" loading="lazy">
+        <div class="colonnes">
+            <header>
+                <h2 id="t-a-propos">À propos</h2>
+                <dl class="fiche">
+                    <div><dt>Formation</dt><dd>BUT Informatique, troisième année</dd></div>
+                    <div><dt>Expérience</dt><dd>Stage d'avril à août 2026</dd></div>
+                    <div><dt>Lieu</dt><dd>IUT de Rodez, France</dd></div>
+                    <div><dt>Disponibilité</dt><dd>Stage ou alternance</dd></div>
+                    <div><dt>Intérêts</dt><dd>Applications, bases de données, web, algorithmie</dd></div>
+                </dl>
             </header>
-            <div class="cols">
-                <div class="cards">
-                    <a class="card red" href="#livreo">
-                        <p class="tag">En ce moment</p>
-                        <p>Je travaille en équipe sur Livreo, un système de gestion de tournées de livraison : une API Spring Boot et une application Android.</p>
-                        <span class="link">Voir Livreo<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-                    </a>
-                    <dl class="card light stats">
-                        <div><dt>année de BUT</dt><dd>3<sup>e</sup></dd></div>
-                        <div><dt>projets</dt><dd>7</dd></div>
-                        <div><dt>langages pratiqués</dt><dd>5</dd></div>
-                    </dl>
-                </div>
-                <div class="text">
-                    <p class="tag">En bref</p>
-                    <p class="lowdown">Artisan du code et curieux de nature, je me spécialise dans le développement d'applications web et logicielles. Mon parcours à l'IUT m'a permis d'acquérir des bases solides en algorithmique, bases de données et développement web.</p>
-                    <p>Au-delà du code, je m'intéresse à l'expérience utilisateur et au design d'interface. Je crois en des solutions simples et bien pensées, où chaque ligne de code a un but précis.</p>
-                    <p>En ce moment, je travaille en équipe sur Livreo, un système de gestion de tournées de livraison : une API Spring Boot et une application Android, dans le cadre d'une SAE de 3<sup>e</sup> année.</p>
-                    <div class="lists">
-                        <div>
-                            <p class="tag">Parcours</p>
-                            <ul>
-                                <li>BUT Informatique (3<sup>e</sup> année)</li>
-                                <li>Stage — avril à août 2026</li>
-                                <li>Rodez, France</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <p class="tag">Intérêts</p>
-                            <ul>
-                                <li>Applications</li>
-                                <li>Bases de données</li>
-                                <li>Web</li>
-                                <li>Algorithmie</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <p class="tag">Disponibilité</p>
-                            <ul>
-                                <li>Stage</li>
-                                <li>Alternance</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <blockquote>« Des solutions simples et bien pensées. »</blockquote>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== STACK ==================== -->
-        <section id="competences">
-            <header class="head">
-                <p class="tag">Langages et outils</p>
-                <h2 class="big">Stack</h2>
-            </header>
-            <dl class="stack">
-                <div><dt class="tag">Langages<sup>[ 5 ]</sup></dt><dd><ul><li>Java</li><li>PHP</li><li>SQL</li><li>Python</li><li>C#</li></ul></dd></div>
-                <div><dt class="tag">Frontend<sup>[ 4 ]</sup></dt><dd><ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li></ul></dd></div>
-                <div><dt class="tag">Backend<sup>[ 5 ]</sup></dt><dd><ul><li>JavaFX</li><li>ASP.NET Core</li><li>REST API</li><li>OAuth2</li><li>JSON</li></ul></dd></div>
-                <div><dt class="tag">Données<sup>[ 2 ]</sup></dt><dd><ul><li>SQL</li><li>MongoDB</li></ul></dd></div>
-                <div><dt class="tag">Outils<sup>[ 8 ]</sup></dt><dd><ul><li>IntelliJ</li><li>PHPStorm</li><li>Git</li><li>GitHub</li><li>SQL Developer</li><li>Docker</li><li>Linux</li><li>Figma</li></ul></dd></div>
-            </dl>
-        </section>
-
-        <footer id="contact" class="foot">
-        <svg class="mark" viewBox="0 0 1000 118" aria-hidden="true">
-            <text x="0" y="112" textLength="1000" lengthAdjust="spacingAndGlyphs">DORIAN<tspan>.</tspan>VIDAL</text>
-        </svg>
-        <div class="foot-main">
-            <div class="foot-grid">
-                <div class="reach">
-                    <p class="tag">Écrire</p>
-                    <p class="mail">
-                        <a href="mailto:dorian.vidal@iut-rodez.fr">dorian.vidal@iut-rodez.fr</a>
-                        <button type="button" class="btn light ghost small copy" aria-live="polite">Copier</button>
-                    </p>
-                    <p>Je suis actuellement à la recherche d'une alternance pour poursuivre mon parcours. N'hésitez pas à me contacter pour discuter de vos projets ou opportunités.</p>
-                </div>
-                <div>
-                    <p class="tag">Où</p>
-                    <p>BUT Informatique<br>IUT de Rodez<br>Rodez, France</p>
-                </div>
-                <div>
-                    <p class="tag">Réseaux</p>
-                    <ul>
-                        <li><a href="https://www.linkedin.com/in/dorian-vidal-08867138a/" target="_blank" rel="noopener">LinkedIn</a></li>
-                        <li><a href="https://github.com/vidal-dorian" target="_blank" rel="noopener">GitHub</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <p class="tag">Nav</p>
-                    <ul>
-                        <li><a href="#projets">Projets</a></li>
-                        <li><a href="#a-propos">À propos</a></li>
-                        <li><a href="#competences">Stack</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="foot-end">
-                <a class="talk" href="mailto:dorian.vidal@iut-rodez.fr">Parlons-en<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                <p>© Dorian Vidal 2026 / HTML, CSS et JavaScript, sans framework / <a href="#a-propos">Haut</a></p>
+            <div class="corps">
+                <p class="intro">Je me spécialise dans le développement d'applications web et logicielles. L'IUT m'a donné des bases solides en algorithmique, en bases de données et en développement web.</p>
+                <p>Au-delà du code, je m'intéresse à l'expérience utilisateur et au design d'interface. Je crois en des solutions simples et bien pensées, où chaque ligne de code a un but précis.</p>
+                <p>En ce moment, je travaille en équipe sur <a href="#livreo">Livreo</a>, un système de gestion de tournées de livraison : une API Spring Boot et une application Android, dans le cadre d'une SAE de troisième année.</p>
+                <h3 id="competences">Avec quoi je travaille</h3>
+                <dl class="fiche">
+                    <div><dt>Langages</dt><dd>Java, PHP, SQL, Python, C#</dd></div>
+                    <div><dt>Frontend</dt><dd>HTML, CSS, JavaScript, Bootstrap</dd></div>
+                    <div><dt>Backend</dt><dd>JavaFX, ASP.NET Core, REST API, OAuth2, JSON</dd></div>
+                    <div><dt>Données</dt><dd>SQL, MongoDB</dd></div>
+                    <div><dt>Outils</dt><dd>IntelliJ, PHPStorm, Git, GitHub, SQL Developer, Docker, Linux, Figma</dd></div>
+                </dl>
             </div>
         </div>
-        </footer>
     </dialog>
 
     <!-- ==================== PAGES PROJET ==================== -->
-    <!-- Ouvertes par script.js quand l'adresse se termine par leur #id (lien d'une diapositive,
-         « projet suivant »…). Même ordre que les diapositives : la couleur de leur en-tête
-         alterne toute seule, noir puis rouge, comme les scènes du défilé. -->
-
-    <dialog class="work project" id="api-itop" aria-labelledby="t-api-itop">
-        <nav class="work-bar" aria-label="Navigation du projet">
-            <a class="btn light ghost small" href="#projets"><svg class="i back" aria-hidden="true"><use href="#i-arrow"/></svg>Retour</a>
-            <p>Projet 01 / 07</p>
-            <a class="btn light small" href="#synchro-itop">Projet suivant<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <!-- Ouvertes par site.js quand l'adresse se termine par leur #id. Même ordre que la galerie. -->
+    <dialog class="page" id="api-itop" aria-labelledby="t-api-itop">
+        <nav class="barre" aria-label="Navigation du projet">
+            <a class="sp-marque" href="#projets">Dorian Vidal</a>
+            <a class="sp-btn" href="#synchro-itop">Projet suivant</a>
+            <a class="sp-btn" href="#projets">Fermer</a>
         </nav>
-        <header class="work-hero">
-            <div class="panel">
-                <p class="metas"><span>C# / ASP.NET Core</span><span>Stage</span><span class="rec">Avril – août 2026</span><span>Dorian Vidal © MMXXVI</span></p>
+        <img class="bande" src="images/salle/api-itop.webp" alt="" width="1600" height="822" loading="lazy">
+        <div class="colonnes">
+            <header>
                 <h2 id="t-api-itop">API iTop</h2>
-                <svg class="i down" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </div>
-        </header>
-        <div class="work-body">
-            <p class="tag">En bref</p>
-            <p class="statement">Une API REST interne en C# / ASP.NET Core qui fait communiquer les applications internes de l'entreprise avec iTop, un outil ITSM/CMDB open source, pour mettre à jour la CMDB.</p>
-            <dl class="credits">
-                <div><dt>Contexte</dt><dd>Stage</dd></div>
-                <div><dt>Période</dt><dd>Avril – août 2026</dd></div>
-                <div><dt>Technos</dt><dd>C#, ASP.NET Core, RestSharp, MSTest, Swagger / OpenAPI, iTop / OQL</dd></div>
-                <div><dt>Code source</dt><dd>Projet interne, non public</dd></div>
-            </dl>
-            <div class="stage ink" data-label="Schéma du projet">
-                <div class="flow">
-                    <div class="node"><small>Source</small><b>Applications internes</b></div>
-                    <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                    <div class="node hot"><small>API REST</small><b>C# / ASP.NET Core</b></div>
-                    <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                    <div class="node"><small>ITSM / CMDB</small><b>iTop</b></div>
-                </div>
-            </div>
-            <p class="tag">Détails</p>
-            <div class="overview">
+                <dl class="fiche">
+                    <div><dt>Contexte</dt><dd>Stage</dd></div>
+                    <div><dt>Période</dt><dd>Avril à août 2026</dd></div>
+                    <div><dt>Technos</dt><dd>C#, ASP.NET Core, RestSharp, MSTest, Swagger / OpenAPI, iTop / OQL</dd></div>
+                    <div><dt>Code source</dt><dd>Projet interne, non public</dd></div>
+                </dl>
+            </header>
+            <div class="corps">
+                <p class="intro">Une API REST interne en C# et ASP.NET Core. Elle fait communiquer les applications de l'entreprise avec iTop, un outil ITSM et CMDB open source, pour mettre à jour la CMDB.</p>
                 <p>L'API sert d'intermédiaire entre les consommateurs internes et iTop : elle dialogue avec son API REST/JSON via des requêtes OQL (Object Query Language).</p>
-                <p>Le projet suit une architecture en couches stricte (Controllers → Services → DTOs → Models), avec une modélisation métier dédiée aux entités du CMDB : serveurs, bases de données, applications web, instances logicielles.</p>
+                <p>Le projet suit une architecture en couches stricte (Controllers, Services, DTOs, Models), avec une modélisation métier dédiée aux entités de la CMDB : serveurs, bases de données, applications web, instances logicielles.</p>
+                <h3>À noter</h3>
+                <ul>
+                    <li>Construction dynamique de requêtes OQL et gestion de leur échappement</li>
+                    <li>Couverture de tests systématique (DTO, Service, Controller) avec MSTest</li>
+                    <li>Documentation de l'API via Swashbuckle et OpenAPI</li>
+                    <li>Analyse statique et qualité de code avec SonarQube et Roslyn</li>
+                </ul>
             </div>
-            <p class="tag">Points clés</p>
-            <ol class="table">
-                <li>Architecture en couches (Controllers → Services → DTOs → Models)</li>
-                <li>Construction dynamique de requêtes OQL et gestion de leur échappement</li>
-                <li>Couverture de tests systématique (DTO, Service, Controller) avec MSTest</li>
-                <li>Documentation API via Swashbuckle / OpenAPI</li>
-                <li>Analyse statique et qualité de code (SonarQube / Roslyn)</li>
-            </ol>
         </div>
-        <a class="next" href="#synchro-itop">
-            <span class="tag">Projet suivant — 02 / 07</span>
-            <b>Synchro iTop</b>
-        </a>
+        <p class="suivant">Projet suivant <a href="#synchro-itop">Synchro iTop</a></p>
     </dialog>
 
-    <dialog class="work project" id="synchro-itop" aria-labelledby="t-synchro-itop">
-        <nav class="work-bar" aria-label="Navigation du projet">
-            <a class="btn light ghost small" href="#projets"><svg class="i back" aria-hidden="true"><use href="#i-arrow"/></svg>Retour</a>
-            <p>Projet 02 / 07</p>
-            <a class="btn light small" href="#revisst">Projet suivant<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <dialog class="page" id="synchro-itop" aria-labelledby="t-synchro-itop">
+        <nav class="barre" aria-label="Navigation du projet">
+            <a class="sp-marque" href="#projets">Dorian Vidal</a>
+            <a class="sp-btn" href="#revisst">Projet suivant</a>
+            <a class="sp-btn" href="#projets">Fermer</a>
         </nav>
-        <header class="work-hero">
-            <div class="panel">
-                <p class="metas"><span>PHP / OAuth2</span><span>Stage</span><span class="rec">Avril – août 2026</span><span>Dorian Vidal © MMXXVI</span></p>
+        <img class="bande" src="images/salle/synchro-itop.webp" alt="" width="1600" height="822" loading="lazy">
+        <div class="colonnes">
+            <header>
                 <h2 id="t-synchro-itop">Synchro iTop</h2>
-                <svg class="i down" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </div>
-        </header>
-        <div class="work-body">
-            <p class="tag">En bref</p>
-            <p class="statement">Une extension du framework open source de collecte de données de Combodo pour iTop, qui synchronise automatiquement des données fournisseurs et clients vers le CMDB, en remplacement d'une saisie manuelle.</p>
-            <dl class="credits">
-                <div><dt>Contexte</dt><dd>Stage</dd></div>
-                <div><dt>Période</dt><dd>Avril – août 2026</dd></div>
-                <div><dt>Technos</dt><dd>PHP, OAuth2, REST API, iTop / Combodo, ETL</dd></div>
-                <div><dt>Code source</dt><dd>Projet interne, non public</dd></div>
-            </dl>
-            <div class="stage red" data-label="Schéma du projet">
-                <div class="flow">
-                    <div class="node"><small>Sources</small><b>API externes</b></div>
-                    <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                    <div class="node hot"><small>Collecte</small><b>Collector PHP</b></div>
-                    <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                    <div class="node"><small>Export</small><b>CSV</b></div>
-                    <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                    <div class="node"><small>ITSM / CMDB</small><b>iTop</b></div>
-                </div>
-            </div>
-            <p class="tag">Pipeline de synchronisation</p>
-            <ol class="table pipe">
-                <li><span>API externe</span><small>OAuth2</small></li>
-                <li><span>Authentification</span><small>client-credentials</small></li>
-                <li><span>Collector</span><small>Prepare / Fetch</small></li>
-                <li><span>Model</span><small>mapping vers les attributs iTop</small></li>
-                <li><span>Export CSV</span><small>fichier intermédiaire</small></li>
-                <li><span>synchro_import.php</span><small>définition JSON</small></li>
-                <li><span>synchro_exec.php</span><small>réconciliation dans iTop</small></li>
-            </ol>
-            <p class="tag">Détails</p>
-            <div class="overview">
+                <dl class="fiche">
+                    <div><dt>Contexte</dt><dd>Stage</dd></div>
+                    <div><dt>Période</dt><dd>Avril à août 2026</dd></div>
+                    <div><dt>Technos</dt><dd>PHP, OAuth2, REST API, iTop / Combodo, ETL</dd></div>
+                    <div><dt>Code source</dt><dd>Projet interne, non public</dd></div>
+                </dl>
+            </header>
+            <div class="corps">
+                <p class="intro">Une extension du framework open source de collecte de données de Combodo pour iTop. Elle synchronise automatiquement des données fournisseurs et clients vers la CMDB, en remplacement d'une saisie manuelle.</p>
                 <p>Les données viennent d'API REST externes protégées par OAuth2 et passent par le framework <code>itop-data-collector-base</code> avant d'être réconciliées dans iTop.</p>
                 <p>Le travail a surtout porté sur la fiabilisation d'une première implémentation fragile : diagnostic d'échecs de configuration silencieux, explicitation de la gestion des erreurs HTTP, et correction d'une fuite d'identifiants OAuth2 en clair dans les logs, identifiée lors d'une revue de code.</p>
+                <p>La structure est reproductible : on ajoute une nouvelle source de données en suivant le même modèle.</p>
+                <h3>Le trajet d'une donnée</h3>
+                <ol class="etapes">
+                    <li>API externe <span>protégée par OAuth2</span></li>
+                    <li>Authentification <span>client-credentials</span></li>
+                    <li>Collector <span>Prepare, puis Fetch</span></li>
+                    <li>Model <span>mapping vers les attributs iTop</span></li>
+                    <li>Export CSV <span>fichier intermédiaire</span></li>
+                    <li>synchro_import.php <span>définition JSON</span></li>
+                    <li>synchro_exec.php <span>réconciliation dans iTop</span></li>
+                </ol>
             </div>
-            <p class="tag">Points clés</p>
-            <ol class="table">
-                <li>Authentification OAuth2 (client-credentials)</li>
-                <li>Pipeline ETL vers les webservices de réconciliation iTop</li>
-                <li>Gestion explicite des erreurs HTTP et logging structuré</li>
-                <li>Pattern reproductible pour l'ajout de nouvelles sources de données</li>
-            </ol>
         </div>
-        <a class="next" href="#revisst">
-            <span class="tag">Projet suivant — 03 / 07</span>
-            <b>ReviSST</b>
-        </a>
+        <p class="suivant">Projet suivant <a href="#revisst">ReviSST</a></p>
     </dialog>
 
-    <dialog class="work project" id="revisst" aria-labelledby="t-revisst">
-        <nav class="work-bar" aria-label="Navigation du projet">
-            <a class="btn light ghost small" href="#projets"><svg class="i back" aria-hidden="true"><use href="#i-arrow"/></svg>Retour</a>
-            <p>Projet 03 / 07</p>
-            <a class="btn light small" href="#wemember">Projet suivant<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <dialog class="page" id="revisst" aria-labelledby="t-revisst">
+        <nav class="barre" aria-label="Navigation du projet">
+            <a class="sp-marque" href="#projets">Dorian Vidal</a>
+            <a class="sp-btn" href="#wemember">Projet suivant</a>
+            <a class="sp-btn" href="#projets">Fermer</a>
         </nav>
-        <header class="work-hero">
-            <img class="hero-shot" src="images/GrilleRevisst.webp" alt="" width="1276" height="850" decoding="sync">
-            <div class="panel">
-                <p class="metas"><span>Java / JavaFX</span><span>SAE</span><span class="rec">2025</span><span>Dorian Vidal © MMXXVI</span></p>
+        <img class="bande" src="images/salle/revisst.webp" alt="" width="1600" height="822" loading="lazy">
+        <div class="colonnes">
+            <header>
                 <h2 id="t-revisst">ReviSST</h2>
-                <svg class="i down" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </div>
-        </header>
-        <div class="work-body">
-            <p class="tag">En bref</p>
-            <p class="statement">Une application desktop JavaFX pour réviser les situations et les pictogrammes, destinée aux Sauveteurs Secouristes du Travail (SST).</p>
-            <dl class="credits">
-                <div><dt>Contexte</dt><dd>SAE du BUT Informatique</dd></div>
-                <div><dt>Période</dt><dd>2025</dd></div>
-                <div><dt>Technos</dt><dd>Java, JavaFX, JSON, SceneBuilder</dd></div>
-            </dl>
-            <div class="stage ink" data-label="Viewport — 1276 × 850">
-                <img class="shot" src="images/GrilleRevisst.webp" alt="Écran « Grille » de l'application ReviSST" width="1276" height="850" loading="lazy">
-            </div>
-            <p class="tag">Détails</p>
-            <div class="overview">
+                <dl class="fiche">
+                    <div><dt>Contexte</dt><dd>SAE du BUT Informatique</dd></div>
+                    <div><dt>Période</dt><dd>2025</dd></div>
+                    <div><dt>Technos</dt><dd>Java, JavaFX, JSON, SceneBuilder</dd></div>
+                </dl>
+            </header>
+            <div class="corps">
+                <p class="intro">Une application de bureau JavaFX pour réviser les situations et les pictogrammes, destinée aux Sauveteurs Secouristes du Travail (SST).</p>
                 <p>Le projet suit une architecture MVC stricte, avec persistance des données en JSON et gestion des scores par mode de jeu et par utilisateur.</p>
             </div>
-            <p class="tag">Points clés</p>
-            <ol class="table">
-                <li>Gestion des utilisateurs et des scores</li>
-                <li>Plusieurs modes de jeu</li>
-                <li>Persistance des données en JSON</li>
-            </ol>
         </div>
-        <a class="next" href="#wemember">
-            <span class="tag">Projet suivant — 04 / 07</span>
-            <b>Wemember</b>
-        </a>
+        <figure>
+            <img src="images/GrilleRevisst.webp" alt="Écran « Grille » de ReviSST : un arbre de cases à remplir avec des pictogrammes de secourisme" width="1276" height="850" loading="lazy">
+            <figcaption>Le mode Grille, avec le chronomètre en bas à gauche</figcaption>
+        </figure>
+        <p class="suivant">Projet suivant <a href="#wemember">Wemember</a></p>
     </dialog>
 
-    <dialog class="work project" id="wemember" aria-labelledby="t-wemember">
-        <nav class="work-bar" aria-label="Navigation du projet">
-            <a class="btn light ghost small" href="#projets"><svg class="i back" aria-hidden="true"><use href="#i-arrow"/></svg>Retour</a>
-            <p>Projet 04 / 07</p>
-            <a class="btn light small" href="#livreo">Projet suivant<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <dialog class="page" id="wemember" aria-labelledby="t-wemember">
+        <nav class="barre" aria-label="Navigation du projet">
+            <a class="sp-marque" href="#projets">Dorian Vidal</a>
+            <a class="sp-btn" href="#livreo">Projet suivant</a>
+            <a class="sp-btn" href="#projets">Fermer</a>
         </nav>
-        <header class="work-hero">
-            <img class="hero-shot" src="images/AccueilWemember.png" alt="" width="1905" height="912" decoding="sync">
-            <div class="panel">
-                <p class="metas"><span>PHP / MySQL</span><span>SAE</span><span class="rec">2025</span><span>Dorian Vidal © MMXXVI</span></p>
+        <img class="bande" src="images/salle/wemember.webp" alt="" width="1600" height="822" loading="lazy">
+        <div class="colonnes">
+            <header>
                 <h2 id="t-wemember">Wemember</h2>
-                <svg class="i down" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </div>
-        </header>
-        <div class="work-body">
-            <p class="tag">En bref</p>
-            <p class="statement">Une plateforme web collaborative pour gérer une association : authentification, gestion des utilisateurs et tableau de bord administrateur.</p>
-            <dl class="credits">
-                <div><dt>Contexte</dt><dd>SAE du BUT Informatique</dd></div>
-                <div><dt>Période</dt><dd>2025</dd></div>
-                <div><dt>Technos</dt><dd>PHP, MySQL, Bootstrap, phpMyAdmin</dd></div>
-            </dl>
-            <div class="stage red" data-label="Viewport — 1905 × 912">
-                <img class="shot" src="images/AccueilWemember.png" alt="Page d'accueil de Wemember" width="1905" height="912" loading="lazy">
-            </div>
-            <p class="tag">Détails</p>
-            <div class="overview">
+                <dl class="fiche">
+                    <div><dt>Contexte</dt><dd>SAE du BUT Informatique</dd></div>
+                    <div><dt>Période</dt><dd>2025</dd></div>
+                    <div><dt>Technos</dt><dd>PHP, MySQL, Bootstrap, phpMyAdmin</dd></div>
+                </dl>
+            </header>
+            <div class="corps">
+                <p class="intro">Une plateforme web collaborative pour gérer une association : authentification, gestion des utilisateurs et tableau de bord administrateur.</p>
                 <p>L'application intègre une gestion des rôles avec différents niveaux de permissions, ainsi que la gestion des documents déposés par les utilisateurs, avec export des données au format PDF.</p>
+                <p>L'interface s'adapte au téléphone comme à l'ordinateur.</p>
             </div>
-            <p class="tag">Points clés</p>
-            <ol class="table">
-                <li>Authentification sécurisée et gestion des rôles</li>
-                <li>Tableau de bord administrateur</li>
-                <li>Gestion des documents et export PDF</li>
-                <li>Interface responsive</li>
-            </ol>
         </div>
-        <a class="next" href="#livreo">
-            <span class="tag">Projet suivant — 05 / 07</span>
-            <b>Livreo</b>
-        </a>
+        <figure>
+            <img src="images/AccueilWemember.png" alt="Page d'accueil de Wemember pour le Rodez Rugby Club" width="1905" height="912" loading="lazy">
+            <figcaption>La page d'accueil, aux couleurs d'un club d'exemple</figcaption>
+        </figure>
+        <p class="suivant">Projet suivant <a href="#livreo">Livreo</a></p>
     </dialog>
 
-    <dialog class="work project" id="livreo" aria-labelledby="t-livreo">
-        <nav class="work-bar" aria-label="Navigation du projet">
-            <a class="btn light ghost small" href="#projets"><svg class="i back" aria-hidden="true"><use href="#i-arrow"/></svg>Retour</a>
-            <p>Projet 05 / 07</p>
-            <a class="btn light small" href="#watchd">Projet suivant<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <dialog class="page" id="livreo" aria-labelledby="t-livreo">
+        <nav class="barre" aria-label="Navigation du projet">
+            <a class="sp-marque" href="#projets">Dorian Vidal</a>
+            <a class="sp-btn" href="#watchd">Projet suivant</a>
+            <a class="sp-btn" href="#projets">Fermer</a>
         </nav>
-        <header class="work-hero">
-            <div class="panel">
-                <p class="metas"><span>Spring Boot / Android</span><span>SAE en cours</span><span class="rec">2026</span><span>Dorian Vidal © MMXXVI</span></p>
+        <img class="bande" src="images/salle/livreo.webp" alt="" width="1600" height="822" loading="lazy">
+        <div class="colonnes">
+            <header>
                 <h2 id="t-livreo">Livreo</h2>
-                <svg class="i down" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </div>
-        </header>
-        <div class="work-body">
-            <p class="tag">En bref</p>
-            <p class="statement">Un système de gestion de tournées de livraison pour l'entreprise fictive T.G.V., réalisé en équipe dans le cadre de la SAE S5.A.01 « Développement avancé » du BUT 3.</p>
-            <dl class="credits">
-                <div><dt>Contexte</dt><dd>SAE en cours, projet de groupe</dd></div>
-                <div><dt>Période</dt><dd>2026</dd></div>
-                <div><dt>Technos</dt><dd>Java 21, Spring Boot, Maven, Docker, Android, GitHub Actions, Scrum</dd></div>
-            </dl>
-            <div class="stage ink" data-label="Schéma du projet">
-                <div class="flow">
-                    <div class="node"><small>Sur PC</small><b>Interface Atelier</b></div>
-                    <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                    <div class="node hot"><small>API</small><b>Spring Boot</b></div>
-                    <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                    <div class="node"><small>Chauffeurs</small><b>Application Android</b></div>
-                </div>
-            </div>
-            <p class="tag">Détails</p>
-            <div class="overview">
-                <p>Une interface « Atelier » sur PC permet de gérer les clients, les commandes, les pièces et les colis. Une application Android destinée aux chauffeurs affiche les colis à livrer et les points de livraison sur une carte, et fonctionne hors ligne.</p>
+                <dl class="fiche">
+                    <div><dt>Contexte</dt><dd>SAE en cours, projet de groupe</dd></div>
+                    <div><dt>Période</dt><dd>2026</dd></div>
+                    <div><dt>Technos</dt><dd>Java 21, Spring Boot, Maven, Docker, Android, GitHub Actions, Scrum</dd></div>
+                </dl>
+            </header>
+            <div class="corps">
+                <p class="intro">Un système de gestion de tournées de livraison pour l'entreprise fictive T.G.V., réalisé en équipe dans le cadre de la SAE S5.A.01 « Développement avancé » du BUT 3.</p>
+                <p>Une interface « Atelier » sur PC permet de gérer les clients, les commandes, les pièces et les colis. Une application Android destinée aux chauffeurs affiche les colis à livrer et les points de livraison sur une carte, et fonctionne hors ligne. Les deux passent par la même API.</p>
                 <p>Étape suivante : l'optimisation de la boucle de livraison.</p>
+                <h3>À noter</h3>
+                <ul>
+                    <li>API Spring Boot (Java 21, Maven), conteneurisée avec Docker</li>
+                    <li>Géocodage des adresses via la Géoplateforme de l'IGN</li>
+                    <li>Intégration continue avec GitHub Actions</li>
+                    <li>Organisation Scrum, suivi sur GitHub Projects</li>
+                </ul>
             </div>
-            <p class="tag">Points clés</p>
-            <ol class="table">
-                <li>API Spring Boot (Java 21, Maven), conteneurisée avec Docker</li>
-                <li>Application Android utilisable hors ligne</li>
-                <li>Géocodage des adresses via la Géoplateforme de l'IGN</li>
-                <li>Intégration continue avec GitHub Actions</li>
-                <li>Organisation Scrum, suivi sur GitHub Projects</li>
-            </ol>
         </div>
-        <a class="next" href="#watchd">
-            <span class="tag">Projet suivant — 06 / 07</span>
-            <b>Watchd</b>
-        </a>
+        <p class="suivant">Projet suivant <a href="#watchd">Watchd</a></p>
     </dialog>
 
-    <dialog class="work project" id="watchd" aria-labelledby="t-watchd">
-        <nav class="work-bar" aria-label="Navigation du projet">
-            <a class="btn light ghost small" href="#projets"><svg class="i back" aria-hidden="true"><use href="#i-arrow"/></svg>Retour</a>
-            <p>Projet 06 / 07</p>
-            <a class="btn light small" href="#gestionprojet">Projet suivant<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <dialog class="page" id="watchd" aria-labelledby="t-watchd">
+        <nav class="barre" aria-label="Navigation du projet">
+            <a class="sp-marque" href="#projets">Dorian Vidal</a>
+            <a class="sp-btn" href="#gestionprojet">Projet suivant</a>
+            <a class="sp-btn" href="#projets">Fermer</a>
         </nav>
-        <header class="work-hero">
-            <img class="hero-shot" src="images/Watchd.jpg" alt="" width="800" height="600" decoding="sync">
-            <div class="panel">
-                <p class="metas"><span>PHP / SQLite / TMDB</span><span>Perso</span><span class="rec">Septembre 2026</span><span>Dorian Vidal © MMXXVI</span></p>
+        <img class="bande" src="images/salle/watchd.webp" alt="" width="1600" height="822" loading="lazy">
+        <div class="colonnes">
+            <header>
                 <h2 id="t-watchd">Watchd</h2>
-                <svg class="i down" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </div>
-        </header>
-        <div class="work-body">
-            <p class="tag">En bref</p>
-            <p class="statement">Une application web personnelle pour gérer sa collection de films et de séries, branchée sur l'API TMDB.</p>
-            <dl class="credits">
-                <div><dt>Contexte</dt><dd>Projet personnel</dd></div>
-                <div><dt>Période</dt><dd>Septembre 2026</dd></div>
-                <div><dt>Technos</dt><dd>PHP, SQLite, PDO, API TMDB, HTML / CSS, JavaScript, Cloudflare</dd></div>
-            </dl>
-            <div class="stage red" data-label="Viewport — 800 × 600">
-                <img class="shot" src="images/Watchd.jpg" alt="Collection Watchd : grille d'affiches avec recherche et filtres" width="800" height="600" loading="lazy">
-            </div>
-            <p class="tag">Détails</p>
-            <div class="overview">
+                <dl class="fiche">
+                    <div><dt>Contexte</dt><dd>Projet personnel</dd></div>
+                    <div><dt>Période</dt><dd>Septembre 2026</dd></div>
+                    <div><dt>Technos</dt><dd>PHP, SQLite, PDO, API TMDB, HTML / CSS, JavaScript, Cloudflare</dd></div>
+                </dl>
+            </header>
+            <div class="corps">
+                <p class="intro">Une application web personnelle pour gérer sa collection de films et de séries, branchée sur l'API TMDB.</p>
                 <p>On recherche un titre via l'API TMDB (recherche en direct, tendances) et on l'ajoute à sa collection, puis on le marque « à voir », « en cours » ou « vu », avec un suivi par saison pour les séries.</p>
-                <p>On peut noter ce qu'on a vu sur 10 et laisser un commentaire. Les films d'une même saga sont regroupés, avec une fiche détaillée (bande-annonce YouTube) et une interface « cinéma » responsive, sur mobile comme sur PC.</p>
+                <p>On peut noter ce qu'on a vu sur 10 et laisser un commentaire. Les films d'une même saga sont regroupés, avec une fiche détaillée et sa bande-annonce YouTube. Le CSS est écrit à la main, pour mobile comme pour PC.</p>
             </div>
-            <p class="tag">Points clés</p>
-            <ol class="table">
-                <li>Recherche en direct et tendances via l'API TMDB</li>
-                <li>Statuts « à voir », « en cours », « vu » et suivi par saison</li>
-                <li>Notes sur 10 et commentaires</li>
-                <li>Regroupement des sagas et fiches détaillées</li>
-                <li>CSS écrit à la main, responsive</li>
-            </ol>
         </div>
-        <a class="next" href="#gestionprojet">
-            <span class="tag">Projet suivant — 07 / 07</span>
-            <b>GestionProjet-IUT</b>
-        </a>
+        <figure>
+            <img src="images/Watchd.jpg" alt="Collection Watchd : grille d'affiches avec recherche et filtres" width="800" height="600" loading="lazy">
+            <figcaption>La collection, avec la recherche et les filtres</figcaption>
+        </figure>
+        <p class="suivant">Projet suivant <a href="#gestionprojet">GestionProjet-IUT</a></p>
     </dialog>
 
-    <dialog class="work project" id="gestionprojet" aria-labelledby="t-gestionprojet">
-        <nav class="work-bar" aria-label="Navigation du projet">
-            <a class="btn light ghost small" href="#projets"><svg class="i back" aria-hidden="true"><use href="#i-arrow"/></svg>Retour</a>
-            <p>Projet 07 / 07</p>
-            <a class="btn light small" href="#api-itop">Projet suivant<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <dialog class="page" id="gestionprojet" aria-labelledby="t-gestionprojet">
+        <nav class="barre" aria-label="Navigation du projet">
+            <a class="sp-marque" href="#projets">Dorian Vidal</a>
+            <a class="sp-btn" href="#api-itop">Projet suivant</a>
+            <a class="sp-btn" href="#projets">Fermer</a>
         </nav>
-        <header class="work-hero">
-            <img class="hero-shot" src="images/GestionProjetDashboard.png" alt="" width="1440" height="900" decoding="sync">
-            <div class="panel">
-                <p class="metas"><span>FastAPI / React</span><span>Perso</span><span class="rec">Août – octobre 2026</span><span>Dorian Vidal © MMXXVI</span></p>
+        <img class="bande" src="images/salle/gestionprojet.webp" alt="" width="1600" height="822" loading="lazy">
+        <div class="colonnes">
+            <header>
                 <h2 id="t-gestionprojet">GestionProjet-IUT</h2>
-                <svg class="i down" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </div>
-        </header>
-        <div class="work-body">
-            <p class="tag">En bref</p>
-            <p class="statement">Un outil web de suivi de projet agile (Scrum) pour des équipes étudiantes : heures de travail, sprints synchronisés depuis GitHub, burndown chart et diagramme de Gantt.</p>
-            <dl class="credits">
-                <div><dt>Contexte</dt><dd>Projet personnel</dd></div>
-                <div><dt>Période</dt><dd>Août – octobre 2026</dd></div>
-                <div><dt>Technos</dt><dd>Python, FastAPI, SQLAlchemy, MySQL, React 19, TypeScript, Vite, Docker, GitHub Actions</dd></div>
-            </dl>
-            <div class="stage ink" data-label="Viewport — 1440 × 900">
-                <img class="shot" src="images/GestionProjetDashboard.png" alt="Dashboard de GestionProjet-IUT : heures par contributeur, par user story et par catégorie" width="1440" height="900" loading="lazy">
-            </div>
-            <p class="tag">Détails</p>
-            <div class="overview">
+                <dl class="fiche">
+                    <div><dt>Contexte</dt><dd>Projet personnel</dd></div>
+                    <div><dt>Période</dt><dd>Août à octobre 2026</dd></div>
+                    <div><dt>Technos</dt><dd>Python, FastAPI, SQLAlchemy, MySQL, React 19, TypeScript, Vite, Docker, GitHub Actions</dd></div>
+                </dl>
+            </header>
+            <div class="corps">
+                <p class="intro">Un outil web de suivi de projet agile (Scrum) pour des équipes étudiantes : heures de travail, sprints synchronisés depuis GitHub, burndown chart et diagramme de Gantt.</p>
                 <p>Les membres saisissent leurs heures de travail par catégorie, synchronisent les issues et les sprints depuis GitHub, et suivent l'avancement avec un dashboard, un burndown chart et un diagramme de Gantt.</p>
                 <p>L'outil génère aussi les comptes-rendus des cérémonies Scrum (daily, planification, review, rétrospective) en Word, et des exports Excel des heures.</p>
+                <h3>À noter</h3>
+                <ul>
+                    <li>Authentification par Cloudflare Access (JWT)</li>
+                    <li>Docker Compose, CI/CD GitHub Actions, tests pytest</li>
+                    <li>Déployé sur un Raspberry Pi via Cloudflare Tunnel</li>
+                </ul>
             </div>
-            <div class="stage red flip" data-label="Viewport — 1440 × 900">
-                <img class="shot" src="images/GestionProjetSprints.png" alt="Page Sprints de GestionProjet-IUT : planning et burndown chart" width="1440" height="900" loading="lazy">
-            </div>
-            <p class="tag">Points clés</p>
-            <ol class="table">
-                <li>Saisie des heures par catégorie, dashboard et exports Excel</li>
-                <li>Synchronisation des issues et des sprints depuis GitHub</li>
-                <li>Burndown chart et diagramme de Gantt</li>
-                <li>Comptes-rendus de cérémonies Scrum générés en Word</li>
-                <li>Authentification par Cloudflare Access (JWT)</li>
-                <li>Docker Compose, CI/CD GitHub Actions, tests pytest</li>
-                <li>Déployé sur un Raspberry Pi via Cloudflare Tunnel</li>
-            </ol>
         </div>
-        <a class="next" href="#api-itop">
-            <span class="tag">Projet suivant — 01 / 07</span>
-            <b>API iTop</b>
-        </a>
+        <figure>
+            <img src="images/GestionProjetDashboard.png" alt="Dashboard de GestionProjet-IUT : heures par contributeur, par user story et par catégorie" width="1440" height="900" loading="lazy">
+            <figcaption>Le dashboard, avec les heures par personne et par catégorie</figcaption>
+        </figure>
+        <figure>
+            <img src="images/GestionProjetSprints.png" alt="Page Sprints de GestionProjet-IUT : planning et burndown chart" width="1440" height="900" loading="lazy">
+            <figcaption>La page Sprints, avec le planning et le burndown</figcaption>
+        </figure>
+        <p class="suivant">Projet suivant <a href="#api-itop">API iTop</a></p>
     </dialog>
+
 </body>
 </html>
