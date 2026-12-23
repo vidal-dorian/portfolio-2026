@@ -4,13 +4,10 @@ Site d'une seule page, en **HTML, CSS et JavaScript purs** : aucun framework, au
 dépendance, aucune étape de build. Ce qui est dans le dépôt est exactement ce qui est mis en
 ligne.
 
-Le style mélange deux inspirations. De [The Line Studio](https://thelinestudio.com/) : le
-papier clair, le noir, un seul rouge, les étiquettes `/ EN CAPITALES`, les repères de cadrage
-et **des blocs qui arrivent de travers et se posent droits**. De
-[Robin Mastromarino](http://robinmastromarino.com/) : un site qui tient dans un écran,
-**un défilé de projets plein écran** (horizontal sur ordinateur, vertical sur téléphone), des
-titres géants inclinés qui traversent l'image, et des pages qui s'ouvrent sans jamais changer
-de décor.
+Le site est un mur dans une pièce sombre. Le curseur tient une lampe ; les projets sont des
+objets posés sur ce mur, et chacun projette son ombre à l'opposé, comme chaque lettre des
+grands titres. Un interrupteur en haut à droite allume le plafonnier : version claire
+classique, sans ombres.
 
 ## Sommaire
 
@@ -29,9 +26,10 @@ de décor.
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Tout le contenu : l'interface (les quatre coins de l'écran), le défilé (une diapositive de présentation puis une par projet), la page « À propos » (à propos, stack, contact), puis une page par projet. |
-| `style.css` | Toute la mise en forme et toutes les animations. Un sommaire en tête de fichier liste ses 10 sections. |
-| `script.js` | Les comportements : défilé (souris, molette, clavier), pages, textes animés, bouton « Copier ». Le site reste lisible sans lui. |
+| `index.html` | Tout le contenu : l'accueil (nom, projets, contact), la page « À propos » (à propos, stack, contact), puis une page par projet. |
+| `style.css` | Toute la mise en forme et les deux palettes. Un sommaire en tête de fichier liste ses 8 sections. |
+| `lumiere.js` | La couche de lumière : lampe, ombres, interrupteur. Ne connaît rien du contenu, seulement trois attributs HTML. |
+| `script.js` | Ouverture des pages et bouton « Copier ». |
 | `images/` | Captures d'écran des projets. |
 | `_headers` | En-têtes HTTP de sécurité, lus par Cloudflare Pages (voir [Sécurité](#sécurité)). |
 
@@ -55,155 +53,79 @@ du site.
 
 - **Un texte** : tout est dans `index.html`, section par section (chaque section est annoncée
   par un commentaire `<!-- ===== NOM ===== -->`).
-- **La couleur d'accent** : la variable `--accent` en haut de `style.css`. Reporter la même
-  couleur dans le favicon (balise `<link rel="icon">` de `index.html`, la valeur après
-  `fill='%23`). Vérifier que la nouvelle couleur garde un contraste d'au moins 4,5 avec le
-  blanc et avec le fond `--paper`, puisqu'elle sert dans les deux sens.
-- **Le mot qui tourne sur la présentation** : la liste `SWAP_WORDS` dans `script.js`.
+- **Les couleurs** : les deux palettes en haut de `style.css`, `:root` (plafonnier) et
+  `:root[data-lampe]` (lampe). `--soft` et `--dim` sont les couleurs du texte dans le noir :
+  leur garder un contraste d'au moins 4,5 (texte) et 3 (grands titres) avec `--wall`.
+- **Le CV** : déposer `cv.pdf` à la racine du dépôt, puis retirer le commentaire autour du lien
+  « CV » dans `<header class="bar">` de `index.html`.
 - **Une capture d'écran** : remplacer le fichier dans `images/`, puis mettre à jour les
-  attributs `width` et `height` de ses balises `<img>` et l'étiquette `data-label` de sa scène
-  (« Viewport — largeur × hauteur »). Une capture n'est jamais agrandie au-delà de sa taille
-  réelle : la fournir en au moins 1200 px de large pour qu'elle remplisse bien la scène.
-  Dans le défilé elle est volontairement ramenée à une seule teinte (voir
-  [Le défilé](#le-défilé)) ; c'est dans la page du projet qu'elle apparaît en couleurs.
+  attributs `width` et `height` de ses balises `<img>` (accueil et page du projet).
 
 ## Ajouter un projet
 
-Il n'y a pas de générateur : un projet existe à trois endroits de `index.html`, et quelques
-compteurs sont écrits en dur. Dans l'ordre :
-
-1. **La diapositive** (dans `<div class="deck">`) : dupliquer un bloc `<a class="slide sheet">`.
-   Adapter son `id` (`s-identifiant`), l'étiquette, le titre, la description, les technos et le
-   lien `href="#identifiant"`. Dans la scène, mettre soit une capture (`<img class="shot">`),
-   soit un schéma (`<div class="flow">`). La classe de la scène donne sa couleur à toute la
-   diapositive : alterner `stage ink` (noir) et `stage red` (rouge) d'un projet à l'autre.
-   L'inclinaison du titre alterne toute seule, et sa taille se cale sur sa longueur.
-2. **Le point** (dans `<nav class="dots">`) : un lien `<a href="#s-identifiant">` de plus, à la
-   même position que la diapositive.
-3. **La page du projet** (fin du fichier) : dupliquer un bloc `<dialog class="work project">`.
-   Son `id` doit être celui du lien de la diapositive, et l'`id` de son `<h2>` doit
-   correspondre à son attribut `aria-labelledby`. Les pages sont dans le même ordre que les
-   diapositives : la couleur de leur en-tête alterne toute seule (noir, rouge, noir…) et doit
-   donc tomber sur celle de la scène de la diapositive.
-4. **La chaîne « Projet suivant »** : chaque page pointe vers la suivante, la dernière vers la
-   première. Il y a deux liens par page : le bouton de la barre du haut et le bandeau
-   `<a class="next">` du bas, qui porte aussi le titre et le numéro du projet suivant.
-5. **Les compteurs**, à mettre à jour partout :
-   - « 0X / 07 » dans l'étiquette de chaque diapositive, « Projet 0X / 07 » dans chaque page
-     et « Projet suivant — 0X / 07 » dans chaque bandeau ;
-   - « Voir mes 7 projets » et les compteurs `[ 2 ]`, `[ 3 ]`, `[ 2 ]` sur la présentation ;
-   - le chiffre « projets » de la carte claire d'« À propos ».
-6. **Optionnel, le tirage de la présentation** : un bloc `<a class="print">` dans
-   `<div class="prints">`. La mise en page est prévue pour quatre tirages (quatre règles
-   `.print:nth-child(…)` dans `style.css`).
-
-Limite connue : la liste animée « pipeline » (classe `pipe`) est réglée pour sept étapes. Pour
-un autre nombre, adapter les règles `.pipe li:nth-child(…)` et les pourcentages des animations
-`step` et `step-mark` dans `style.css`.
+1. **Sur l'accueil** (dans `<section class="projects">`) : dupliquer un bloc
+   `<a class="piece">`, avec soit une capture (`<div class="photo" data-ombre>`), soit un schéma
+   (`<div class="flow">`, dont chaque `.node` porte `data-ombre`). Lui donner une place dans la
+   grille avec une règle `.piece:nth-child(…)` dans `style.css`.
+2. **Sa page** (fin du fichier) : dupliquer un bloc `<dialog class="work project">`. Son `id`
+   doit être celui du lien de l'accueil, et l'`id` de son `<h2>` celui de `aria-labelledby`.
+3. **La chaîne « Projet suivant »** : chaque page pointe vers la suivante, la dernière vers la
+   première, par deux liens (barre du haut et bas de page).
+4. **Le nombre de projets** dans le bouton « Voir mes 7 projets ».
 
 ## Comment ça marche
 
-### Le défilé
+### La lumière
 
-L'accueil est une piste (`<div class="deck">`) dont chaque diapositive remplit l'écran. Sur
-ordinateur elle est horizontale ; sur téléphone et tablette à la verticale elle descend,
-parce que c'est le geste qu'on fait naturellement sur un écran tenu en main (voir
-[Les tailles d'écran](#les-tailles-décran)). Dans les deux sens le mouvement est celui du
-navigateur, un défilement natif aimanté (`scroll-snap`) : au doigt et au pavé tactile il n'y
-a aucun code. `script.js`
-ajoute seulement les autres façons d'avancer (glisser à la souris, molette, flèches du
-clavier, points) et se contente à chaque fois de demander au navigateur d'amener une
-diapositive à l'écran.
+`lumiere.js` dessine dans un seul `<canvas>`, derrière le contenu. Le HTML lui désigne quoi
+éclairer :
 
-Ce qui bouge pendant le glissement est écrit en CSS, piloté par la position de chaque
-diapositive (`view-timeline`) : le titre va moins vite que sa diapositive, si bien que celui
-du projet voisin dépasse toujours au bord de l'écran ; ses lettres s'écartent pendant le
-mouvement ; le visuel arrive de travers et se pose droit ; la frontière entre deux projets
-penche en avançant puis se redresse.
+| Attribut | Effet |
+|---|---|
+| `data-ombre` | Le bloc projette l'ombre de son rectangle (une légère rotation CSS est prise en compte). |
+| `data-relief` | Chaque lettre du titre projette l'ombre de son contour exact. |
+| `data-eclaire` | Pas d'ombre, mais l'élément s'éclaire à l'approche de la lampe. |
 
-Deux règles gardent ce mouvement net, à respecter si on y touche :
+Chaque élément reçoit en retour `--lit` (lumière reçue, de 0 à 1, réduite si un autre bloc fait
+écran) et `--lx` / `--ly` (position de la lampe chez lui). C'est `style.css` qui en tire les
+couleurs : une capture est grise et sombre, sauf là où passe le halo.
 
-- **Un seul ordre d'empilement** pour toutes les diapositives (scène, petits textes, bord en
-  biais de la suivante, titres géants), décrit au-dessus de `.sheet` dans `style.css`. Rien
-  ne passe ainsi tantôt devant, tantôt derrière.
-- **Seulement des transformations et de l'opacité, avec des longueurs fixes** (pas de
-  pourcentage) dans ces animations : le navigateur peut alors les confier à la carte
-  graphique, au même rythme que le défilement. L'écartement des lettres, qui refait la mise
-  en page, est une animation à part et n'existe que sur grand écran.
+La géométrie : la lampe flotte au-dessus du mur, donc un point `P` d'un objet projette son ombre
+en `L + (P - L) × k`. Chaque arête qui tourne le dos à la lampe donne un quadrilatère, et leur
+réunion fait l'ombre. Le calcul est répété depuis 15 points de l'ampoule, ce qui donne une vraie
+pénombre : nette au pied de l'objet, floue au loin. Le contour des lettres est relevé une seule
+fois par lettre, en la dessinant hors écran.
 
-Le titre passe devant le visuel. Pour qu'il reste lisible quelle que soit la capture, celle-ci
-est ramenée à une seule teinte dans le défilé : imprimée en noir sur les scènes rouges
-(`mix-blend-mode: multiply`, qui ne peut que foncer le fond), grisée et atténuée sur les
-scènes noires.
+Pour rester fluide : le canvas est dessiné à 50 % de la taille de l'écran, la boucle
+`requestAnimationFrame` s'arrête dès que plus rien ne bouge, les objets hors de portée sont
+ignorés, et si les images ralentissent durablement le calcul passe à 5 points et 40 %.
+
+Réglages utiles : `BULB` (douceur des ombres), les deux `k` dans `draw` (longueur des ombres), et
+les paliers du dégradé, juste après (intensité et étendue du halo).
+
+- **Souris** : la lampe suit avec un peu d'inertie. **Doigt** : elle suit le toucher puis revient
+  en haut de l'écran. **Clavier** : elle va éclairer l'élément qui a le focus.
+- **Plafonnier** : le choix est gardé dans le `localStorage` du navigateur. Un visiteur dont le
+  système demande plus de contraste arrive pièce allumée.
 
 ### Les pages
 
-Chaque projet a sa page, et « À propos » aussi : un élément `<dialog class="work">` affiché en
-plein écran. `script.js` ouvre celle que désigne l'ancre de l'adresse (`…/#watchd`), ou qui
-contient l'élément désigné (`…/#contact` ouvre « À propos » à la hauteur du contact). Passer
-par l'adresse donne trois choses sans routeur :
+Chaque projet a sa page, et « À propos » aussi : un `<dialog class="work">` plein écran.
+`script.js` ouvre celle que désigne l'ancre de l'adresse (`…/#watchd`), ou qui contient l'élément
+désigné (`…/#contact`). Chaque page a donc un lien partageable, et le bouton « précédent » la
+referme. « Projet suivant » remplace l'entrée d'historique : un seul retour ramène à l'accueil,
+sur le projet qu'on vient de quitter.
 
-- chaque page a un lien partageable ;
-- le bouton « précédent » du navigateur la referme ;
-- sans JavaScript, l'ancre suffit à l'afficher (règle `@media (scripting: none)`).
-
-« Projet suivant » remplace l'entrée d'historique au lieu d'en ajouter une : un seul retour
-arrière ramène toujours au défilé, sur la diapositive du projet qu'on vient de quitter.
-
-### La continuité entre les écrans
-
-Ouvrir un projet ne « change pas de page ». L'en-tête de la page remplit l'écran comme la
-diapositive, dans la même couleur, avec le même visuel **exactement au même endroit** (les
-variables `--zt`, `--zb`, `--zx` de `style.css`, partagées par les deux) : seuls le titre et
-les textes changent. `script.js` enveloppe le changement dans l'API
-[View Transitions](https://developer.mozilla.org/docs/Web/API/View_Transition_API) du
-navigateur, qui fait trois choses (fin de `style.css`) :
-
-- le titre de la diapositive et celui de la page portent le même `view-transition-name` : il
-  se redresse en grossissant ;
-- les deux barres du haut (celle du défilé, celle des pages) se relaient au lieu de se
-  superposer ;
-- tout le reste se fond d'un seul bloc.
-
-Le bandeau « Projet suivant » fonctionne de la même façon : son titre devient celui de la page
-suivante, qui se découvre par le bas à partir du bandeau. À la fermeture, on retombe sur la
-diapositive du projet quitté, que le défilé a rejointe dès l'ouverture de la page. Là où l'API
+Une page modale recouvre tout le document : à son ouverture, le canvas et l'interrupteur sont
+déplacés dedans (`Lumiere.enter`). Le titre et la capture voyagent d'un écran à l'autre avec l'API
+[View Transitions](https://developer.mozilla.org/docs/Web/API/View_Transition_API) ; là où elle
 n'existe pas, le changement est immédiat.
-
-### Les tailles d'écran
-
-Une diapositive remplit toujours exactement l'écran : chaque disposition doit y tenir. La
-section « Petits écrans » de `style.css` en prévoit quatre : large (ordinateur, tablette à
-l'horizontale), tablette à la verticale (≤ 900 px : présentation et pages sur une colonne),
-téléphone à la verticale (≤ 620 px : le visuel en haut, les textes dessous, un mot du titre
-par ligne) et téléphone à l'horizontale (≤ 520 px de haut : disposition en largeur, réduite
-à l'essentiel).
-
-**Sur les trois dernières, le défilé est vertical.** Le bloc « Défilé vertical » de la même
-section retourne la piste, et tout suit : les points passent en colonne sur le bord droit,
-une invitation « Défiler » apparaît au bas de la présentation, les flèches des boutons
-pointent vers le bas, et les animations changent de sens (les titres montent en place au
-lieu de glisser de côté, le bord en biais se déploie en hauteur). La condition de ce bloc
-figure à deux endroits de `style.css` (sections 9 et 10) : les garder identiques. `script.js`
-ne la répète pas, il lit le sens sur la piste elle-même.
-
-### Les rotations
-
-Chaque bloc concerné déclare son angle de départ dans la variable CSS `--tilt` (et son angle
-de repos dans `--rest` s'il ne finit pas droit). Dans les pages, l'animation `settle` de
-`style.css` fait le trajet, pilotée par le défilement (`animation-timeline: view()`). Les
-titres géants, eux, restent inclinés : `--rest` vaut -4° ou 4° selon le projet.
-
-Dans les navigateurs sans animations liées au défilement, `script.js` pose une classe `.in`
-quand le bloc entre à l'écran et le même geste se joue en transition ; le défilé, lui, reste
-simplement statique d'une diapositive à l'autre.
 
 ### Sans JavaScript, sans animations
 
-- **Sans JavaScript** : tout le contenu est lisible, le défilé se parcourt au doigt, au pavé
-  tactile ou par ses points, les pages s'ouvrent par leur ancre. Seuls les effets (mot
-  tournant, heure, compteurs, transitions entre écrans) manquent.
-- **Animations réduites** (réglage du système) : tout est statique.
+- **Sans JavaScript** : le site s'affiche en version claire, les pages s'ouvrent par leur ancre.
+- **Animations réduites** (réglage du système) : la lampe reste fixe en haut de l'écran, les
+  ombres ne bougent qu'avec le défilement.
 
 ## Sécurité
 
@@ -232,27 +154,18 @@ aucune donnée de visiteur traitée, aucun script tiers. Les protections en plac
 
 ## Accessibilité
 
-- Navigation complète au clavier, focus toujours visible : les flèches (ou page suivante /
-  précédente) pour le défilé, Tab pour atteindre chaque diapositive (elle vient alors à
-  l'écran), Entrée pour ouvrir son projet.
+- Navigation complète au clavier, focus toujours visible.
 - Les pages sont de vrais `<dialog>` modaux : focus piégé dedans, fermeture par Échap.
-- Le point de la diapositive affichée porte `aria-current`.
-- Les éléments décoratifs (icônes, lettres animées, tirages de la présentation) sont cachés
-  aux lecteurs d'écran ; le texte réel leur est fourni à part quand il est découpé.
+- L'interrupteur est un bouton `role="switch"`.
+- Dans le noir comme sous la lampe, les textes gardent un contraste d'au moins 4,5 pour 1, et
+  les très grands titres d'au moins 3.
 - Les animations respectent le réglage « réduire les animations » du système.
-- Contrastes de texte d'au moins 4,5 pour 1, y compris le blanc sur le rouge et les titres
-  qui passent devant une capture.
-- Sur écran tactile, les points et les liens du haut ont une zone de toucher agrandie.
 
 ## Navigateurs
 
-Versions récentes de Chrome, Edge, Safari et Firefox. Le site utilise des fonctions CSS de
-2022-2023 (`:has()`, unités `svh` / `dvh`, propriétés `rotate` / `translate`,
-`:nth-child(… of …)`) : sur un navigateur plus ancien la mise en page sera dégradée.
-
-Les animations liées au défilement et les View Transitions ne sont pas disponibles partout ;
-voir [Les rotations](#les-rotations) et
-[La continuité entre les écrans](#la-continuité-entre-les-écrans) pour les replis.
+Versions récentes de Chrome, Edge, Safari et Firefox. Le site utilise des fonctions CSS de 2023
+(`:has()`, `color-mix()`, unités `svh` / `dvh`, propriétés `rotate` / `translate`) : sur un
+navigateur plus ancien la mise en page sera dégradée.
 
 ## Mise en ligne sur Cloudflare Pages
 
@@ -272,7 +185,5 @@ la console n'affiche aucune ressource bloquée.
 ## Crédits
 
 - Conception et développement : Dorian Vidal.
-- Inspirations visuelles : [The Line Studio](https://thelinestudio.com/) et
-  [Robin Mastromarino](http://robinmastromarino.com/).
 - Police : [Archivo](https://fonts.google.com/specimen/Archivo), sous licence SIL Open Font
   License, servie par Google Fonts.
