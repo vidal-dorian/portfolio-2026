@@ -1,694 +1,521 @@
 <!DOCTYPE html>
 <html lang="fr">
 <!--
-    Portfolio de Dorian Vidal : une seule page, sans build ni dépendance.
+Portfolio de Dorian Vidal : une seule page, sans build ni dépendance.
 
-    Ordre du fichier : barre fixe, le défilé (une diapositive de présentation puis une par
-    projet), la page « À propos » (à propos, stack, contact), puis une page par projet. Les
-    pages sont des <dialog> plein écran.
-    Mode d'emploi (modifier un texte, ajouter un projet, déployer) : voir README.md.
+La page est un théâtre de papier : une scène d'ouverture, puis des feuilles de carton qui
+passent l'une devant l'autre, puis une fiche <dialog> par projet.
+Chaque <div class="l"> est un calque découpé : data-z est sa profondeur (de combien il bouge),
+data-h sa hauteur au-dessus du calque précédent (de combien son ombre s'écarte).
+Mode d'emploi : README.md.
 -->
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dorian Vidal — Développeur logiciel</title>
-    <meta name="description" content="Portfolio de Dorian Vidal, étudiant en BUT Informatique à Rodez : API REST en C#, PHP, Java et Python. Disponible pour un stage ou une alternance.">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23dc2a0c'/><text x='50' y='70' font-size='56' font-weight='900' font-family='sans-serif' text-anchor='middle' fill='%23f8f8f8'>DV</text></svg>">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dorian Vidal, développeur logiciel</title>
+<meta name="description" content="Portfolio de Dorian Vidal, étudiant en BUT Informatique à Rodez : API REST en C#, PHP, Java et Python. Disponible pour un stage ou une alternance.">
+<meta name="theme-color" content="#16332c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23eab64b'/><circle cx='64' cy='38' r='20' fill='%23f8e7b4'/><path d='M0 66L30 48L62 70L100 50V100H0Z' fill='%23b1432a'/><path d='M0 84L40 70L100 86V100H0Z' fill='%2316332c'/></svg>">
+<link rel="preload" href="fonts/londrina-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
-    <!-- Flèche réutilisée partout avec <use href="#i-arrow"> -->
-    <svg class="sprite" aria-hidden="true">
-        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M2 12h20M14 4l8 8-8 8"/></symbol>
-    </svg>
+<!-- Les papiers : une couleur (style.css) et le grain par-dessus -->
+<svg class="papiers" aria-hidden="true"><defs>
+<image id="grain" href="images/papier.webp" width="512" height="512"/>
+<pattern id="p-sun" width="512" height="512" patternUnits="userSpaceOnUse"><rect class="f-sun" width="512" height="512"/><use href="#grain"/></pattern>
+<pattern id="p-paper" width="512" height="512" patternUnits="userSpaceOnUse"><rect class="f-paper" width="512" height="512"/><use href="#grain"/></pattern>
+<pattern id="p-sky" width="512" height="512" patternUnits="userSpaceOnUse"><rect class="f-sky" width="512" height="512"/><use href="#grain"/></pattern>
+<pattern id="p-ochre" width="512" height="512" patternUnits="userSpaceOnUse"><rect class="f-ochre" width="512" height="512"/><use href="#grain"/></pattern>
+<pattern id="p-brick" width="512" height="512" patternUnits="userSpaceOnUse"><rect class="f-brick" width="512" height="512"/><use href="#grain"/></pattern>
+<pattern id="p-rust" width="512" height="512" patternUnits="userSpaceOnUse"><rect class="f-rust" width="512" height="512"/><use href="#grain"/></pattern>
+<pattern id="p-moss" width="512" height="512" patternUnits="userSpaceOnUse"><rect class="f-moss" width="512" height="512"/><use href="#grain"/></pattern>
+<pattern id="p-leaf" width="512" height="512" patternUnits="userSpaceOnUse"><rect class="f-leaf" width="512" height="512"/><use href="#grain"/></pattern>
+<pattern id="p-fir" width="512" height="512" patternUnits="userSpaceOnUse"><rect class="f-fir" width="512" height="512"/><use href="#grain"/></pattern>
+<pattern id="p-night" width="512" height="512" patternUnits="userSpaceOnUse"><rect class="f-night" width="512" height="512"/><use href="#grain"/></pattern>
+<pattern id="p-ink" width="512" height="512" patternUnits="userSpaceOnUse"><rect class="f-ink" width="512" height="512"/><use href="#grain"/></pattern>
+</defs></svg>
 
-    <header class="bar">
-        <a class="logo" href="#accueil">Dorian<span>.</span>Vidal</a>
-        <p class="status">Disponible (stage / alternance)</p>
-        <p class="place">Rodez, France<span class="clock"></span></p>
-        <nav aria-label="Pages">
-            <a href="#a-propos">À propos</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
+<header class="lambrequin">
+<a class="nom" href="#accueil">Dorian Vidal</a>
+<nav aria-label="Sections">
+<a href="#projets">Projets</a>
+<a href="#a-propos">À propos</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
 
-    <!-- ==================== LE DÉFILÉ ==================== -->
-    <!-- L'accueil est un défilé plein écran : une diapositive de présentation, puis une par
-         projet. Sur grand écran il est horizontal (on glisse, ou molette, clavier, points en
-         bas à gauche) ; sur téléphone et tablette à la verticale il descend, comme une page
-         ordinaire, et les points passent sur le bord droit. -->
-    <main>
-        <div class="deck" id="projets">
-            <!-- Diapositive 00 : présentation -->
-            <section class="slide hero" id="accueil">
-                <h1 class="sr">Dorian Vidal, développeur logiciel</h1>
-                <p class="hero-title" aria-hidden="true">Développeur <span class="swap">logiciel</span></p>
-                <div class="hero-side">
-                    <p class="hero-lead">
-                        Passionné par le développement logiciel et les nouvelles technologies.
-                        Actuellement en 3<sup>e</sup> année de BUT Informatique, je construis des solutions
-                        élégantes et efficaces.
-                    </p>
-                    <p class="actions">
-                        <a class="btn light" href="#s-api-itop">Voir mes 7 projets<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                        <a class="btn light ghost" href="#contact">Me contacter</a>
-                    </p>
-                    <p class="links">
-                        <a class="link" href="#s-api-itop">Stage<sup>[ 2 ]</sup><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                        <a class="link" href="#s-revisst">SAE<sup>[ 3 ]</sup><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                        <a class="link" href="#s-watchd">Perso<sup>[ 2 ]</sup><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                    </p>
-                </div>
+<main>
+<!-- ==================== OUVERTURE ==================== -->
+<div class="ouverture">
+<section class="theatre" id="accueil" data-stage>
 
-                <!-- Tirages de travers : ils se redressent au survol et ouvrent la page du projet -->
-                <div class="prints">
-                    <a class="print" href="#revisst">
-                        <img src="images/GrilleRevisst.webp" alt="" width="1276" height="850">
-                        <span>03 — ReviSST</span>
-                    </a>
-                    <a class="print" href="#wemember">
-                        <img src="images/AccueilWemember.png" alt="" width="1905" height="912">
-                        <span>04 — Wemember</span>
-                    </a>
-                    <a class="print" href="#watchd">
-                        <img src="images/Watchd.jpg" alt="" width="800" height="600">
-                        <span>06 — Watchd</span>
-                    </a>
-                    <a class="print" href="#gestionprojet">
-                        <img src="images/GestionProjetDashboard.png" alt="" width="1440" height="900">
-                        <span>07 — GestionProjet-IUT</span>
-                    </a>
-                </div>
+<div class="l soleil" data-z="-3" data-h="0"><svg viewBox="0 0 1600 900"><path fill="url(#p-sun)" d="M1126 312.9L1118 331.7L1108.7 348.4L1096.4 364.3L1081.5 378.5L1064.4 391.5L1047.7 400.3L1027.7 409.1L1008.3 413.5L987.6 416.7L967.4 415.2L947.3 408.9L928.2 403L908.8 393.5L892.2 383.4L877.5 369.4L865.3 352.7L854 336.7L844.8 317.5L838.4 298.1L836.3 278L834.5 257.5L837.4 237.1L841.5 217L851.3 197.6L862.1 180.8L872.9 165.4L888.3 151.6L904.5 137.4L922.7 127.3L942.2 120.6L961.9 116.5L982.4 113.8L1003 116.2L1023.1 121.4L1042.6 125.9L1061.6 134.5L1077.1 147.3L1093.2 161.9L1105.9 177.1L1115.7 194.4L1126.3 212.8L1130.4 232L1135.8 252.3L1134.6 272.6L1133.7 293.1Z"/></svg></div>
+<div class="l soleil" data-z="-1" data-h="3"><svg viewBox="0 0 1600 900"><path fill="url(#p-paper)" d="M1052.2 343.9L1038.4 354.9L1023.6 360.9L1006.6 366L989.7 368.9L972.5 367.7L956.1 364.6L939.8 358.8L924.3 350.3L911.7 339L900.3 325.1L890.9 311.4L884.6 295.3L882.1 278.3L882.1 261.1L884.2 244.3L888.6 227.9L895.8 212.7L906.3 198.7L918.1 186.2L932 175.1L946.7 169.1L963.4 163.7L980.3 162L997.5 160.5L1014.2 165.2L1029.8 172.3L1044.9 180.6L1058.8 191.8L1068.4 203.6L1078.3 219.3L1084.7 235.3L1088.2 251.6L1089.8 268.9L1086.3 285.9L1081.3 302.7L1074.6 318.2L1064.3 331.4Z"/></svg></div>
+<div class="l nuages" data-z="2" data-h="6"><svg viewBox="0 0 1600 900"><path fill="url(#p-paper)" d="M1230 165L1221 145.5L1245 127.5L1270.5 129L1285.5 99L1320 87L1353 102L1365 121.5L1398 114L1422 132L1449 141L1455 162L1395 169.5L1305 166.5Z"/><path fill="url(#p-paper)" d="M954 350L949.2 339.6L962 330L975.6 330.8L983.6 314.8L1002 308.4L1019.6 316.4L1026 326.8L1043.6 322.8L1056.4 332.4L1070.8 337.2L1074 348.4L1042 352.4L994 350.8Z"/><path fill="url(#p-paper)" d="M43 300L36.4 285.7L54 272.5L72.7 273.6L83.7 251.6L109 242.8L133.2 253.8L142 268.1L166.2 262.6L183.8 275.8L203.6 282.4L208 297.8L164 303.3L98 301.1Z"/><path class="fil" d="M1335-60V90M1010-60V312M120-60V246"/></svg></div>
+<div class="l" data-z="4" data-h="6"><svg viewBox="0 0 1600 900"><path fill="url(#p-ochre)" d="M-120 1100L-120 520C-90 511.7 0 485 60 470C120 455 178.3 430 240 430C301.7 430 363.3 472.5 430 470C496.7 467.5 568.3 417.5 640 415C711.7 412.5 790 457.5 860 455C930 452.5 988.3 402.5 1060 400C1131.7 397.5 1216.7 441.7 1290 440C1363.3 438.3 1428.3 391.7 1500 390C1571.7 388.3 1683.3 423.3 1720 430V1100Z"/></svg></div>
+<div class="l" data-z="8" data-h="8"><svg viewBox="0 0 1600 900"><path fill="url(#p-brick)" fill-rule="evenodd" d="M1130 583L1130 440.6L1141.2 415L1370 415L1384.4 440.6L1384.4 583ZM1144.4 447L1144.4 405.4L1147.6 392.6L1150.8 405.4L1150.8 447ZM1179.6 447L1179.6 405.4L1182.8 392.6L1186 405.4L1186 447ZM1214.8 447L1214.8 405.4L1218 392.6L1221.2 405.4L1221.2 447ZM1250 447L1250 405.4L1253.2 392.6L1256.4 405.4L1256.4 447ZM1285.2 447L1285.2 405.4L1288.4 392.6L1291.6 405.4L1291.6 447ZM1320.4 447L1320.4 405.4L1323.6 392.6L1326.8 405.4L1326.8 447ZM1355.6 447L1355.6 405.4L1358.8 392.6L1362 405.4L1362 447ZM1158 511L1158 467.8L1165.2 453.4L1172.4 467.8L1172.4 511ZM1193.2 511L1193.2 467.8L1200.4 453.4L1207.6 467.8L1207.6 511ZM1228.4 511L1228.4 467.8L1235.6 453.4L1242.8 467.8L1242.8 511ZM1263.6 511L1263.6 467.8L1270.8 453.4L1278 467.8L1278 511ZM1298.8 511L1298.8 467.8L1306 453.4L1313.2 467.8L1313.2 511ZM1334 511L1334 467.8L1341.2 453.4L1348.4 467.8L1348.4 511Z"/><path fill="url(#p-brick)" d="M326.8 511.9L357 479.5L387.2 511.9L383.9 511.9L383.9 584L330 584L330 511.9ZM377.3 544.7L412.9 516.1L448.5 544.7L444.6 544.7L444.6 584L381.1 584L381.1 544.7ZM433 538.8L452.9 522.7L472.9 538.8L470.8 538.8L470.8 584L435.1 584L435.1 538.8ZM462.3 519.6L491.1 501.6L519.9 519.6L516.8 519.6L516.8 584L465.4 584L465.4 519.6ZM508.3 506.1L530.6 488.2L552.9 506.1L550.5 506.1L550.5 584L510.7 584L510.7 506.1ZM539.4 483h7v26h-7zM546.6 517.6L568.1 504.1L589.7 517.6L587.4 517.6L587.4 584L548.9 584L548.9 517.6ZM576.6 497.3h7v26h-7zM585.1 510.4L604.2 498.5L623.4 510.4L621.3 510.4L621.3 584L587.1 584L587.1 510.4ZM612.6 521.2L648.8 482.3L685.1 521.2L681.2 521.2L681.2 584L616.5 584L616.5 521.2ZM666.7 536.9L703.1 507.7L739.5 536.9L735.6 536.9L735.6 584L670.6 584L670.6 536.9ZM717.4 506.8h7v26h-7zM725 539.3L747 525.5L769 539.3L766.6 539.3L766.6 584L727.3 584L727.3 539.3ZM755.6 518.8h7v26h-7zM762 518.6L791.6 486.9L821.1 518.6L817.9 518.6L817.9 584L765.2 584L765.2 518.6ZM803.2 487h7v26h-7zM807.1 523.9L840.8 496.8L874.5 523.9L870.9 523.9L870.9 584L810.7 584L810.7 523.9ZM854 495.1h7v26h-7zM862.1 534.2L884.3 520.3L906.5 534.2L904.1 534.2L904.1 584L864.5 584L864.5 534.2ZM896.2 520.7L922.5 499.6L948.8 520.7L946 520.7L946 584L899.1 584L899.1 520.7ZM932.8 495.6h7v26h-7zM940 543.9L959.2 531.8L978.4 543.9L976.3 543.9L976.3 584L942 584L942 543.9ZM973.7 534.7L994.9 517.7L1016.1 534.7L1013.8 534.7L1013.8 584L976 584L976 534.7ZM1003.2 512.1h7v26h-7zM1005.9 510.3L1034.3 492.5L1062.8 510.3L1059.7 510.3L1059.7 584L1008.9 584L1008.9 510.3Z"/><path fill="url(#p-brick)" d="M1382.1 546.8L1409.4 529.7L1436.7 546.8L1433.8 546.8L1433.8 602L1385 602L1385 546.8ZM1420.1 524.2h7v26h-7zM1428 542.7L1453.1 515.8L1478.2 542.7L1475.5 542.7L1475.5 602L1430.7 602L1430.7 542.7ZM1462.9 514h7v26h-7zM1468.3 562.1L1498.4 537.9L1528.4 562.1L1525.2 562.1L1525.2 602L1471.5 602L1471.5 562.1ZM1510.2 535.1h7v26h-7zM1520.8 544.6L1556.9 522L1593 544.6L1589.1 544.6L1589.1 602L1524.6 602L1524.6 544.6ZM1571 518.6h7v26h-7zM1574.6 521.5L1602.7 491.4L1630.8 521.5L1627.8 521.5L1627.8 602L1577.6 602L1577.6 521.5ZM1613.8 490.8h7v26h-7zM1621.1 523.2L1654.3 496.5L1687.5 523.2L1684 523.2L1684 602L1624.7 602L1624.7 523.2ZM1667.4 494.7h7v26h-7z"/><path fill="url(#p-brick)" d="M-120 1100L-120 640C-80 635 33.3 619.2 120 610C206.7 600.8 303.3 593.3 400 585C496.7 576.7 616.7 568.3 700 560C783.3 551.7 833.3 541.7 900 535C966.7 528.3 1033.3 520 1100 520C1166.7 520 1233.3 524.2 1300 535C1366.7 545.8 1430 567.5 1500 585C1570 602.5 1683.3 630.8 1720 640V1100Z"/><path fill="url(#p-brick)" fill-rule="evenodd" d="M1049 584.2L1049 412L1045.7 410.4L1045.7 403.8L1052.3 403L1052.3 330L1049 328.4L1049 321.8L1060.5 321L1062.1 264.4L1058.8 262.8L1058.8 257L1070.3 256.2L1072 233.2L1079.3 230.8L1080.2 213.6L1085.9 207L1087.5 197.2L1085.1 187.3L1088.4 182.4L1090 174.2L1092.5 182.4L1094.9 187.3L1092.5 197.2L1094.1 207L1099.8 213.6L1100.7 230.8L1108 233.2L1109.7 256.2L1121.2 257L1121.2 262.8L1117.9 264.4L1119.5 321L1131 321.8L1131 328.4L1127.7 330L1127.7 403L1134.3 403.8L1134.3 410.4L1131 412L1131 584.2ZM1048.2 322.6L1048.2 313L1052.3 301.3L1056.4 313L1056.4 322.6ZM1123.6 322.6L1123.6 313L1127.7 301.3L1131.8 313L1131.8 322.6ZM1059.2 257.8L1059.2 250.5L1062.1 241.4L1065 250.5L1065 257.8ZM1115 257.8L1115 250.5L1117.9 241.4L1120.8 250.5L1120.8 257.8ZM1065.4 389L1065.4 354.8L1072 341.5L1078.5 354.8L1078.5 389ZM1083.4 389L1083.4 351.3L1090 336.6L1096.6 351.3L1096.6 389ZM1101.5 389L1101.5 354.8L1108 341.5L1114.6 354.8L1114.6 389ZM1071.1 310.3L1071.1 284.3L1076.9 274.2L1082.6 284.3L1082.6 310.3ZM1087.5 310.3L1087.5 282L1093.3 271L1099 282L1099 310.3ZM1104.3 308.7L1104.3 285.1L1108 275.9L1111.7 285.1L1111.7 308.7ZM1081.5 252.1L1081.5 241.5L1084.3 237.3L1087 241.5L1087 252.1ZM1093 252.1L1093 241.5L1095.7 237.3L1098.5 241.5L1098.5 252.1ZM1068.7 485.8L1068.7 444.5L1073.6 428.4L1078.5 444.5L1078.5 485.8ZM1101.5 485.8L1101.5 444.5L1106.4 428.4L1111.3 444.5L1111.3 485.8Z"/></svg></div>
+<h1 class="titre"><span class="mot">Dorian</span> <span class="mot">Vidal</span></h1>
 
-                <!-- Invitation à défiler : affichée seulement quand le défilé est vertical -->
-                <p class="hint" aria-hidden="true">Défiler<svg class="i"><use href="#i-arrow"/></svg></p>
-            </section>
+<div class="l" data-z="13" data-h="9"><svg viewBox="0 0 1600 900"><path fill="url(#p-moss)" d="M-120 1100L-120 600C-90 597.5 -3.3 581.3 60 585C123.3 588.7 190 608.2 260 622C330 635.8 406.7 662.5 480 668C553.3 673.5 625 662.2 700 655C775 647.8 850 625 930 625C1010 625 1101.7 657.2 1180 655C1258.3 652.8 1333.3 625.3 1400 612C1466.7 598.7 1526.7 579.5 1580 575C1633.3 570.5 1696.7 583.3 1720 585V1100Z"/><path fill="url(#p-moss)" d="M296.8 605.4h6.5v39h-6.5zM323.1 584.6L321.4 595.5L316.3 604.6L308.1 609.9L300 610.1L292.1 609L284.9 604.4L278.3 595L276.5 584.6L278.3 574.4L285 566L291.9 560.4L300 555.8L308.9 559.5L316 564.5L319.2 573.9Z"/><path fill="url(#p-moss)" d="M349.6 623.1h4.8v28.5h-4.8zM369.1 607.9L367.4 615.5L362.9 622.6L358 627.1L352 627.6L345.9 627.5L340.2 621.4L337.9 615.2L334.9 607.9L337.8 599.9L339.8 593.5L345.9 589.3L352 589.3L358.6 589.1L363.5 592.9L366.8 599.9Z"/><path fill="url(#p-moss)" d="M982.1 606.7h5.8v34.5h-5.8zM1005.4 588.3L1002.4 597.3L998.3 605.6L992.2 610.4L985 613.8L977.7 610.5L971 606.3L967.1 598.1L965.4 588.3L966.9 579.7L971.3 572L978 565.1L985 564.2L992.7 565.8L998.5 571.2L1003.2 578.7Z"/><path fill="url(#p-moss)" d="M1033 618.4h4v24h-4zM1047.9 605.6L1047.1 611.8L1045 617.5L1040.2 621.7L1035 622.3L1029.7 621.1L1025.4 617.8L1022.5 612.1L1021.4 605.6L1022.1 598.8L1024.8 594.1L1029.8 589.1L1035 589.7L1039.9 590.2L1044 594.2L1046.8 599Z"/><path fill="url(#p-moss)" d="M1457 573.6h6v36h-6zM1481.2 554.4L1477.9 564.3L1474.7 571.3L1468.2 579.2L1460 581.2L1452.3 577.6L1444.6 573L1442 564L1439.6 554.4L1442 545L1445.1 537.8L1452.1 531.3L1460 529.8L1467.9 531.1L1473.5 535.4L1479.6 544.1Z"/><path fill="url(#p-moss)" d="M758.4 640.8h3.2v17.6h-3.2zM760 578.4L766.4 602.4L768.8 624.8L765.6 644L754.4 644L751.2 626.4L754.4 600.8Z"/><path fill="url(#p-moss)" d="M783 636h4v22h-4zM785 558L793 588L796 616L792 640L778 640L774 618L778 586Z"/><path fill="url(#p-moss)" d="M810.5 635.5h3v16.5h-3zM812 577L818 599.5L820.2 620.5L817.2 638.5L806.8 638.5L803.8 622L806.8 598Z"/><path fill="url(#p-moss)" d="M1288.2 625.4h3.6v19.8h-3.6zM1290 555.2L1297.2 582.2L1299.9 607.4L1296.3 629L1283.7 629L1280.1 609.2L1283.7 580.4Z"/><path fill="url(#p-moss)" d="M1315.7 615.9h4.6v25.3h-4.6zM1318 526.2L1327.2 560.7L1330.7 592.9L1326 620.5L1310 620.5L1305.3 595.2L1310 558.4Z"/><path fill="url(#p-moss)" d="M556.3 634L591 603L625.7 634L622 634L622 680L560 680L560 634Z"/><path fill="url(#p-moss)" d="M609.6 644L632 624L654.4 644L652 644L652 680L612 680L612 644Z"/></svg></div>
+<div class="l" data-z="19" data-h="11"><svg viewBox="0 0 1600 900"><path fill="url(#p-leaf)" d="M-120 1100L-120 735C-80 729.2 36.7 710.5 120 700C203.3 689.5 296.7 673.7 380 672C463.3 670.3 536.7 679.5 620 690C703.3 700.5 793.3 729.7 880 735C966.7 740.3 1056.7 733.2 1140 722C1223.3 710.8 1303.3 681.7 1380 668C1456.7 654.3 1543.3 643 1600 640C1656.7 637 1700 648.3 1720 650V1100Z"/><path fill="url(#p-leaf)" d="M70 592L89.5 631L80.5 629.5L98.5 665.5L85 664L107.5 703L74.5 701.5L74.5 724L65.5 724L65.5 701.5L32.5 704.5L55 664L41.5 667L59.5 629.5L50.5 632.5Z"/><path fill="url(#p-leaf)" d="M125 614L139.3 642.6L132.7 641.5L145.9 667.9L136 666.8L152.5 695.4L128.3 694.3L128.3 710.8L121.7 710.8L121.7 694.3L97.5 696.5L114 666.8L104.1 669L117.3 641.5L110.7 643.7Z"/><path fill="url(#p-leaf)" d="M20 642L33 668L27 667L39 691L30 690L45 716L23 715L23 730L17 730L17 715L-5 717L10 690L1 692L13 667L7 669Z"/><path fill="url(#p-leaf)" d="M1180 646L1191.7 669.4L1186.3 668.5L1197.1 690.1L1189 689.2L1202.5 712.6L1182.7 711.7L1182.7 725.2L1177.3 725.2L1177.3 711.7L1157.5 713.5L1171 689.2L1162.9 691L1173.7 668.5L1168.3 670.3Z"/><path fill="url(#p-leaf)" d="M1500 519L1522.1 563.2L1511.9 561.5L1532.3 602.3L1517 600.6L1542.5 644.8L1505.1 643.1L1505.1 668.6L1494.9 668.6L1494.9 643.1L1457.5 646.5L1483 600.6L1467.7 604L1488.1 561.5L1477.9 564.9Z"/><path fill="url(#p-leaf)" d="M1558 552L1573.6 583.2L1566.4 582L1580.8 610.8L1570 609.6L1588 640.8L1561.6 639.6L1561.6 657.6L1554.4 657.6L1554.4 639.6L1528 642L1546 609.6L1535.2 612L1549.6 582L1542.4 584.4Z"/><path fill="url(#p-leaf)" d="M1440 576L1454.3 604.6L1447.7 603.5L1460.9 629.9L1451 628.8L1467.5 657.4L1443.3 656.3L1443.3 672.8L1436.7 672.8L1436.7 656.3L1412.5 658.5L1429 628.8L1419.1 631L1432.3 603.5L1425.7 605.7Z"/><path fill="url(#p-leaf)" d="M900.2 686.2h9.5v57h-9.5zM935.5 655.8L932.9 671.7L927.1 682.6L917.2 694.8L905 694.4L893.2 694.8L881.9 684.8L876.9 670.1L871.8 655.8L876.9 639.6L881.7 626.4L893.4 617.1L905 613.9L917.3 619.8L928 625.9L933.9 641.3Z"/><path fill="url(#p-night)" d="M966.8 676.7L963 680.4L958 681.8L952.9 680.5L949.2 676.7L947.9 671.6L949.3 666.5L953 662.7L958 661.5L963.1 662.7L966.8 666.5L968.2 671.6ZM947.2 684.8L956.8 681.2L965.2 686L968.8 702.8L982 707.6L968.8 713.6L968.8 717.2L990.4 707.6L998.8 728L1006 729.2L1006 735.2L991.6 735.2L985.6 720.8L967.6 735.2L946 735.2L942.4 716ZM976 704L990.4 699.2L1001.2 677.6L1004.8 678.8L994 705.2L977.2 708.8Z"/></svg></div>
+<div class="l devant" data-z="27" data-h="14"><svg viewBox="0 0 1600 900"><path fill="url(#p-fir)" d="M-120 1500L-120 770C-66.7 766.3 93.3 753.3 200 748C306.7 742.7 416.7 735.7 520 738C623.3 740.3 723.3 755.3 820 762C916.7 768.7 1006.7 779.7 1100 778C1193.3 776.3 1276.7 762.5 1380 752C1483.3 741.5 1663.3 721.2 1720 715V1500Z"/></svg></div>
+<div class="avant">
+<p class="chapo">Étudiant en 3<sup>e</sup> année de BUT Informatique à Rodez, je développe des API et des applications en C#, Java, PHP et Python.</p>
+<p class="actions"><a class="etiquette claire" href="#projets">Voir mes 7 projets</a> <a class="etiquette" href="#contact">M'écrire</a></p>
+</div>
+<div class="l aile" data-z="40" data-h="18"><svg viewBox="0 0 400 700"><path fill="url(#p-night)" d="M-0.7 602.1Q-3.5 566.9 -30.7 544.4Q-27.9 579.6 -0.7 602.1ZM-0.7 602.1Q33.5 610.9 63.5 592.4Q29.4 583.7 -0.7 602.1ZM20.4 565.3Q20.2 531.7 -5.1 509.6Q-4.8 543.1 20.4 565.3ZM20.4 565.3Q52.3 575.9 81.4 559.1Q49.5 548.5 20.4 565.3ZM43.4 529.5Q45.5 497.7 22.1 476.1Q20 507.9 43.4 529.5ZM43.4 529.5Q72.8 541.8 100.8 526.6Q71.4 514.3 43.4 529.5ZM68.1 494.9Q72.4 465 50.7 444.1Q46.4 473.9 68.1 494.9ZM68.1 494.9Q95 508.7 121.9 494.9Q95 481.2 68.1 494.9ZM94.5 461.6Q100.9 433.8 80.7 413.6Q74.4 441.4 94.5 461.6ZM94.5 461.6Q118.8 476.6 144.5 464.1Q120.2 449.2 94.5 461.6ZM122.6 429.7Q130.7 404.1 112.1 384.7Q103.9 410.3 122.6 429.7ZM122.6 429.7Q144.2 445.7 168.6 434.3Q147 418.3 122.6 429.7ZM152.2 399.2Q161.9 375.9 144.6 357.4Q134.9 380.8 152.2 399.2ZM152.2 399.2Q171.1 416 194.2 405.6Q175.3 388.8 152.2 399.2ZM183.3 370.2Q194.4 349.3 178.3 331.8Q167.2 352.8 183.3 370.2ZM183.3 370.2Q199.5 387.6 221.3 377.9Q205 360.6 183.3 370.2ZM215.8 342.9Q228.1 324.3 213 308Q200.7 326.5 215.8 342.9ZM215.8 342.9Q229.3 360.5 249.7 351.5Q236.1 333.9 215.8 342.9ZM249.6 317.1Q262.9 301.1 248.7 285.9Q235.4 301.9 249.6 317.1ZM249.6 317.1Q260.5 334.9 279.5 326.4Q268.6 308.6 249.6 317.1ZM284.7 293.2Q298.7 279.7 285.3 265.7Q271.2 279.1 284.7 293.2ZM284.7 293.2Q292.9 310.8 310.5 302.6Q302.3 284.9 284.7 293.2ZM-20 636.9L-0.7 599L20.4 562.1L43.4 526.4L68.1 491.8L94.5 458.5L122.6 426.6L152.2 396.1L183.3 367.1L215.8 339.7L249.6 314L284.7 290L284.7 296.3L249.6 320.3L215.8 346L183.3 373.4L152.2 402.3L122.6 432.8L94.5 464.8L68.1 498.1L43.4 532.6L20.4 568.4L-0.7 605.2L-20 643.1Z"/><path fill="url(#p-night)" d="M-0.1 634.8Q10.1 604 -4.8 575.2Q-15.1 606 -0.1 634.8ZM-0.1 634.8Q25.7 654.5 57.8 649.6Q32 630 -0.1 634.8ZM31 611.1Q42.9 582.6 29.4 554.8Q17.6 583.4 31 611.1ZM31 611.1Q54.2 631.6 84.9 627.8Q61.7 607.4 31 611.1ZM63.3 589.1Q76.5 562.9 64.4 536.2Q51.2 562.4 63.3 589.1ZM63.3 589.1Q83.8 610 113 607.2Q92.5 586.3 63.3 589.1ZM96.6 568.6Q111 544.9 100.1 519.3Q85.8 543.1 96.6 568.6ZM96.6 568.6Q114.5 589.9 142.2 587.9Q124.3 566.6 96.6 568.6ZM131 549.9Q146.3 528.6 136.5 504.2Q121.2 525.5 131 549.9ZM131 549.9Q146.2 571.3 172.4 569.9Q157.2 548.5 131 549.9ZM166.2 532.9Q182.2 514.1 173.4 491Q157.3 509.8 166.2 532.9ZM166.2 532.9Q178.8 554.2 203.5 553.3Q190.9 532 166.2 532.9ZM202.2 517.7Q218.8 501.3 210.7 479.5Q194.1 495.8 202.2 517.7ZM202.2 517.7Q212.2 538.7 235.5 538.1Q225.4 517.1 202.2 517.7ZM238.9 504.2Q255.9 490.5 248.4 469.9Q231.5 483.7 238.9 504.2ZM238.9 504.2Q246.5 524.8 268.3 524.4Q260.8 503.9 238.9 504.2ZM-30 657.1L-0.1 631.9L31 608.3L63.3 586.2L96.6 565.8L131 547L166.2 530L202.2 514.8L238.9 501.4L238.9 507.1L202.2 520.5L166.2 535.8L131 552.8L96.6 571.5L63.3 591.9L31 614L-0.1 637.7L-30 662.9Z"/><path fill="url(#p-night)" d="M-4.5 658.2Q-14.4 633.3 -39.2 623Q-29.3 647.9 -4.5 658.2ZM-4.5 658.2Q22.3 656.8 40 636.7Q13.2 638 -4.5 658.2ZM2.6 626.7Q-5.2 602.3 -28.5 591.9Q-20.7 616.3 2.6 626.7ZM2.6 626.7Q28.1 627.2 45.4 608.5Q19.9 608 2.6 626.7ZM11.2 595.5Q5.6 572 -16.2 561.5Q-10.7 585.1 11.2 595.5ZM11.2 595.5Q35.3 597.9 52.3 580.5Q28.1 578.2 11.2 595.5ZM21.4 564.9Q17.8 542.2 -2.7 531.9Q0.9 554.5 21.4 564.9ZM21.4 564.9Q44 568.8 60.4 552.8Q37.8 548.9 21.4 564.9ZM33.1 534.8Q31.4 513.2 12.3 503Q13.9 524.6 33.1 534.8ZM33.1 534.8Q54.1 540.2 69.9 525.4Q48.9 519.9 33.1 534.8ZM46.3 505.3Q46.4 484.8 28.5 475Q28.4 495.4 46.3 505.3ZM46.3 505.3Q65.6 512 80.7 498.3Q61.4 491.6 46.3 505.3ZM60.9 476.5Q62.8 457.4 46 447.8Q44.2 467 60.9 476.5ZM60.9 476.5Q78.5 484.4 92.9 471.7Q75.3 463.8 60.9 476.5ZM77 448.5Q80.4 430.7 64.8 421.7Q61.4 439.4 77 448.5ZM77 448.5Q92.7 457.4 106.3 445.5Q90.6 436.6 77 448.5ZM94.5 421.3Q99.2 405.1 84.6 396.6Q79.8 412.8 94.5 421.3ZM94.5 421.3Q108.3 431.1 121 420Q107.2 410.2 94.5 421.3ZM-10 687.6L-4.5 655.8L2.6 624.3L11.2 593.2L21.4 562.5L33.1 532.4L46.3 502.9L60.9 474.1L77 446.1L94.5 418.9L94.5 423.7L77 450.9L60.9 478.9L46.3 507.7L33.1 537.1L21.4 567.3L11.2 597.9L2.6 629L-4.5 660.5L-10 692.4Z"/></svg></div>
+<div class="l aile droite" data-z="40" data-h="18"><svg viewBox="0 0 400 700"><path fill="url(#p-night)" d="M-0.7 602.1Q-3.5 566.9 -30.7 544.4Q-27.9 579.6 -0.7 602.1ZM-0.7 602.1Q33.5 610.9 63.5 592.4Q29.4 583.7 -0.7 602.1ZM20.4 565.3Q20.2 531.7 -5.1 509.6Q-4.8 543.1 20.4 565.3ZM20.4 565.3Q52.3 575.9 81.4 559.1Q49.5 548.5 20.4 565.3ZM43.4 529.5Q45.5 497.7 22.1 476.1Q20 507.9 43.4 529.5ZM43.4 529.5Q72.8 541.8 100.8 526.6Q71.4 514.3 43.4 529.5ZM68.1 494.9Q72.4 465 50.7 444.1Q46.4 473.9 68.1 494.9ZM68.1 494.9Q95 508.7 121.9 494.9Q95 481.2 68.1 494.9ZM94.5 461.6Q100.9 433.8 80.7 413.6Q74.4 441.4 94.5 461.6ZM94.5 461.6Q118.8 476.6 144.5 464.1Q120.2 449.2 94.5 461.6ZM122.6 429.7Q130.7 404.1 112.1 384.7Q103.9 410.3 122.6 429.7ZM122.6 429.7Q144.2 445.7 168.6 434.3Q147 418.3 122.6 429.7ZM152.2 399.2Q161.9 375.9 144.6 357.4Q134.9 380.8 152.2 399.2ZM152.2 399.2Q171.1 416 194.2 405.6Q175.3 388.8 152.2 399.2ZM183.3 370.2Q194.4 349.3 178.3 331.8Q167.2 352.8 183.3 370.2ZM183.3 370.2Q199.5 387.6 221.3 377.9Q205 360.6 183.3 370.2ZM215.8 342.9Q228.1 324.3 213 308Q200.7 326.5 215.8 342.9ZM215.8 342.9Q229.3 360.5 249.7 351.5Q236.1 333.9 215.8 342.9ZM249.6 317.1Q262.9 301.1 248.7 285.9Q235.4 301.9 249.6 317.1ZM249.6 317.1Q260.5 334.9 279.5 326.4Q268.6 308.6 249.6 317.1ZM284.7 293.2Q298.7 279.7 285.3 265.7Q271.2 279.1 284.7 293.2ZM284.7 293.2Q292.9 310.8 310.5 302.6Q302.3 284.9 284.7 293.2ZM-20 636.9L-0.7 599L20.4 562.1L43.4 526.4L68.1 491.8L94.5 458.5L122.6 426.6L152.2 396.1L183.3 367.1L215.8 339.7L249.6 314L284.7 290L284.7 296.3L249.6 320.3L215.8 346L183.3 373.4L152.2 402.3L122.6 432.8L94.5 464.8L68.1 498.1L43.4 532.6L20.4 568.4L-0.7 605.2L-20 643.1Z"/><path fill="url(#p-night)" d="M-0.1 634.8Q10.1 604 -4.8 575.2Q-15.1 606 -0.1 634.8ZM-0.1 634.8Q25.7 654.5 57.8 649.6Q32 630 -0.1 634.8ZM31 611.1Q42.9 582.6 29.4 554.8Q17.6 583.4 31 611.1ZM31 611.1Q54.2 631.6 84.9 627.8Q61.7 607.4 31 611.1ZM63.3 589.1Q76.5 562.9 64.4 536.2Q51.2 562.4 63.3 589.1ZM63.3 589.1Q83.8 610 113 607.2Q92.5 586.3 63.3 589.1ZM96.6 568.6Q111 544.9 100.1 519.3Q85.8 543.1 96.6 568.6ZM96.6 568.6Q114.5 589.9 142.2 587.9Q124.3 566.6 96.6 568.6ZM131 549.9Q146.3 528.6 136.5 504.2Q121.2 525.5 131 549.9ZM131 549.9Q146.2 571.3 172.4 569.9Q157.2 548.5 131 549.9ZM166.2 532.9Q182.2 514.1 173.4 491Q157.3 509.8 166.2 532.9ZM166.2 532.9Q178.8 554.2 203.5 553.3Q190.9 532 166.2 532.9ZM202.2 517.7Q218.8 501.3 210.7 479.5Q194.1 495.8 202.2 517.7ZM202.2 517.7Q212.2 538.7 235.5 538.1Q225.4 517.1 202.2 517.7ZM238.9 504.2Q255.9 490.5 248.4 469.9Q231.5 483.7 238.9 504.2ZM238.9 504.2Q246.5 524.8 268.3 524.4Q260.8 503.9 238.9 504.2ZM-30 657.1L-0.1 631.9L31 608.3L63.3 586.2L96.6 565.8L131 547L166.2 530L202.2 514.8L238.9 501.4L238.9 507.1L202.2 520.5L166.2 535.8L131 552.8L96.6 571.5L63.3 591.9L31 614L-0.1 637.7L-30 662.9Z"/><path fill="url(#p-night)" d="M-4.5 658.2Q-14.4 633.3 -39.2 623Q-29.3 647.9 -4.5 658.2ZM-4.5 658.2Q22.3 656.8 40 636.7Q13.2 638 -4.5 658.2ZM2.6 626.7Q-5.2 602.3 -28.5 591.9Q-20.7 616.3 2.6 626.7ZM2.6 626.7Q28.1 627.2 45.4 608.5Q19.9 608 2.6 626.7ZM11.2 595.5Q5.6 572 -16.2 561.5Q-10.7 585.1 11.2 595.5ZM11.2 595.5Q35.3 597.9 52.3 580.5Q28.1 578.2 11.2 595.5ZM21.4 564.9Q17.8 542.2 -2.7 531.9Q0.9 554.5 21.4 564.9ZM21.4 564.9Q44 568.8 60.4 552.8Q37.8 548.9 21.4 564.9ZM33.1 534.8Q31.4 513.2 12.3 503Q13.9 524.6 33.1 534.8ZM33.1 534.8Q54.1 540.2 69.9 525.4Q48.9 519.9 33.1 534.8ZM46.3 505.3Q46.4 484.8 28.5 475Q28.4 495.4 46.3 505.3ZM46.3 505.3Q65.6 512 80.7 498.3Q61.4 491.6 46.3 505.3ZM60.9 476.5Q62.8 457.4 46 447.8Q44.2 467 60.9 476.5ZM60.9 476.5Q78.5 484.4 92.9 471.7Q75.3 463.8 60.9 476.5ZM77 448.5Q80.4 430.7 64.8 421.7Q61.4 439.4 77 448.5ZM77 448.5Q92.7 457.4 106.3 445.5Q90.6 436.6 77 448.5ZM94.5 421.3Q99.2 405.1 84.6 396.6Q79.8 412.8 94.5 421.3ZM94.5 421.3Q108.3 431.1 121 420Q107.2 410.2 94.5 421.3ZM-10 687.6L-4.5 655.8L2.6 624.3L11.2 593.2L21.4 562.5L33.1 532.4L46.3 502.9L60.9 474.1L77 446.1L94.5 418.9L94.5 423.7L77 450.9L60.9 478.9L46.3 507.7L33.1 537.1L21.4 567.3L11.2 597.9L2.6 629L-4.5 660.5L-10 692.4Z"/></svg></div>
+</section>
+</div>
 
-            <!-- Une diapositive par projet. La scène (stage ink / stage red) donne sa couleur à
-                 tout l'écran ; le titre géant la traverse. Toute la diapositive est un lien vers
-                 la page du projet (les <dialog> en bas du fichier). -->
-                <a class="slide sheet" id="s-api-itop" href="#api-itop">
-                    <div class="sheet-head">
-                        <p class="tag">01 / 07 — Stage — Avril – août 2026</p>
-                        <h3>API iTop</h3>
-                        <p class="sheet-desc">Une API REST interne qui fait communiquer les applications de l'entreprise avec iTop pour mettre à jour la CMDB.</p>
-                        <ul class="chips"><li>C#</li><li>ASP.NET Core</li><li>OQL</li></ul>
-                        <span class="btn light">Voir le projet<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-                    </div>
-                    <div class="stage ink" data-label="Schéma du projet">
-                        <div class="flow">
-                            <div class="node"><small>Source</small><b>Applications internes</b></div>
-                            <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                            <div class="node hot"><small>API REST</small><b>C# / ASP.NET Core</b></div>
-                            <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                            <div class="node"><small>ITSM / CMDB</small><b>iTop</b></div>
-                        </div>
-                    </div>
-                </a>
+<!-- ==================== PROJETS ==================== -->
+<section class="feuille f1" id="projets">
+<div class="cut" data-stage aria-hidden="true"><div class="l" data-z="4" data-h="9"><svg viewBox="0 0 1600 140"><path fill="url(#p-brick)" d="M-80 158L-80 36.8C-70 38.6 -40 46.5 -20 48C0 49.6 20 48.1 40 46.2C60 44.2 80 39.2 100 36.3C120 33.3 140 29.7 160 28.3C180 26.9 200 27.4 220 28C240 28.6 260 31.4 280 32C300 32.5 320 33.2 340 31.2C360 29.2 380 24.8 400 19.7C420 14.6 440 6.5 460 0.7C480 -5.1 500 -12 520 -15.3C540 -18.7 560 -20 580 -19.3C600 -18.5 620 -14.3 640 -10.9C660 -7.4 680 -1.7 700 1.6C720 4.8 740 7.5 760 8.5C780 9.5 800 8.1 820 7.6C840 7.1 860 4.9 880 5.3C900 5.8 920 7.1 940 10.4C960 13.8 980 19.9 1000 25.4C1020 30.8 1040 38.6 1060 43.2C1080 47.8 1100 52.1 1120 53.1C1140 54.1 1160 52.1 1180 49.1C1200 46.2 1220 40 1240 35.6C1260 31.1 1280 25.6 1300 22.6C1320 19.7 1340 18.3 1360 17.8C1380 17.3 1400 19.3 1420 19.6C1440 19.9 1460 21.1 1480 19.6C1500 18.2 1520 15 1540 10.9C1560 6.7 1580 -0.2 1600 -5.2C1620 -10.1 1650 -16.7 1660 -19V158Z"/></svg></div><div class="l" data-z="10" data-h="9"><svg viewBox="0 0 1600 140"><path fill="url(#p-ochre)" d="M-80 158L-80 48.8C-70 47.4 -40 41.9 -20 40.6C0 39.2 20 40.3 40 40.6C60 40.9 80 43 100 42.4C120 41.9 140 40.6 160 37.4C180 34.2 200 28.3 220 23.3C240 18.3 260 11.2 280 7.3C300 3.4 320 0.1 340 0C360 -0.1 380 2.9 400 6.6C420 10.4 440 17.4 460 22.4C480 27.4 500 33.4 520 36.7C540 40 560 41.5 580 42.2C600 42.8 620 40.8 640 40.5C660 40.2 680 38.9 700 40.2C720 41.5 740 44.4 760 48.1C780 51.8 800 58.2 820 62.5C840 66.8 860 72.1 880 73.9C900 75.7 920 75.7 940 73.3C960 70.9 980 65 1000 59.8C1020 54.5 1040 46.7 1060 41.7C1080 36.7 1100 32.1 1120 29.8C1140 27.5 1160 27.7 1180 27.9C1200 28 1220 30.5 1240 30.7C1260 30.9 1280 31.1 1300 29.3C1320 27.4 1340 23.4 1360 19.7C1380 16 1400 10.2 1420 7.3C1440 4.4 1460 1.8 1480 2.4C1500 2.9 1520 6.4 1540 10.9C1560 15.3 1580 23.2 1600 29.1C1620 35.1 1650 43.6 1660 46.5V158Z"/></svg></div><div class="l" data-z="16" data-h="9"><svg viewBox="0 0 1600 140"><path fill="url(#p-sky)" d="M-80 158L-80 52.8C-70 51.7 -40 49.3 -20 46.1C0 43 20 37.3 40 33.7C60 30.1 80 25.7 100 24.8C120 23.8 140 24.9 160 28.1C180 31.2 200 37.9 220 43.6C240 49.4 260 57.5 280 62.7C300 67.9 320 72.5 340 74.7C360 76.9 380 76.3 400 75.9C420 75.4 440 72.6 460 72C480 71.3 500 70.7 520 72C540 73.3 560 76.8 580 79.8C600 82.8 620 87.8 640 89.9C660 92 680 93.7 700 92.4C720 91 740 86.7 760 81.7C780 76.7 800 68.4 820 62.2C840 56.1 860 48.8 880 44.7C900 40.7 920 38.5 940 37.9C960 37.2 980 39.7 1000 41.1C1020 42.4 1040 45.4 1060 46C1080 46.7 1100 46.3 1120 44.8C1140 43.3 1160 39.4 1180 37.1C1200 34.8 1220 31.3 1240 31C1260 30.8 1280 32 1300 35.5C1320 39 1340 45.8 1360 51.9C1380 58 1400 66.6 1420 72.2C1440 77.8 1460 83 1480 85.3C1500 87.6 1520 87.1 1540 86.1C1560 85.1 1580 81.2 1600 79.2C1620 77.2 1650 74.9 1660 74.1V158Z"/></svg></div></div>
+<div class="plateau">
+<h2>En stage</h2>
+<p class="intro">D'avril à août 2026, deux projets autour d'iTop, l'outil qui recense le parc informatique de l'entreprise.</p>
 
-                <a class="slide sheet" id="s-synchro-itop" href="#synchro-itop">
-                    <div class="sheet-head">
-                        <p class="tag">02 / 07 — Stage — Avril – août 2026</p>
-                        <h3>Synchro iTop</h3>
-                        <p class="sheet-desc">La synchronisation automatique de données fournisseurs et clients vers le CMDB iTop, à la place d'une saisie manuelle.</p>
-                        <ul class="chips"><li>PHP</li><li>OAuth2</li><li>ETL</li></ul>
-                        <span class="btn light">Voir le projet<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-                    </div>
-                    <div class="stage red" data-label="Schéma du projet">
-                        <div class="flow">
-                            <div class="node"><small>Sources</small><b>API externes</b></div>
-                            <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                            <div class="node hot"><small>Collecte</small><b>Collector PHP</b></div>
-                            <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                            <div class="node"><small>Export</small><b>CSV</b></div>
-                            <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                            <div class="node"><small>ITSM / CMDB</small><b>iTop</b></div>
-                        </div>
-                    </div>
-                </a>
+<article class="projet large">
+<div class="box" data-stage aria-hidden="true">
+<div class="l" data-z="-4" data-h="0"><svg viewBox="0 0 600 400"><path fill="url(#p-sun)" d="M-60 -60h720v520h-720z"/></svg></div>
+<div class="l" data-z="-2" data-h="4"><svg viewBox="0 0 600 400"><path fill="url(#p-sky)" d="M450.8 152.1L442.3 158.8L432.3 162.7L421.8 164.1L411.1 163L401.1 159.5L392.1 154.5L384.4 146.6L378.9 138L374.6 127.7L374.3 117.1L375.7 106.5L379.7 96.6L385.6 87.4L393 80.5L402.7 74.9L413 72.7L423.6 72.3L434.1 74.2L443.6 78.6L451.9 85.4L458.6 93.6L463.1 103.3L465.6 113.6L465.7 124.3L463.2 134.7L458.1 144.3Z"/></svg></div>
+<div class="l" data-z="2" data-h="6"><svg viewBox="0 0 600 400"><path fill="url(#p-moss)" d="M-60 460L-60 240C-40 235.8 20 211.3 60 215C100 218.7 135 258.7 180 262C225 265.3 281.7 233.7 330 235C378.3 236.3 415 275 470 270C525 265 628.3 215.8 660 205V460Z"/></svg></div>
+<div class="l" data-z="6" data-h="7"><svg viewBox="0 0 600 400"><path fill="url(#p-brick)" d="M60 182h22v13h-22zM83 186h8v9h-8zM225 182h22v13h-22zM248 186h8v9h-8zM375 182h22v13h-22zM398 186h8v9h-8z"/><path fill="url(#p-paper)" d="M-60 196h720v9h-720zM125 205L135 205L139 300L143 460L134 460L130 310L126 460L117 460L121 300ZM128 196L128.8 104L131.2 104L132 196ZM295 205L305 205L309 300L313 460L304 460L300 310L296 460L287 460L291 300ZM298 196L298.8 104L301.2 104L302 196ZM465 205L475 205L479 300L483 460L474 460L470 310L466 460L457 460L461 300ZM468 196L468.8 104L471.2 104L472 196Z"/><path class="cable" d="M130 121L117 197M130 121L143 197M130 130L104 197M130 130L156 197M130 139L91 197M130 139L169 197M130 148L78 197M130 148L182 197M130 157L65 197M130 157L195 197M130 166L52 197M130 166L208 197M300 121L287 197M300 121L313 197M300 130L274 197M300 130L326 197M300 139L261 197M300 139L339 197M300 148L248 197M300 148L352 197M300 157L235 197M300 157L365 197M300 166L222 197M300 166L378 197M470 121L457 197M470 121L483 197M470 130L444 197M470 130L496 197M470 139L431 197M470 139L509 197M470 148L418 197M470 148L522 197M470 157L405 197M470 157L535 197M470 166L392 197M470 166L548 197"/></svg></div>
+<div class="l" data-z="11" data-h="8"><svg viewBox="0 0 600 400"><path fill="url(#p-leaf)" d="M-60 460L-60 205C-46.7 204.2 -1.7 195.5 20 200C41.7 204.5 53.3 210.3 70 232C86.7 253.7 100 304.7 120 330C140 355.3 160 373.7 190 384C220 394.3 265 393.3 300 392C335 390.7 370 386.3 400 376C430 365.7 458.3 353 480 330C501.7 307 512.5 259.7 530 238C547.5 216.3 563.3 207 585 200C606.7 193 647.5 196.7 660 196V460Z"/><path fill="url(#p-leaf)" d="M15.5 182h5v30h-5zM34.7 166L34.8 173.6L30.4 181.1L24.1 186.3L18 187.4L11.3 186.2L6.6 180.9L2.3 174.4L0.3 166L2.1 157.5L5.7 150.7L11.7 147.9L18 145.4L24.1 145.7L30.1 150.9L34 157.8Z"/><path fill="url(#p-leaf)" d="M566 148L576.4 168.8L571.6 168L581.2 187.2L574 186.4L586 207.2L568.4 206.4L568.4 218.4L563.6 218.4L563.6 206.4L546 208L558 186.4L550.8 188L560.4 168L555.6 169.6Z"/></svg></div>
+<div class="l" data-z="17" data-h="9"><svg viewBox="0 0 600 400"><path fill="url(#p-night)" d="M-60 460L-60 330C-40 328.7 18.3 315 60 322C101.7 329 145 361.7 190 372C235 382.3 281.7 385 330 384C378.3 383 425 377 480 366C535 355 630 326 660 318V460Z"/><path fill="url(#p-night)" d="M70 258L81.7 281.4L76.3 280.5L87.1 302.1L79 301.2L92.5 324.6L72.7 323.7L72.7 337.2L67.3 337.2L67.3 323.7L47.5 325.5L61 301.2L52.9 303L63.7 280.5L58.3 282.3Z"/><path fill="url(#p-night)" d="M105 290L113.5 306.9L109.5 306.2L117.3 321.9L111.5 321.2L121.2 338.1L107 337.4L107 347.2L103 347.2L103 337.4L88.8 338.8L98.5 321.2L92.7 322.5L100.5 306.2L96.5 307.6Z"/><path fill="url(#p-night)" d="M520 292L530.4 312.8L525.6 312L535.2 331.2L528 330.4L540 351.2L522.4 350.4L522.4 362.4L517.6 362.4L517.6 350.4L500 352L512 330.4L504.8 332L514.4 312L509.6 313.6Z"/></svg></div>
+<div class="l mat" data-z="0" data-h="13"><svg viewBox="0 0 600 400"><path fill="url(#p-sky)" fill-rule="evenodd" d="M-6 -6h612v412h-612zM41.6 365.6L41.6 191L45.2 161.7L56.2 137.9L78.8 112.1L101 91.2L133.6 69.1L169.1 56.3L213.3 44.1L255 36.7L298.6 36.3L344.1 37.1L389.8 45L428.8 53.9L466.1 68.6L499.3 89L525.2 110.8L541.8 135.4L553.7 161.3L555.5 191.1L555.9 362.7Z"/></svg></div>
+</div>
+<div class="legende">
+<h3><a href="#api-itop">API iTop</a></h3>
+<p>Une API REST interne qui fait communiquer les applications de l'entreprise avec iTop pour mettre à jour la CMDB.</p>
+<p class="technos">C#, ASP.NET Core, OQL</p>
+</div>
+</article>
 
-                <a class="slide sheet" id="s-revisst" href="#revisst">
-                    <div class="sheet-head">
-                        <p class="tag">03 / 07 — SAE — 2025</p>
-                        <h3>ReviSST</h3>
-                        <p class="sheet-desc">Une application desktop pour réviser les situations et les pictogrammes des Sauveteurs Secouristes du Travail.</p>
-                        <ul class="chips"><li>Java</li><li>JavaFX</li><li>JSON</li></ul>
-                        <span class="btn light">Voir le projet<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-                    </div>
-                    <div class="stage ink" data-label="Viewport — 1276 × 850">
-                        <img class="shot" src="images/GrilleRevisst.webp" alt="Écran « Grille » de l'application ReviSST" width="1276" height="850">
-                    </div>
-                </a>
+<article class="projet decale">
+<div class="box" data-stage aria-hidden="true">
+<div class="l" data-z="-4" data-h="0"><svg viewBox="0 0 600 400"><path fill="url(#p-moss)" d="M-60 -60h720v520h-720z"/></svg></div>
+<div class="l" data-z="-2" data-h="4"><svg viewBox="0 0 600 400"><path fill="url(#p-paper)" d="M80 120L74 107L90 95L107 96L117 76L140 68L162 78L170 91L192 86L208 98L226 104L230 118L190 123L130 121Z"/><path fill="url(#p-paper)" d="M301 82L296.8 72.9L308 64.5L319.9 65.2L326.9 51.2L343 45.6L358.4 52.6L364 61.7L379.4 58.2L390.6 66.6L403.2 70.8L406 80.6L378 84.1L336 82.7Z"/></svg></div>
+<div class="l" data-z="3" data-h="6"><svg viewBox="0 0 600 400"><path fill="url(#p-leaf)" d="M-60 460L-60 285C-36.7 279.2 31.7 249.2 80 250C128.3 250.8 180 288 230 290C280 292 331.7 262.8 380 262C428.3 261.2 473.3 287 520 285C566.7 283 636.7 255.8 660 250V460Z"/><path fill="url(#p-leaf)" d="M58.4 250.8h3.2v17.6h-3.2zM60 188.4L66.4 212.4L68.8 234.8L65.6 254L54.4 254L51.2 236.4L54.4 210.8Z"/><path fill="url(#p-leaf)" d="M82.8 255.6h2.4v13.2h-2.4zM84 208.8L88.8 226.8L90.6 243.6L88.2 258L79.8 258L77.4 244.8L79.8 225.6Z"/></svg></div>
+<div class="l" data-z="8" data-h="8"><svg viewBox="0 0 600 400"><path fill="url(#p-sun)" d="M408 165h84v85h-84z"/><path fill="url(#p-brick)" fill-rule="evenodd" d="M400 330L404 150L396 150L396 142L504 142L504 150L496 150L500 330ZM416 170a8 8 0 0 1 16 0v12h-16zM442 170a8 8 0 0 1 16 0v12h-16zM468 170a8 8 0 0 1 16 0v12h-16zM416 200a8 8 0 0 1 16 0v12h-16zM442 200a8 8 0 0 1 16 0v12h-16zM468 200a8 8 0 0 1 16 0v12h-16zM416 230a8 8 0 0 1 16 0v12h-16zM442 230a8 8 0 0 1 16 0v12h-16zM468 230a8 8 0 0 1 16 0v12h-16z"/><path fill="url(#p-night)" d="M386 144L450 76L514 144Z"/><path fill="url(#p-night)" d="M440 84L440 58L450 44L460 58L460 84Z"/></svg></div>
+<div class="l" data-z="13" data-h="9"><svg viewBox="0 0 600 400"><g transform="translate(285 150) scale(0.95 0.95)"><path fill="url(#p-paper)" d="M-34 4L-14-2Q0-12 18-8Q24-16 32-12L39-8L31-5Q24 10 4 10Q-10 10-34 4Z"/><path fill="url(#p-paper)" d="M-6-4Q-20-34-6-44Q12-30 12-6Z"/><path fill="url(#p-brick)" d="M34 -5L56 -2L54 14L32 11Z"/></g><g transform="translate(170 205) scale(1.15 1.15)"><path fill="url(#p-paper)" d="M-34 4L-14-2Q0-12 18-8Q24-16 32-12L39-8L31-5Q24 10 4 10Q-10 10-34 4Z"/><path fill="url(#p-paper)" d="M-6-4Q-20-34-6-44Q12-30 12-6Z"/><path fill="url(#p-brick)" d="M34 -5L56 -2L54 14L32 11Z"/></g><g transform="translate(330 232) scale(0.8 0.80)"><path fill="url(#p-paper)" d="M-34 4L-14-2Q0-12 18-8Q24-16 32-12L39-8L31-5Q24 10 4 10Q-10 10-34 4Z"/><path fill="url(#p-paper)" d="M-6-4Q-20-34-6-44Q12-30 12-6Z"/><path fill="url(#p-brick)" d="M34 -5L56 -2L54 14L32 11Z"/></g><g transform="translate(75 140) scale(0.8 0.80)"><path fill="url(#p-paper)" d="M-34 4L-14-2Q0-12 18-8Q24-16 32-12L39-8L31-5Q24 10 4 10Q-10 10-34 4Z"/><path fill="url(#p-paper)" d="M-6-4Q-20-34-6-44Q12-30 12-6Z"/><path fill="url(#p-brick)" d="M34 -5L56 -2L54 14L32 11Z"/></g></svg></div>
+<div class="l" data-z="18" data-h="9"><svg viewBox="0 0 600 400"><path fill="url(#p-fir)" d="M-60 460L-60 350C-33.3 345.3 46.7 321.7 100 322C153.3 322.3 205 352.7 260 352C315 351.3 363.3 319.3 430 318C496.7 316.7 621.7 339.7 660 344V460Z"/><path fill="url(#p-fir)" d="M542.2 309.8h5.5v33h-5.5zM563.7 292.2L563 301.3L558.2 308.6L552.3 312.2L545 314.5L538.3 312.8L531.4 307.9L527.1 301.6L526.3 292.2L527.8 283.1L531.3 275.6L537.7 272.1L545 269.9L552.4 271.4L558.3 277L561.2 283.6Z"/><path fill="url(#p-fir)" d="M108 310.4h4v24h-4zM123.9 297.6L122.9 303.8L119.6 309.4L115.2 312.3L110 313.7L104.4 314.1L101 309.4L96.9 304.5L96.5 297.6L97.9 290.8L100.8 285.6L105.1 282L110 281.7L115.4 282.1L120.1 285.4L122.1 290.8Z"/></svg></div>
+<div class="l mat" data-z="0" data-h="13"><svg viewBox="0 0 600 400"><path fill="url(#p-sky)" fill-rule="evenodd" d="M-6 -6h612v412h-612zM47 367.9L45.6 150.7L300.8 29.3L556.1 147.8L549.8 367.6Z"/></svg></div>
+</div>
+<div class="legende">
+<h3><a href="#synchro-itop">Synchro iTop</a></h3>
+<p>La synchronisation automatique de données fournisseurs et clients vers le CMDB iTop, à la place d'une saisie manuelle.</p>
+<p class="technos">PHP, OAuth2, ETL</p>
+</div>
+</article>
+</div>
+</section>
 
-                <a class="slide sheet" id="s-wemember" href="#wemember">
-                    <div class="sheet-head">
-                        <p class="tag">04 / 07 — SAE — 2025</p>
-                        <h3>Wemember</h3>
-                        <p class="sheet-desc">Une plateforme web pour gérer une association : authentification, rôles, documents et tableau de bord.</p>
-                        <ul class="chips"><li>PHP</li><li>MySQL</li><li>Bootstrap</li></ul>
-                        <span class="btn light">Voir le projet<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-                    </div>
-                    <div class="stage red" data-label="Viewport — 1905 × 912">
-                        <img class="shot" src="images/AccueilWemember.png" alt="Page d'accueil de Wemember" width="1905" height="912">
-                    </div>
-                </a>
+<section class="feuille f2">
+<div class="cut" data-stage aria-hidden="true"><div class="l" data-z="4" data-h="9"><svg viewBox="0 0 1600 140"><path fill="url(#p-ochre)" d="M-80 158V46L-80 30.3L-83 30.3L-40.7 -9L1.6 30.3L-1.4 30.3L-1.4 29.2L-4.4 29.2L23.9 8.9L52.3 29.2L49.3 29.2L49.3 23.1L46.3 23.1L94.9 -2.4L143.5 23.1L140.5 23.1L140.5 28.3L137.5 28.3L166.4 13.8L195.2 28.3L192.2 28.3L192.2 13.5L189.2 13.5L223.5 -11.5L257.7 13.5L254.7 13.5L254.7 16.5L251.7 16.5L280.8 -9.6L309.9 16.5L306.9 16.5L306.9 30.5L303.9 30.5L340.8 -3.4L377.7 30.5L374.7 30.5L374.7 38.4L371.7 38.4L406.3 13.2L440.8 38.4L437.8 38.4L437.8 39.7L434.8 39.7L479.4 16.5L523.9 39.7L520.9 39.7L520.9 24.4L517.9 24.4L570.1 -3.2L622.4 24.4L619.4 24.4L619.4 36.5L616.4 36.5L658.9 14.3L701.5 36.5L698.5 36.5L698.5 34.3L695.5 34.3L747 -4.5L798.6 34.3L795.6 34.3L795.6 36.3L792.6 36.3L839.9 -8L887.2 36.3L884.2 36.3L884.2 30L881.2 30L922.9 8.4L964.6 30L961.6 30L961.6 33.6L958.6 33.6L1002.9 -7.7L1047.3 33.6L1044.3 33.6L1044.3 36.8L1041.3 36.8L1073.2 13.7L1105.1 36.8L1102.1 36.8L1102.1 43L1099.1 43L1133 18.2L1167 43L1164 43L1164 22.9L1161 22.9L1209.5 -22.5L1257.9 22.9L1254.9 22.9L1254.9 41.4L1251.9 41.4L1303 2.9L1354.1 41.4L1351.1 41.4L1351.1 32L1348.1 32L1390.3 -7.2L1432.5 32L1429.5 32L1429.5 13.2L1426.5 13.2L1458.2 -2.9L1490 13.2L1487 13.2L1487 12.6L1484 12.6L1523 -7.6L1562 12.6L1559 12.6L1559 30.1L1556 30.1L1607.7 -8.8L1659.4 30.1L1656.4 30.1L1656.4 22.2L1653.4 22.2L1692.6 2L1731.7 22.2L1728.7 22.2V158Z"/></svg></div><div class="l" data-z="10" data-h="9"><svg viewBox="0 0 1600 140"><path fill="url(#p-rust)" d="M-80 158V68L-80 43.6L-83 43.6L-38.8 10.6L5.4 43.6L2.4 43.6L2.4 63.9L-0.6 63.9L32.3 34L65.2 63.9L62.2 63.9L62.2 54.1L59.2 54.1L95.6 27.4L131.9 54.1L128.9 54.1L128.9 36.9L125.9 36.9L158.5 13.2L191.1 36.9L188.1 36.9L188.1 42.6L185.1 42.6L233.6 -2.9L282.1 42.6L279.1 42.6L279.1 63.5L276.1 63.5L318.5 32L360.8 63.5L357.8 63.5L357.8 42.3L354.8 42.3L402.2 -2.1L449.5 42.3L446.5 42.3L446.5 54.8L443.5 54.8L482.5 18.8L521.5 54.8L518.5 54.8L518.5 61.6L515.5 61.6L555.5 32L595.4 61.6L592.4 61.6L592.4 58.7L589.4 58.7L632.7 18.5L675.9 58.7L672.9 58.7L672.9 34.8L669.9 34.8L701.4 12L733 34.8L730 34.8L730 40.5L727 40.5L777.8 13.8L828.5 40.5L825.5 40.5L825.5 49L822.5 49L869.9 24.2L917.3 49L914.3 49L914.3 61.1L911.3 61.1L950.8 24.7L990.3 61.1L987.3 61.1L987.3 60.5L984.3 60.5L1037.2 10.5L1090.2 60.5L1087.2 60.5L1087.2 41L1084.2 41L1112.5 20.7L1140.9 41L1137.9 41L1137.9 47.6L1134.9 47.6L1185.2 21.2L1235.4 47.6L1232.4 47.6L1232.4 52L1229.4 52L1265.1 25.8L1300.8 52L1297.8 52L1297.8 54.5L1294.8 54.5L1331.6 27.4L1368.4 54.5L1365.4 54.5L1365.4 54.6L1362.4 54.6L1394.9 25.1L1427.3 54.6L1424.3 54.6L1424.3 58L1421.3 58L1450.9 43.2L1480.4 58L1477.4 58L1477.4 50.3L1474.4 50.3L1521.5 25.6L1568.6 50.3L1565.6 50.3L1565.6 41.6L1562.6 41.6L1599 14.9L1635.3 41.6L1632.3 41.6L1632.3 62.3L1629.3 62.3L1665.9 35.5L1702.5 62.3L1699.5 62.3V158Z"/></svg></div><div class="l" data-z="16" data-h="9"><svg viewBox="0 0 1600 140"><path fill="url(#p-brick)" d="M-80 158V90L-80 70.7L-83 70.7L-44.8 50.9L-6.6 70.7L-9.6 70.7L-9.6 80.8L-12.6 80.8L19.8 64.3L52.3 80.8L49.3 80.8L49.3 69.8L46.3 69.8L79.9 52.7L113.5 69.8L110.5 69.8L110.5 71.6L107.5 71.6L139.4 48.4L171.3 71.6L168.3 71.6L168.3 75.9L165.3 75.9L210.7 42L256 75.9L253 75.9L253 66.6L250 66.6L297.2 31.2L344.3 66.6L341.3 66.6L341.3 61.1L338.3 61.1L368.1 34.2L398 61.1L395 61.1L395 71.6L392 71.6L424 42.7L455.9 71.6L452.9 71.6L452.9 57.3L449.9 57.3L480.3 42L510.7 57.3L507.7 57.3L507.7 61.7L504.7 61.7L556.2 22.8L607.8 61.7L604.8 61.7L604.8 75.7L601.8 75.7L630.7 55L659.6 75.7L656.6 75.7L656.6 81.9L653.6 81.9L693.5 61.2L733.4 81.9L730.4 81.9L730.4 80.1L727.4 80.1L761.8 62.4L796.3 80.1L793.3 80.1L793.3 57.3L790.3 57.3L819.4 31.2L848.5 57.3L845.5 57.3L845.5 86.8L842.5 86.8L881.4 50.9L920.3 86.8L917.3 86.8L917.3 61L914.3 61L959.7 27.1L1005 61L1002 61L1002 72.9L999 72.9L1036.3 45.5L1073.5 72.9L1070.5 72.9L1070.5 70.7L1067.5 70.7L1110.3 48.4L1153 70.7L1150 70.7L1150 56.2L1147 56.2L1187.1 19.1L1227.2 56.2L1224.2 56.2L1224.2 76.9L1221.2 76.9L1266.3 34.8L1311.4 76.9L1308.4 76.9L1308.4 83L1305.4 83L1334.5 68.4L1363.5 83L1360.5 83L1360.5 69.4L1357.5 69.4L1407.6 22.4L1457.7 69.4L1454.7 69.4L1454.7 70.6L1451.7 70.6L1495.9 37.7L1540 70.6L1537 70.6L1537 75.1L1534 75.1L1576.1 43.8L1618.2 75.1L1615.2 75.1L1615.2 61.2L1612.2 61.2L1648.7 27.7L1685.2 61.2L1682.2 61.2V158Z"/></svg></div></div>
+<div class="plateau">
+<h2>À l'IUT</h2>
+<p class="intro">Trois SAE, les projets longs du BUT. La dernière est en cours.</p>
 
-                <a class="slide sheet" id="s-livreo" href="#livreo">
-                    <div class="sheet-head">
-                        <p class="tag">05 / 07 — SAE en cours — 2026</p>
-                        <h3>Livreo</h3>
-                        <p class="sheet-desc">La gestion de tournées de livraison : une interface Atelier sur PC, une API et une application Android pour les chauffeurs.</p>
-                        <ul class="chips"><li>Java 21</li><li>Spring Boot</li><li>Android</li><li>Docker</li></ul>
-                        <span class="btn light">Voir le projet<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-                    </div>
-                    <div class="stage ink" data-label="Schéma du projet">
-                        <div class="flow">
-                            <div class="node"><small>Sur PC</small><b>Interface Atelier</b></div>
-                            <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                            <div class="node hot"><small>API</small><b>Spring Boot</b></div>
-                            <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                            <div class="node"><small>Chauffeurs</small><b>Application Android</b></div>
-                        </div>
-                    </div>
-                </a>
+<article class="projet panorama">
+<div class="box large" data-stage aria-hidden="true">
+<div class="l" data-z="-4" data-h="0"><svg viewBox="0 0 1200 460"><path fill="url(#p-sun)" d="M-60 -60h1320v580h-1320z"/></svg></div>
+<div class="l" data-z="-2" data-h="4"><svg viewBox="0 0 1200 460"><path fill="url(#p-paper)" d="M173 120L166.4 105.7L184 92.5L202.7 93.6L213.7 71.6L239 62.8L263.2 73.8L272 88.1L296.2 82.6L313.8 95.8L333.6 102.4L338 117.8L294 123.3L228 121.1Z"/><path fill="url(#p-paper)" d="M554 90L549.2 79.6L562 70L575.6 70.8L583.6 54.8L602 48.4L619.6 56.4L626 66.8L643.6 62.8L656.4 72.4L670.8 77.2L674 88.4L642 92.4L594 90.8Z"/><path fill="url(#p-paper)" d="M940 130L934 117L950 105L967 106L977 86L1000 78L1022 88L1030 101L1052 96L1068 108L1086 114L1090 128L1050 133L990 131Z"/></svg></div>
+<div class="l" data-z="2" data-h="6"><svg viewBox="0 0 1200 460"><path fill="url(#p-moss)" d="M-60 540L-60 250C-28.3 241 65 197.7 130 196C195 194.3 258.3 242.7 330 240C401.7 237.3 481.7 180.7 560 180C638.3 179.3 725 236.7 800 236C875 235.3 931.7 177 1010 176C1088.3 175 1226.7 221 1270 230V540Z"/><path fill="url(#p-moss)" d="M518.4 178.8h3.2v17.6h-3.2zM520 116.4L526.4 140.4L528.8 162.8L525.6 182L514.4 182L511.2 164.4L514.4 138.8Z"/><path fill="url(#p-moss)" d="M542.4 176.8h3.2v17.6h-3.2zM544 114.4L550.4 138.4L552.8 160.8L549.6 180L538.4 180L535.2 162.4L538.4 136.8Z"/><path fill="url(#p-moss)" d="M564.4 174.8h3.2v17.6h-3.2zM566 112.4L572.4 136.4L574.8 158.8L571.6 178L560.4 178L557.2 160.4L560.4 134.8Z"/></svg></div>
+<div class="l" data-z="7" data-h="8"><svg viewBox="0 0 1200 460"><path fill="url(#p-ochre)" d="M767 205.8L794.6 176.2L822.1 205.8L819.2 205.8L819.2 274L770 274L770 205.8ZM805.4 175.5h7v26h-7zM809.1 213.8L846 174.3L882.9 213.8L879 213.8L879 274L813.1 274L813.1 213.8ZM871.7 210.3L901.5 178.4L931.4 210.3L928.2 210.3L928.2 274L874.9 274L874.9 210.3ZM925.2 220.4L950.8 204.4L976.4 220.4L973.7 220.4L973.7 274L927.9 274L927.9 220.4ZM960.9 198.4h7v26h-7zM969.9 204.4L990.2 188L1010.6 204.4L1008.4 204.4L1008.4 274L972 274L972 204.4ZM1004.7 193.7L1025.4 171.7L1046 193.7L1043.7 193.7L1043.7 274L1007 274L1007 193.7ZM1033.1 192.5L1069.9 169.5L1106.6 192.5L1102.6 192.5L1102.6 274L1037.1 274L1037.1 192.5Z"/><path fill="url(#p-leaf)" d="M-60 540L-60 300C-23.3 293.7 83.3 262 160 262C236.7 262 320 299 400 300C480 301 556.7 275.3 640 268C723.3 260.7 795 253.7 900 256C1005 258.3 1208.3 277.7 1270 282V540Z"/><path fill="url(#p-leaf)" d="M147.2 243.8h5.5v33h-5.5zM168.9 226.2L167.9 234.7L162.8 242L156.8 248.7L150 248.7L142.9 249L136.8 241.9L132 235.2L130 226.2L132.8 217L136.1 208.9L143.3 205.5L150 204.1L157.6 204.6L164 210.2L168.2 217.4Z"/><path fill="url(#p-leaf)" d="M193 250.4h4v24h-4zM208.1 237.6L208.3 243.7L204.7 249.7L200 252.8L195 253.7L190 253.3L185.2 249L183.3 243.9L181.1 237.6L182.8 231.4L185 225.6L190.1 222.9L195 220.7L200.3 223L204.2 225.4L207.4 231.4Z"/><path fill="url(#p-leaf)" d="M697.5 246h5v30h-5zM716.5 230L715.3 238.1L711.8 244.7L706.8 250.8L700 250.1L693.3 248.6L688.8 245.7L684.5 238.4L683.2 230L684.4 222.3L688.8 215L693.4 209.5L700 208.6L706.4 210.6L711.4 215.6L715.8 221.5Z"/></svg></div>
+<div class="l" data-z="12" data-h="10"><svg viewBox="0 0 1200 460"><path fill="url(#p-brick)" fill-rule="evenodd" d="M965 212C956.6 180.5 931.4 167.9 931.4 138.5A33.6 33.6 0 1 1 998.6 138.5C998.6 167.9 973.4 180.5 965 212ZM978.6 140L977.1 145L973.5 149.3L968.9 151.6L963.5 152.2L958.5 150.6L954.3 147.1L952 142.3L951.5 137L952.9 131.9L956.5 127.9L961.2 125.4L966.5 125.1L971.5 126.5L975.7 130L978.1 134.7Z"/></svg></div>
+<div class="l" data-z="15" data-h="8"><svg viewBox="0 0 1200 460"><path fill="url(#p-paper)" d="M-60 560L-60 372C-16.7 367.7 110 349.3 200 346C290 342.7 386.7 354.7 480 352C573.3 349.3 673.3 335.7 760 330C846.7 324.3 915 318 1000 318C1085 318 1225 328 1270 330V560Z"/><path fill="url(#p-ochre)" d="M40 392L84 390L84 397L40 399Z"/><path fill="url(#p-ochre)" d="M140 384L184 382L184 389L140 391Z"/><path fill="url(#p-ochre)" d="M560 376L604 374L604 381L560 383Z"/><path fill="url(#p-ochre)" d="M660 370L704 368L704 375L660 377Z"/><path fill="url(#p-ochre)" d="M760 362L804 360L804 367L760 369Z"/><path fill="url(#p-ochre)" d="M860 354L904 352L904 359L860 361Z"/><path fill="url(#p-ochre)" d="M960 348L1004 346L1004 353L960 355Z"/><path fill="url(#p-ochre)" d="M1060 347L1104 345L1104 352L1060 354Z"/></svg></div>
+<div class="l" data-z="20" data-h="10"><svg viewBox="0 0 1200 460"><path fill="url(#p-brick)" d="M295.5 365.4L295.5 291.9L419.4 291.9L421.5 308.7L450.9 310.8L471.9 338.1L486.6 344.4L488.7 367.5Z"/><path fill="url(#p-sun)" d="M427.8 317.1L446.7 318.1L461.4 338.1L427.8 338.1Z"/><path fill="url(#p-sun)" d="M314.4 312.9h46.2v35.7h-46.2z"/><path fill="url(#p-ochre)" d="M335.4 312.9h5.2v35.7h-5.2z"/><path fill="url(#p-night)" d="M353.4 370.3L352.2 375.8L349.5 380.6L345.3 384.5L340.3 386.8L334.7 387.4L329.3 386.4L324.4 383.5L320.5 379.6L318.2 374.4L317.6 368.9L318.8 363.5L321.5 358.6L325.5 354.9L330.5 352.6L336.1 351.6L341.6 353L346.4 355.6L350.4 359.8L352.7 364.7Z"/><path fill="url(#p-night)" d="M464.3 381.4L459.9 385L454.7 387.2L449.1 387.5L443.6 385.7L439 383L435.6 378.6L433.5 373.4L433.3 367.8L434.4 362.4L437.7 357.7L442 354.3L447.2 352.3L452.8 351.8L458.2 353.4L462.9 356.4L466.4 360.6L468.3 365.8L468.7 371.5L467.4 376.8Z"/><path fill="url(#p-paper)" d="M339.4 375.7L335.8 376.9L332 376.2L329.3 373.6L328.1 370L328.8 366.3L331.4 363.5L335 362.2L338.7 363L341.5 365.6L342.7 369.2L342 372.9Z"/><path fill="url(#p-paper)" d="M457.4 373.2L454.6 375.9L451 376.9L447.3 375.9L444.6 373.3L443.5 369.7L444.5 366L447.2 363.3L450.8 362.3L454.5 363.3L457.2 365.8L458.3 369.5Z"/></svg></div>
+<div class="l" data-z="27" data-h="10"><svg viewBox="0 0 1200 460"><path fill="url(#p-fir)" d="M-60 560L-60 412C-20 409.7 100 397 180 398C260 399 333.3 417 420 418C506.7 419 610 408.3 700 404C790 399.7 865 395.3 960 392C1055 388.7 1218.3 385.3 1270 384V560Z"/><path fill="url(#p-fir)" d="M80 314L95.6 345.2L88.4 344L102.8 372.8L92 371.6L110 402.8L83.6 401.6L83.6 419.6L76.4 419.6L76.4 401.6L50 404L68 371.6L57.2 374L71.6 344L64.4 346.4Z"/><path fill="url(#p-fir)" d="M130 340L141.1 362.1L135.9 361.2L146.2 381.6L138.5 380.8L151.2 402.9L132.6 402.1L132.6 414.8L127.5 414.8L127.5 402.1L108.8 403.8L121.5 380.8L113.8 382.5L124 361.2L119 362.9Z"/><path fill="url(#p-fir)" d="M1090 288L1106.9 321.8L1099.1 320.5L1114.7 351.7L1103 350.4L1122.5 384.2L1093.9 382.9L1093.9 402.4L1086.1 402.4L1086.1 382.9L1057.5 385.5L1077 350.4L1065.3 353L1080.9 320.5L1073.1 323.1Z"/><path fill="url(#p-fir)" d="M1140 318L1151.7 341.4L1146.3 340.5L1157.1 362.1L1149 361.2L1162.5 384.6L1142.7 383.7L1142.7 397.2L1137.3 397.2L1137.3 383.7L1117.5 385.5L1131 361.2L1122.9 363L1133.7 340.5L1128.3 342.3Z"/></svg></div>
+<div class="l mat" data-z="0" data-h="13"><svg viewBox="0 0 1200 460"><path fill="url(#p-brick)" fill-rule="evenodd" d="M-6 -6h1212v472h-1212zM36 45.4L328.2 31.7L700.7 37.6L1165.6 34.3L1164.8 422.8L798 429.2L418.7 424.4L37.2 428.3Z"/></svg></div>
+</div>
+<div class="legende">
+<h3><a href="#livreo">Livreo</a></h3>
+<p>La gestion de tournées de livraison : une interface Atelier sur PC, une API et une application Android pour les chauffeurs. En cours, en équipe.</p>
+<p class="technos">Java 21, Spring Boot, Android, Docker</p>
+</div>
+</article>
 
-                <a class="slide sheet" id="s-watchd" href="#watchd">
-                    <div class="sheet-head">
-                        <p class="tag">06 / 07 — Perso — Septembre 2026</p>
-                        <h3>Watchd</h3>
-                        <p class="sheet-desc">Une application web pour gérer sa collection de films et de séries, branchée sur l'API TMDB.</p>
-                        <ul class="chips"><li>PHP</li><li>SQLite</li><li>API TMDB</li></ul>
-                        <span class="btn light">Voir le projet<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-                    </div>
-                    <div class="stage red" data-label="Viewport — 800 × 600">
-                        <img class="shot" src="images/Watchd.jpg" alt="Collection Watchd : grille d'affiches avec recherche et filtres" width="800" height="600">
-                    </div>
-                </a>
+<article class="projet petit">
+<div class="box" data-stage aria-hidden="true">
+<div class="l" data-z="-4" data-h="0"><svg viewBox="0 0 600 400"><path fill="url(#p-night)" d="M-60 -60h720v520h-720z"/></svg></div>
+<div class="l" data-z="0" data-h="5"><svg viewBox="0 0 600 400"><path fill="url(#p-fir)" fill-rule="evenodd" d="M-60 -60h720v520h-720zM300 154L300.4 150.9L302.7 142.3L308.7 130.2L319.2 117.5L334.1 107.2L352.5 101.8L372.4 102.8L391.5 110.4L407.4 123.9L417.9 141.6L421.6 161.6L417.9 182.3L407.4 202.5L391.5 221.7L372.4 239.7L352.5 256.8L334.1 273L319.2 288.1L308.7 301.4L302.7 312L300.4 318.8L300 321.2L299.6 318.8L297.3 312L291.3 301.4L280.8 288.1L265.9 273L247.5 256.8L227.6 239.7L208.5 221.7L192.6 202.5L182.1 182.3L178.4 161.6L182.1 141.6L192.6 123.9L208.5 110.4L227.6 102.8L247.5 101.8L265.9 107.2L280.8 117.5L291.3 130.2L297.3 142.3L299.6 150.9Z"/></svg></div>
+<div class="l" data-z="3" data-h="6"><svg viewBox="0 0 600 400"><path fill="url(#p-leaf)" fill-rule="evenodd" d="M-60 -60h720v520h-720zM300 145.5L300.4 141.7L303.3 131.2L310.7 116.4L323.5 100.9L341.8 88.3L364.2 81.6L388.6 82.8L412 92.2L431.4 108.6L444.3 130.3L448.8 154.8L444.3 180.1L431.4 204.9L412 228.3L388.6 250.4L364.2 271.3L341.8 291.1L323.5 309.6L310.7 325.9L303.3 338.8L300.4 347.2L300 350.1L299.6 347.2L296.7 338.8L289.3 325.9L276.5 309.6L258.2 291.1L235.8 271.3L211.4 250.4L188 228.3L168.6 204.9L155.7 180.1L151.2 154.8L155.7 130.3L168.6 108.6L188 92.2L211.4 82.8L235.8 81.6L258.2 88.3L276.5 100.9L289.3 116.4L296.7 131.2L299.6 141.7Z"/></svg></div>
+<div class="l" data-z="6" data-h="7"><svg viewBox="0 0 600 400"><path fill="url(#p-moss)" fill-rule="evenodd" d="M-60 -60h720v520h-720zM300 137L300.5 132.5L303.9 120L312.6 102.6L327.8 84.2L349.4 69.3L376 61.5L404.8 62.9L432.5 73.9L455.5 93.4L470.7 119L476 148L470.7 178L455.5 207.2L432.5 234.9L404.8 261L376 285.8L349.4 309.2L327.8 331.1L312.6 350.3L303.9 365.6L300.5 375.6L300 379L299.5 375.6L296.1 365.6L287.4 350.3L272.2 331.1L250.6 309.2L224 285.8L195.2 261L167.5 234.9L144.5 207.2L129.3 178L124 148L129.3 119L144.5 93.4L167.5 73.9L195.2 62.9L224 61.5L250.6 69.3L272.2 84.2L287.4 102.6L296.1 120L299.5 132.5Z"/></svg></div>
+<div class="l" data-z="10" data-h="8"><svg viewBox="0 0 600 400"><path fill="url(#p-sky)" fill-rule="evenodd" d="M-60 -60h720v520h-720zM300 128L300.6 122.8L304.6 108.3L314.7 87.9L332.4 66.6L357.5 49.2L388.4 40.1L421.9 41.7L454.1 54.6L480.9 77.2L498.6 107L504.8 140.8L498.6 175.7L480.9 209.7L454.1 242L421.9 272.3L388.4 301.1L357.5 328.4L332.4 353.8L314.7 376.2L304.6 394.1L300.6 405.6L300 409.6L299.4 405.6L295.4 394.1L285.3 376.2L267.6 353.8L242.5 328.4L211.6 301.1L178.1 272.3L145.9 242L119.1 209.7L101.4 175.7L95.2 140.8L101.4 107L119.1 77.2L145.9 54.6L178.1 41.7L211.6 40.1L242.5 49.2L267.6 66.6L285.3 87.9L295.4 108.3L299.4 122.8Z"/></svg></div>
+<div class="l" data-z="15" data-h="9"><svg viewBox="0 0 600 400"><path fill="url(#p-sun)" fill-rule="evenodd" d="M-60 -60h720v520h-720zM300 119L300.7 113L305.2 96.5L316.7 73.3L336.9 48.9L365.6 29.2L400.8 18.7L439.1 20.6L475.8 35.3L506.3 61.1L526.5 95.1L533.6 133.6L526.5 173.4L506.3 212.2L475.8 249L439.1 283.6L400.8 316.5L365.6 347.6L336.9 376.6L316.7 402.1L305.2 422.5L300.7 435.6L300 440.2L299.3 435.6L294.8 422.5L283.3 402.1L263.1 376.6L234.4 347.6L199.2 316.5L160.9 283.6L124.2 249L93.7 212.2L73.5 173.4L66.4 133.6L73.5 95.1L93.7 61.1L124.2 35.3L160.9 20.6L199.2 18.7L234.4 29.2L263.1 48.9L283.3 73.3L294.8 96.5L299.3 113Z"/></svg></div>
+<div class="l" data-z="8" data-h="12"><svg viewBox="0 0 600 400"><path fill="url(#p-paper)" d="M283 140L317 140L317 173L350 173L350 207L317 207L317 240L283 240L283 207L250 207L250 173L283 173Z"/></svg></div>
+<div class="l mat" data-z="0" data-h="13"><svg viewBox="0 0 600 400"><path fill="url(#p-brick)" fill-rule="evenodd" d="M-6 -6h612v412h-612zM532 201.5L524.8 231.8L516.7 260.2L500 288L477.6 312.3L446.3 332.7L415.2 350.2L378.4 363.5L340.2 368.2L298.7 370.2L260 367.2L221.2 359.8L185 348.9L152.4 333.6L121.3 312.3L100.7 286.3L84.7 260.5L72.9 229.5L72.3 197.9L74.2 170.8L81.5 141.7L101.7 116.2L123 91.8L152.2 68.2L187 48.7L222.4 39L259.3 32.4L299.3 27.9L340.1 32L377.2 38L414.6 51.3L449.5 67.2L477.8 89L499.2 112.9L516.2 143.5L527.3 171.6Z"/></svg></div>
+</div>
+<div class="legende">
+<h3><a href="#revisst">ReviSST</a></h3>
+<p>Une application desktop pour réviser les situations et les pictogrammes des Sauveteurs Secouristes du Travail.</p>
+<p class="technos">Java, JavaFX, JSON</p>
+</div>
+</article>
 
-                <a class="slide sheet" id="s-gestionprojet" href="#gestionprojet">
-                    <div class="sheet-head">
-                        <p class="tag">07 / 07 — Perso — Août – octobre 2026</p>
-                        <h3>GestionProjet-IUT</h3>
-                        <p class="sheet-desc">Un outil web de suivi de projet agile : heures de travail, sprints GitHub, burndown et diagramme de Gantt.</p>
-                        <ul class="chips"><li>Python</li><li>FastAPI</li><li>React</li><li>TypeScript</li></ul>
-                        <span class="btn light">Voir le projet<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-                    </div>
-                    <div class="stage ink" data-label="Viewport — 1440 × 900">
-                        <img class="shot" src="images/GestionProjetDashboard.png" alt="Dashboard de GestionProjet-IUT : heures par contributeur, par user story et par catégorie" width="1440" height="900">
-                    </div>
-                </a>
-        </div>
+<article class="projet moyen">
+<div class="box" data-stage aria-hidden="true">
+<div class="l" data-z="-4" data-h="0"><svg viewBox="0 0 600 400"><path fill="url(#p-sky)" d="M-60 -60h720v520h-720z"/></svg></div>
+<div class="l" data-z="-1" data-h="5"><svg viewBox="0 0 600 400"><path fill="url(#p-ochre)" d="M-60 460L-60 230C-33.3 223.3 46.7 189.7 100 190C153.3 190.3 206.7 232.7 260 232C313.3 231.3 353.3 187 420 186C486.7 185 620 219.3 660 226V460Z"/><path fill="url(#p-ochre)" d="M68 188L87 169.3L106 188L104 188L104 226L70 226L70 188Z"/><path fill="url(#p-ochre)" d="M106.3 196L122 180.6L137.7 196L136 196L136 228L108 228L108 196Z"/><path fill="url(#p-ochre)" fill-rule="evenodd" d="M458 220.4L458 170L457 169.5L457 167.6L459 167.4L459 146L458 145.5L458 143.6L461.4 143.4L461.8 126.8L460.9 126.3L460.9 124.6L464.2 124.4L464.7 117.7L466.9 117L467.1 111.9L468.8 110L469.3 107.1L468.6 104.2L469.5 102.8L470 100.4L470.7 102.8L471.4 104.2L470.7 107.1L471.2 110L472.9 111.9L473.1 117L475.3 117.7L475.8 124.4L479.1 124.6L479.1 126.3L478.2 126.8L478.6 143.4L482 143.6L482 145.5L481 146L481 167.4L483 167.6L483 169.5L482 170L482 220.4ZM457.8 143.8L457.8 141L459 137.6L460.2 141L460.2 143.8ZM479.8 143.8L479.8 141L481 137.6L482.2 141L482.2 143.8ZM461 124.9L461 122.7L461.8 120.1L462.7 122.7L462.7 124.9ZM477.3 124.9L477.3 122.7L478.2 120.1L479 122.7L479 124.9ZM462.8 163.3L462.8 153.3L464.7 149.4L466.6 153.3L466.6 163.3ZM468.1 163.3L468.1 152.2L470 147.9L471.9 152.2L471.9 163.3ZM473.4 163.3L473.4 153.3L475.3 149.4L477.2 153.3L477.2 163.3ZM464.5 140.2L464.5 132.6L466.2 129.7L467.8 132.6L467.8 140.2ZM469.3 140.2L469.3 131.9L471 128.7L472.6 131.9L472.6 140.2ZM474.2 139.8L474.2 132.8L475.3 130.2L476.4 132.8L476.4 139.8ZM467.5 123.2L467.5 120.1L468.3 118.9L469.1 120.1L469.1 123.2ZM470.9 123.2L470.9 120.1L471.7 118.9L472.5 120.1L472.5 123.2ZM463.8 191.6L463.8 179.5L465.2 174.8L466.6 179.5L466.6 191.6ZM473.4 191.6L473.4 179.5L474.8 174.8L476.2 179.5L476.2 191.6Z"/></svg></div>
+<div class="l" data-z="4" data-h="7"><svg viewBox="0 0 600 400"><path fill="url(#p-moss)" d="M-60 460L-60 285C-16.7 281.8 120 267.8 200 266C280 264.2 343.3 275.3 420 274C496.7 272.7 620 260.7 660 258V460Z"/><path fill="url(#p-moss)" d="M47.8 260.2h4.5v27h-4.5zM65.3 245.8L63.2 253L60.7 258.8L55.6 262.9L50 265.6L44.6 263.9L38.7 258.5L35 253.2L33.8 245.8L36.1 238.7L38.4 232.3L44.3 228.5L50 228.1L55.5 227.5L60.5 231.6L63.6 238.8Z"/><path fill="url(#p-moss)" d="M557.5 244h5v30h-5zM577 228L575.4 236.5L572.7 243.5L566.6 248.5L560 249.1L553.3 246.2L547.6 242.7L543.7 236.2L543.5 228L543.4 220.4L548 213.5L553.7 207.9L560 207.7L566.6 209.1L572.1 213.4L575 220.3Z"/></svg></div>
+<div class="l" data-z="7" data-h="7"><svg viewBox="0 0 600 400"><path fill="url(#p-paper)" d="M214 60h7v300h-7zM379 60h7v300h-7zM216 196h168v7h-168z"/></svg></div>
+<div class="l" data-z="13" data-h="10"><svg viewBox="0 0 600 400"><g transform="translate(318 118) rotate(-28)"><path fill="url(#p-brick)" d="M-38 0Q0-42 38 0Q0 42-38 0Z"/><path fill="url(#p-paper)" d="M-23 -13L-17 -15.5L-17 15.5L-23 13Z"/><path fill="url(#p-paper)" d="M17 -15.5L23 -13L23 13L17 15.5Z"/></g></svg></div>
+<div class="l" data-z="18" data-h="9"><svg viewBox="0 0 600 400"><path fill="url(#p-paper)" d="M32.5 268.7L30 273.9L25.7 277.4L20.2 278.7L14.8 277.5L10.3 274.1L7.8 269.1L7.5 263.5L10 258.4L14.3 254.8L19.8 253.6L25.3 254.5L29.7 258L32.3 263.1ZM14.2 277.6L25.8 277.6L31.5 284.5L61.2 300.6L61.2 309.8L33.8 300.6L33.8 321.3L36.1 358.1L24.6 358.1L20 328.2L15.4 358.1L3.9 358.1L6.2 321.3L6.2 300.6L-21.2 309.8L-21.2 300.6L8.5 284.5ZM112.3 268.8L109.9 273.9L105.6 277.5L100.1 278.6L94.7 277.6L90.1 274.1L87.7 269L87.7 263.4L90 258.2L94.4 254.8L99.9 253.6L105.4 254.6L109.9 258.1L112.4 263.2ZM94.2 277.6L105.8 277.6L111.5 284.5L141.2 300.6L141.2 309.8L113.8 300.6L113.8 321.3L116.1 358.1L104.6 358.1L100 328.2L95.4 358.1L83.9 358.1L86.2 321.3L86.2 300.6L58.8 309.8L58.8 300.6L88.5 284.5ZM191.4 271.6L187.9 276L182.7 278.5L177.1 278.3L172.1 276L168.5 271.4L167.5 266L168.6 260.5L172.2 256.1L177.3 253.8L182.9 253.7L188 256.2L191.4 260.7L192.6 266.2ZM174.2 277.6L185.8 277.6L191.5 284.5L221.2 300.6L221.2 309.8L193.8 300.6L193.8 321.3L196.1 358.1L184.6 358.1L180 328.2L175.4 358.1L163.9 358.1L166.2 321.3L166.2 300.6L138.8 309.8L138.8 300.6L168.5 284.5ZM269.6 274.2L265.1 277.7L259.6 278.7L254.1 277.4L249.9 273.6L247.6 268.5L247.7 262.9L250.3 257.9L254.9 254.6L260.4 253.5L265.9 255L270.1 258.5L272.4 263.6L272.2 269.3ZM254.2 277.6L265.8 277.6L271.5 284.5L301.1 300.6L301.1 309.8L273.8 300.6L273.8 321.3L276.1 358.1L264.6 358.1L260 328.2L255.4 358.1L243.9 358.1L246.2 321.3L246.2 300.6L218.8 309.8L218.8 300.6L248.5 284.5ZM352.3 268.9L350 273.9L345.5 277.4L340 278.6L334.6 277.4L330.1 274.1L327.6 268.9L327.5 263.3L330.1 258.3L334.4 254.6L340 253.4L345.5 254.7L349.8 258.3L352.2 263.3ZM334.2 277.6L345.8 277.6L351.5 284.5L381.1 300.6L381.1 309.8L353.8 300.6L353.8 321.3L356.1 358.1L344.6 358.1L340 328.2L335.4 358.1L323.9 358.1L326.2 321.3L326.2 300.6L298.9 309.8L298.9 300.6L328.5 284.5ZM432 270.4L428.9 275.1L424 278.2L418.4 278.6L413.2 276.7L409.2 272.7L407.5 267.3L408 261.8L411.2 257L416 254.2L421.6 253.7L427 255.6L430.9 259.5L432.5 264.9ZM414.2 277.6L425.8 277.6L431.5 284.5L461.1 300.6L461.1 309.8L433.8 300.6L433.8 321.3L436.1 358.1L424.6 358.1L420 328.2L415.4 358.1L403.9 358.1L406.2 321.3L406.2 300.6L378.9 309.8L378.9 300.6L408.5 284.5ZM507.3 276.4L502.1 278.5L496.5 278.1L491.5 275.6L488.3 270.9L487.5 265.3L489 259.9L492.6 255.8L497.9 253.6L503.5 253.8L508.4 256.6L511.8 261.3L512.7 266.9L511 272.2ZM494.2 277.6L505.8 277.6L511.5 284.5L541.1 300.6L541.1 309.8L513.8 300.6L513.8 321.3L516.1 358.1L504.6 358.1L500 328.2L495.4 358.1L483.9 358.1L486.2 321.3L486.2 300.6L458.9 309.8L458.9 300.6L488.5 284.5ZM591.9 270.5L588.7 275.3L583.9 278L578.3 278.6L573 276.8L569 272.6L567.5 267.2L568.3 261.6L571.2 256.9L576.1 254.1L581.7 253.5L587 255.5L590.9 259.7L592.7 265ZM574.2 277.6L585.8 277.6L591.5 284.5L621.1 300.6L621.1 309.8L593.8 300.6L593.8 321.3L596.1 358.1L584.6 358.1L580 328.2L575.4 358.1L563.9 358.1L566.2 321.3L566.2 300.6L538.9 309.8L538.9 300.6L568.5 284.5Z"/></svg></div>
+<div class="l" data-z="24" data-h="9"><svg viewBox="0 0 600 400"><path fill="url(#p-leaf)" d="M-60 460L-60 356C-26.7 354 75 344.3 140 344C205 343.7 243.3 354.7 330 354C416.7 353.3 605 342.3 660 340V460Z"/></svg></div>
+<div class="l mat" data-z="0" data-h="13"><svg viewBox="0 0 600 400"><path fill="url(#p-brick)" fill-rule="evenodd" d="M-6 -6h612v412h-612zM567.2 199.1L564.9 254.9L560.5 284.5L547.2 306.5L536.9 323.9L513.9 337.7L490.3 349.3L466.4 360.7L430.2 368.2L386.9 371.2L300.6 372.6L216.1 371.2L171.5 365.3L136.6 359.9L108.5 348.8L82.2 336.4L66.4 325.8L51.3 304.8L41.8 284.5L34.4 253.2L31 199.6L33.1 145.2L40.9 119.1L48.3 94.9L62.7 74.4L85.4 61.6L109.3 48.9L133.3 39.3L171.1 35.5L217.6 29.2L299.6 26L385.6 27.9L427.7 30.8L461.8 40.8L490.9 51.5L514.1 63.1L533.1 73.9L550.6 93.3L561 115.4L563.7 146.9Z"/></svg></div>
+</div>
+<div class="legende">
+<h3><a href="#wemember">Wemember</a></h3>
+<p>Une plateforme web pour gérer une association : authentification, rôles, documents et tableau de bord.</p>
+<p class="technos">PHP, MySQL, Bootstrap</p>
+</div>
+</article>
+</div>
+</section>
 
-        <!-- Bas de l'écran : un point par diapositive (dans le même ordre) à gauche, les liens
-             directs à droite -->
-        <nav class="dots" aria-label="Diapositives">
-            <a href="#accueil" aria-label="Présentation"></a>
-            <a href="#s-api-itop" aria-label="01 — API iTop"></a>
-            <a href="#s-synchro-itop" aria-label="02 — Synchro iTop"></a>
-            <a href="#s-revisst" aria-label="03 — ReviSST"></a>
-            <a href="#s-wemember" aria-label="04 — Wemember"></a>
-            <a href="#s-livreo" aria-label="05 — Livreo"></a>
-            <a href="#s-watchd" aria-label="06 — Watchd"></a>
-            <a href="#s-gestionprojet" aria-label="07 — GestionProjet-IUT"></a>
-        </nav>
-        <p class="socials">
-            <a href="https://www.linkedin.com/in/dorian-vidal-08867138a/" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://github.com/vidal-dorian" target="_blank" rel="noopener">GitHub</a>
-            <a href="mailto:dorian.vidal@iut-rodez.fr">Email</a>
-        </p>
-    </main>
+<section class="feuille f3">
+<div class="cut" data-stage aria-hidden="true"><div class="l" data-z="4" data-h="9"><svg viewBox="0 0 1600 140"><path fill="url(#p-moss)" d="M-80 158L-80 60.1C-70 60.6 -40 62.2 -20 63C0 63.8 20 64.5 40 65C60 65.5 80 65.8 100 65.9C120 66.1 140 66 160 65.7C180 65.5 200 65 220 64.4C240 63.8 260 63 280 62.1C300 61.2 320 60.1 340 59C360 57.8 380 56.6 400 55.3C420 54 440 52.6 460 51.3C480 50 500 48.6 520 47.4C540 46.2 560 44.9 580 43.9C600 42.8 620 41.8 640 41C660 40.2 680 39.5 700 39C720 38.5 740 38.2 760 38.1C780 37.9 800 38 820 38.3C840 38.5 860 39 880 39.6C900 40.2 920 41 940 41.9C960 42.8 980 43.9 1000 45C1020 46.2 1040 47.5 1060 48.7C1080 50 1100 51.4 1120 52.7C1140 54 1160 55.4 1180 56.6C1200 57.9 1220 59.1 1240 60.2C1260 61.2 1280 62.2 1300 63C1320 63.8 1340 64.5 1360 65C1380 65.5 1400 65.8 1420 65.9C1440 66.1 1460 66 1480 65.7C1500 65.5 1520 65 1540 64.4C1560 63.8 1580 63 1600 62.1C1620 61.2 1650 59.5 1660 59V158Z"/><path fill="url(#p-moss)" d="M-60 11.7L-51.3 29.1L-55.3 28.4L-47.3 44.5L-53.3 43.8L-43.3 61.2L-58 60.5L-58 70.5L-62 70.5L-62 60.5L-76.7 61.8L-66.7 43.8L-72.7 45.1L-64.7 28.4L-68.7 29.7ZM-26.8 -0.4L-15.9 21.4L-20.9 20.6L-10.8 40.7L-18.4 39.9L-5.8 61.7L-24.2 60.9L-24.2 73.4L-29.3 73.4L-29.3 60.9L-47.7 62.5L-35.1 39.9L-42.7 41.6L-32.6 20.6L-37.7 22.3ZM2.7 5.6L12.8 25.8L8.2 25.1L17.5 43.7L10.5 43L22.2 63.2L5.1 62.4L5.1 74.1L0.4 74.1L0.4 62.4L-16.7 64L-5.1 43L-12.1 44.5L-2.7 25.1L-7.4 26.6ZM46.3 26.7L53.2 40.5L50 40L56.3 52.7L51.6 52.2L59.5 66L47.9 65.4L47.9 73.4L44.7 73.4L44.7 65.4L33 66.5L41 52.2L36.2 53.2L42.6 40L39.4 41.1ZM96.6 28.4L103.4 41.9L100.3 41.3L106.5 53.8L101.8 53.3L109.6 66.8L98.2 66.3L98.2 74.1L95.1 74.1L95.1 66.3L83.6 67.3L91.4 53.3L86.8 54.3L93 41.3L89.9 42.4ZM143.4 27L150.4 41L147.2 40.4L153.6 53.3L148.8 52.7L156.9 66.7L145.1 66.2L145.1 74.2L141.8 74.2L141.8 66.2L130 67.2L138.1 52.7L133.3 53.8L139.7 40.4L136.5 41.5ZM173.8 11.9L183.2 30.6L178.8 29.9L187.5 47.2L181 46.5L191.8 65.2L176 64.5L176 75.3L171.6 75.3L171.6 64.5L155.8 65.9L166.6 46.5L160.1 47.9L168.8 29.9L164.4 31.3ZM239.5 22.6L246.8 37.3L243.4 36.7L250.2 50.3L245.1 49.7L253.6 64.4L241.2 63.8L241.2 72.3L237.8 72.3L237.8 63.8L225.4 65L233.8 49.7L228.8 50.9L235.5 36.7L232.1 37.9ZM276.2 0.2L286.9 21.7L282 20.9L291.9 40.7L284.5 39.9L296.9 61.3L278.7 60.5L278.7 72.9L273.7 72.9L273.7 60.5L255.5 62.2L267.9 39.9L260.5 41.5L270.4 20.9L265.5 22.5ZM347.7 -1.5L358.1 19.3L353.3 18.5L362.9 37.7L355.7 36.9L367.7 57.7L350.1 56.9L350.1 68.9L345.3 68.9L345.3 56.9L327.7 58.5L339.7 36.9L332.5 38.5L342.1 18.5L337.3 20.1ZM392.7 -20.9L405.8 5.3L399.8 4.3L411.9 28.5L402.8 27.5L417.9 53.7L395.8 52.7L395.8 67.8L389.7 67.8L389.7 52.7L367.5 54.7L382.7 27.5L373.6 29.5L385.7 4.3L379.6 6.3ZM421 -17.8L433.3 6.8L427.6 5.9L438.9 28.6L430.4 27.6L444.6 52.2L423.8 51.3L423.8 65.5L418.1 65.5L418.1 51.3L397.3 53.2L411.5 27.6L403 29.5L414.3 5.9L408.7 7.8ZM460.9 9.3L468.3 24.2L464.9 23.6L471.8 37.4L466.6 36.9L475.2 51.8L462.6 51.2L462.6 59.9L459.1 59.9L459.1 51.2L446.5 52.4L455.1 36.9L449.9 38L456.8 23.6L453.4 24.8ZM492.5 0.3L501.1 17.5L497.1 16.8L505.1 32.7L499.1 32L509 49.2L494.5 48.5L494.5 58.5L490.5 58.5L490.5 48.5L476 49.9L485.9 32L480 33.4L487.9 16.8L483.9 18.2ZM557.7 1.6L565.4 17L561.9 16.4L569 30.7L563.6 30.1L572.5 45.6L559.5 45L559.5 53.9L555.9 53.9L555.9 45L542.8 46.1L551.8 30.1L546.4 31.3L553.5 16.4L550 17.6ZM611.6 -20.3L622.4 1.3L617.4 0.5L627.4 20.4L619.9 19.6L632.4 41.3L614.1 40.4L614.1 52.9L609.1 52.9L609.1 40.4L590.8 42.1L603.3 19.6L595.8 21.3L605.8 0.5L600.8 2.1ZM655.5 -18.4L665.7 2L661 1.2L670.4 20L663.3 19.3L675.1 39.7L657.8 38.9L657.8 50.7L653.1 50.7L653.1 38.9L635.9 40.5L647.6 19.3L640.6 20.8L650 1.2L645.3 2.8ZM684.5 0.9L691.4 14.7L688.2 14.2L694.6 27L689.8 26.4L697.8 40.2L686.1 39.7L686.1 47.7L682.9 47.7L682.9 39.7L671.2 40.8L679.2 26.4L674.4 27.5L680.8 14.2L677.6 15.3ZM720.4 -25.8L731.5 -3.6L726.4 -4.4L736.6 16.1L728.9 15.2L741.7 37.4L723 36.6L723 49.4L717.8 49.4L717.8 36.6L699 38.3L711.9 15.2L704.2 16.9L714.4 -4.4L709.3 -2.7ZM766.9 -11L775.5 6.2L771.6 5.5L779.5 21.5L773.5 20.8L783.5 38L768.9 37.4L768.9 47.3L764.9 47.3L764.9 37.4L750.3 38.7L760.3 20.8L754.3 22.1L762.3 5.5L758.3 6.9ZM821 -16.6L830.6 2.5L826.2 1.8L835 19.5L828.4 18.7L839.4 37.9L823.2 37.1L823.2 48.2L818.8 48.2L818.8 37.1L802.6 38.6L813.7 18.7L807 20.2L815.9 1.8L811.5 3.3ZM861.4 -30L873.3 -6.3L867.8 -7.2L878.8 14.7L870.5 13.8L884.2 37.6L864.1 36.7L864.1 50.4L858.7 50.4L858.7 36.7L838.6 38.5L852.3 13.8L844.1 15.7L855 -7.2L849.5 -5.3ZM921 -5.1L929.1 11.2L925.3 10.6L932.9 25.6L927.2 25L936.6 41.3L922.8 40.7L922.8 50.1L919.1 50.1L919.1 40.7L905.3 41.9L914.7 25L909 26.2L916.6 10.6L912.8 11.8ZM974.5 -14.2L984.6 5.9L979.9 5.1L989.2 23.6L982.3 22.9L993.9 43L976.9 42.2L976.9 53.8L972.2 53.8L972.2 42.2L955.2 43.7L966.8 22.9L959.8 24.4L969.1 5.1L964.5 6.6ZM1042.5 -18.7L1054 4.1L1048.7 3.3L1059.2 24.4L1051.3 23.5L1064.5 46.3L1045.2 45.5L1045.2 58.6L1039.9 58.6L1039.9 45.5L1020.6 47.2L1033.7 23.5L1025.8 25.2L1036.4 3.3L1031.1 5ZM1082.4 -26.6L1095.5 -0.3L1089.4 -1.3L1101.5 22.9L1092.5 21.9L1107.6 48.1L1085.4 47.1L1085.4 62.3L1079.3 62.3L1079.3 47.1L1057.1 49.1L1072.3 21.9L1063.2 23.9L1075.3 -1.3L1069.2 0.7ZM1114 -1.1L1123.4 17.6L1119.1 16.8L1127.7 34.1L1121.2 33.3L1132 52L1116.2 51.3L1116.2 62L1111.9 62L1111.9 51.3L1096.1 52.7L1106.9 33.3L1100.4 34.8L1109 16.8L1104.7 18.3ZM1176.4 14.1L1183.9 29.1L1180.4 28.5L1187.4 42.4L1182.2 41.9L1190.8 56.9L1178.1 56.3L1178.1 65L1174.6 65L1174.6 56.3L1161.9 57.5L1170.6 41.9L1165.4 43L1172.3 28.5L1168.8 29.7ZM1225.8 21.7L1232.6 35.3L1229.5 34.7L1235.7 47.2L1231 46.7L1238.9 60.2L1227.4 59.7L1227.4 67.5L1224.3 67.5L1224.3 59.7L1212.8 60.8L1220.6 46.7L1216 47.8L1222.2 34.7L1219.1 35.8ZM1283.9 -5.5L1295.6 17.9L1290.2 17L1301 38.5L1292.9 37.6L1306.4 61L1286.6 60.1L1286.6 73.5L1281.2 73.5L1281.2 60.1L1261.5 61.8L1274.9 37.6L1266.9 39.4L1277.6 17L1272.2 18.8ZM1337.4 -8L1349.8 16.8L1344.1 15.8L1355.6 38.8L1347 37.8L1361.3 62.7L1340.3 61.7L1340.3 76L1334.6 76L1334.6 61.7L1313.5 63.6L1327.9 37.8L1319.3 39.7L1330.7 15.8L1325 17.8ZM1378.5 0.5L1389.7 22.9L1384.5 22L1394.9 42.7L1387.1 41.8L1400 64.2L1381.1 63.4L1381.1 76.3L1375.9 76.3L1375.9 63.4L1356.9 65.1L1369.9 41.8L1362.1 43.6L1372.4 22L1367.3 23.8ZM1433 5.9L1443.4 26.7L1438.6 25.9L1448.2 45.1L1441 44.3L1453 65.2L1435.4 64.4L1435.4 76.4L1430.6 76.4L1430.6 64.4L1413 66L1425 44.3L1417.8 45.9L1427.4 25.9L1422.6 27.5ZM1480.9 -5.2L1493.1 19.1L1487.5 18.2L1498.7 40.7L1490.3 39.7L1504.3 64.1L1483.7 63.2L1483.7 77.2L1478.1 77.2L1478.1 63.2L1457.5 65L1471.5 39.7L1463.1 41.6L1474.4 18.2L1468.7 20.1ZM1552.3 8.3L1562 27.7L1557.5 27L1566.4 44.9L1559.7 44.1L1570.9 63.5L1554.5 62.8L1554.5 74L1550 74L1550 62.8L1533.6 64.3L1544.8 44.1L1538.1 45.6L1547 27L1542.5 28.5ZM1610.1 23.1L1617 36.9L1613.9 36.4L1620.2 49.1L1615.4 48.6L1623.4 62.4L1611.7 61.9L1611.7 69.9L1608.5 69.9L1608.5 61.9L1596.8 63L1604.8 48.6L1600 49.7L1606.4 36.4L1603.2 37.4Z"/></svg></div><div class="l" data-z="10" data-h="9"><svg viewBox="0 0 1600 140"><path fill="url(#p-leaf)" d="M-80 158L-80 84.3C-70 83.7 -40 82.3 -20 81.2C0 80 20 78.8 40 77.5C60 76.2 80 74.8 100 73.5C120 72.2 140 70.8 160 69.6C180 68.3 200 67.1 220 66C240 64.9 260 63.9 280 63.1C300 62.3 320 61.6 340 61.1C360 60.6 380 60.2 400 60.1C420 59.9 440 60 460 60.2C480 60.5 500 60.9 520 61.5C540 62.1 560 62.9 580 63.8C600 64.6 620 65.7 640 66.9C660 68 680 69.3 700 70.5C720 71.8 740 73.2 760 74.5C780 75.8 800 77.2 820 78.4C840 79.7 860 80.9 880 82C900 83.1 920 84.1 940 84.9C960 85.7 980 86.4 1000 86.9C1020 87.4 1040 87.8 1060 87.9C1080 88.1 1100 88 1120 87.8C1140 87.5 1160 87.1 1180 86.5C1200 85.9 1220 85.1 1240 84.2C1260 83.3 1280 82.3 1300 81.1C1320 80 1340 78.7 1360 77.4C1380 76.2 1400 74.8 1420 73.5C1440 72.2 1460 70.8 1480 69.6C1500 68.3 1520 67.1 1540 66C1560 64.9 1580 63.9 1600 63.1C1620 62.3 1650 61.4 1660 61.1V158Z"/><path fill="url(#p-leaf)" d="M-60 21.9L-49.4 43.2L-54.3 42.3L-44.5 62L-51.8 61.1L-39.6 82.4L-57.5 81.6L-57.5 93.8L-62.5 93.8L-62.5 81.6L-80.4 83.2L-68.2 61.1L-75.5 62.8L-65.7 42.3L-70.6 44ZM-21.7 38.8L-14.1 53.9L-17.6 53.3L-10.7 67.2L-15.9 66.7L-7.2 81.8L-20 81.2L-20 89.9L-23.4 89.9L-23.4 81.2L-36.2 82.4L-27.5 66.7L-32.7 67.8L-25.8 53.3L-29.3 54.4ZM19.7 4L32.5 29.6L26.6 28.6L38.4 52.2L29.5 51.3L44.3 76.9L22.6 75.9L22.6 90.7L16.7 90.7L16.7 75.9L-4.9 77.8L9.8 51.3L1 53.2L12.8 28.6L6.9 30.6ZM62.7 31.2L70.6 47L66.9 46.4L74.3 61.1L68.8 60.5L77.9 76.3L64.5 75.7L64.5 84.9L60.8 84.9L60.8 75.7L47.4 76.9L56.5 60.5L51.1 61.7L58.4 46.4L54.7 47.6ZM96.9 3.3L109 27.5L103.4 26.6L114.6 48.9L106.2 48L120.2 72.1L99.7 71.2L99.7 85.2L94.2 85.2L94.2 71.2L73.7 73.1L87.6 48L79.3 49.8L90.4 26.6L84.9 28.4ZM153.9 27.7L161.4 42.7L157.9 42.2L164.9 56.1L159.6 55.5L168.3 70.5L155.6 69.9L155.6 78.6L152.1 78.6L152.1 69.9L139.4 71.1L148.1 55.5L142.9 56.6L149.8 42.2L146.3 43.3ZM211.3 19.5L219.6 36.1L215.8 35.4L223.4 50.7L217.7 50.1L227.3 66.7L213.2 66L213.2 75.6L209.4 75.6L209.4 66L195.4 67.3L204.9 50.1L199.2 51.4L206.9 35.4L203 36.7ZM265.6 5.4L275.8 25.6L271.1 24.9L280.5 43.6L273.4 42.8L285.1 63.1L268 62.3L268 74L263.3 74L263.3 62.3L246.2 63.8L257.8 42.8L250.8 44.3L260.2 24.9L255.5 26.4ZM297.1 20.9L304.5 35.7L301.1 35.1L307.9 48.8L302.8 48.2L311.3 63L298.8 62.4L298.8 71L295.4 71L295.4 62.4L282.8 63.6L291.4 48.2L286.3 49.3L293.1 35.1L289.7 36.2ZM361.3 4.9L371 24.3L366.5 23.6L375.5 41.5L368.8 40.7L380 60.1L363.6 59.4L363.6 70.6L359.1 70.6L359.1 59.4L342.7 60.9L353.9 40.7L347.1 42.2L356.1 23.6L351.6 25ZM422 -7.7L433.7 15.6L428.3 14.7L439.1 36.2L431 35.3L444.4 58.6L424.7 57.7L424.7 71.2L419.4 71.2L419.4 57.7L399.6 59.5L413.1 35.3L405 37.1L415.8 14.7L410.4 16.5ZM476.1 -10.1L488.2 14.1L482.6 13.2L493.8 35.6L485.4 34.6L499.4 58.9L478.9 57.9L478.9 71.9L473.3 71.9L473.3 57.9L452.8 59.8L466.8 34.6L458.4 36.5L469.6 13.2L464 15.1ZM532.8 -14.1L545.8 11.9L539.8 10.9L551.8 34.9L542.8 33.9L557.8 59.9L535.8 58.9L535.8 73.9L529.8 73.9L529.8 58.9L507.8 60.9L522.8 33.9L513.8 35.9L525.8 10.9L519.8 12.9ZM567.9 -4.9L579.7 18.6L574.3 17.7L585.1 39.3L577 38.4L590.5 61.8L570.6 60.9L570.6 74.4L565.2 74.4L565.2 60.9L545.4 62.7L558.9 38.4L550.8 40.2L561.6 17.7L556.2 19.5ZM603.4 9.8L613 29L608.5 28.3L617.4 46L610.8 45.2L621.8 64.4L605.6 63.7L605.6 74.8L601.2 74.8L601.2 63.7L584.9 65.2L596 45.2L589.3 46.7L598.2 28.3L593.8 29.7ZM661.8 31.2L668.5 44.5L665.4 44L671.5 56.3L666.9 55.8L674.6 69.1L663.3 68.6L663.3 76.2L660.3 76.2L660.3 68.6L649 69.6L656.7 55.8L652.1 56.8L658.2 44L655.2 45ZM696.2 25.9L704 41.6L700.4 41L707.7 55.5L702.2 54.9L711.3 70.7L698 70.1L698 79.1L694.4 79.1L694.4 70.1L681.1 71.3L690.1 54.9L684.7 56.1L691.9 41L688.3 42.2ZM728.8 21.2L737.8 39.2L733.6 38.5L741.9 55L735.7 54.3L746.1 72.3L730.9 71.6L730.9 81.9L726.7 81.9L726.7 71.6L711.6 73L721.9 54.3L715.7 55.7L724 38.5L719.8 39.9ZM775.4 26.3L784 43.6L780 42.9L788 58.9L782 58.2L792 75.5L777.4 74.9L777.4 84.8L773.4 84.8L773.4 74.9L758.7 76.2L768.7 58.2L762.7 59.6L770.7 42.9L766.7 44.3ZM818.8 40.8L825.6 54.3L822.4 53.8L828.7 66.2L824 65.7L831.8 79.2L820.4 78.7L820.4 86.5L817.2 86.5L817.2 78.7L805.8 79.8L813.6 65.7L808.9 66.8L815.2 53.8L812.1 54.8ZM871.4 45L878 58.2L875 57.7L881 69.8L876.5 69.3L884.1 82.5L872.9 82L872.9 89.6L869.9 89.6L869.9 82L858.8 83L866.4 69.3L861.8 70.3L867.9 57.7L864.8 58.7ZM912.7 31.6L921.8 49.8L917.6 49.1L926.1 65.9L919.7 65.2L930.3 83.5L914.8 82.8L914.8 93.3L910.6 93.3L910.6 82.8L895.2 84.2L905.7 65.2L899.4 66.6L907.8 49.1L903.6 50.5ZM985.4 25.3L996 46.5L991.1 45.7L1000.9 65.3L993.6 64.4L1005.8 85.6L987.8 84.8L987.8 97.1L983 97.1L983 84.8L965 86.5L977.3 64.4L969.9 66.1L979.7 45.7L974.8 47.3ZM1016.9 22.9L1028 45.1L1022.9 44.3L1033.1 64.8L1025.4 64L1038.3 86.2L1019.4 85.3L1019.4 98.2L1014.3 98.2L1014.3 85.3L995.5 87L1008.3 64L1000.6 65.7L1010.9 44.3L1005.8 46ZM1085.3 18.8L1097.2 42.6L1091.7 41.6L1102.7 63.6L1094.5 62.7L1108.2 86.5L1088.1 85.6L1088.1 99.3L1082.6 99.3L1082.6 85.6L1062.4 87.4L1076.2 62.7L1067.9 64.5L1078.9 41.6L1073.4 43.5ZM1130.7 34L1140 52.7L1135.7 52L1144.3 69.3L1137.9 68.6L1148.7 87.3L1132.8 86.6L1132.8 97.4L1128.5 97.4L1128.5 86.6L1112.6 88L1123.4 68.6L1117 70L1125.6 52L1121.3 53.4ZM1174.2 14.1L1186.7 39L1180.9 38.1L1192.4 61L1183.8 60.1L1198.2 84.9L1177.1 84L1177.1 98.3L1171.4 98.3L1171.4 84L1150.3 85.9L1164.7 60.1L1156.1 62L1167.5 38.1L1161.8 40ZM1232.8 20.1L1243.9 42.3L1238.8 41.5L1249.1 62L1241.4 61.2L1254.2 83.4L1235.4 82.6L1235.4 95.4L1230.2 95.4L1230.2 82.6L1211.4 84.3L1224.2 61.2L1216.5 62.9L1226.8 41.5L1221.7 43.2ZM1268.5 19L1279.5 41L1274.4 40.2L1284.6 60.5L1277 59.7L1289.7 81.8L1271 80.9L1271 93.6L1265.9 93.6L1265.9 80.9L1247.3 82.6L1260 59.7L1252.4 61.4L1262.5 40.2L1257.5 41.9ZM1294.6 44.7L1301.2 57.9L1298.1 57.4L1304.3 69.6L1299.7 69.1L1307.3 82.4L1296.1 81.9L1296.1 89.5L1293 89.5L1293 81.9L1281.8 82.9L1289.5 69.1L1284.9 70.1L1291 57.4L1287.9 58.4ZM1346.7 6.8L1359 31.3L1353.3 30.4L1364.6 53L1356.1 52.1L1370.3 76.6L1349.5 75.7L1349.5 89.8L1343.9 89.8L1343.9 75.7L1323.1 77.6L1337.3 52.1L1328.8 54L1340.1 30.4L1334.4 32.3ZM1393.3 4L1405.6 28.4L1399.9 27.5L1411.2 50.1L1402.7 49.1L1416.9 73.6L1396.2 72.7L1396.2 86.8L1390.5 86.8L1390.5 72.7L1369.8 74.6L1383.9 49.1L1375.5 51L1386.7 27.5L1381.1 29.4ZM1442.7 33.5L1449.6 47.3L1446.4 46.8L1452.8 59.5L1448 59L1456 72.8L1444.3 72.3L1444.3 80.2L1441.1 80.2L1441.1 72.3L1429.4 73.3L1437.4 59L1432.6 60L1439 46.8L1435.8 47.8ZM1481.8 -4.4L1494.4 20.9L1488.6 19.9L1500.3 43.3L1491.5 42.3L1506.1 67.6L1484.7 66.6L1484.7 81.2L1478.9 81.2L1478.9 66.6L1457.4 68.6L1472 42.3L1463.3 44.3L1475 19.9L1469.1 21.9ZM1549.6 18.1L1557.9 34.8L1554.1 34.2L1561.8 49.6L1556 48.9L1565.6 65.6L1551.5 65L1551.5 74.6L1547.7 74.6L1547.7 65L1533.5 66.3L1543.2 48.9L1537.4 50.2L1545.1 34.2L1541.2 35.4ZM1612.2 23.8L1619.2 37.7L1616 37.2L1622.4 50L1617.6 49.5L1625.6 63.4L1613.8 62.8L1613.8 70.9L1610.6 70.9L1610.6 62.8L1598.8 63.9L1606.9 49.5L1602.1 50.5L1608.5 37.2L1605.3 38.2ZM1648.7 13.8L1657.1 30.5L1653.2 29.9L1661 45.4L1655.1 44.7L1664.8 61.5L1650.6 60.8L1650.6 70.5L1646.8 70.5L1646.8 60.8L1632.6 62.1L1642.3 44.7L1636.4 46L1644.2 29.9L1640.3 31.2Z"/></svg></div><div class="l" data-z="16" data-h="9"><svg viewBox="0 0 1600 140"><path fill="url(#p-fir)" d="M-80 158L-80 85.2C-70 84.9 -40 83.7 -20 83.1C0 82.6 20 82.3 40 82.1C60 81.9 80 82 100 82.2C120 82.4 140 82.8 160 83.4C180 84 200 84.7 220 85.6C240 86.5 260 87.6 280 88.7C300 89.8 320 91.1 340 92.3C360 93.6 380 95 400 96.3C420 97.6 440 99 460 100.2C480 101.5 500 102.7 520 103.8C540 104.9 560 105.9 580 106.8C600 107.6 620 108.3 640 108.9C660 109.4 680 109.7 700 109.9C720 110.1 740 110 760 109.8C780 109.6 800 109.2 820 108.6C840 108 860 107.3 880 106.4C900 105.5 920 104.4 940 103.3C960 102.2 980 100.9 1000 99.6C1020 98.4 1040 97 1060 95.7C1080 94.4 1100 93 1120 91.7C1140 90.5 1160 89.3 1180 88.2C1200 87.1 1220 86 1240 85.2C1260 84.4 1280 83.7 1300 83.1C1320 82.6 1340 82.3 1360 82.1C1380 81.9 1400 82 1420 82.2C1440 82.4 1460 82.8 1480 83.4C1500 84 1520 84.8 1540 85.6C1560 86.5 1580 87.6 1600 88.7C1620 89.8 1650 91.8 1660 92.4V158Z"/><path fill="url(#p-fir)" d="M-60 38.9L-52 55L-55.7 54.4L-48.2 69.2L-53.8 68.6L-44.5 84.7L-58.1 84.1L-58.1 93.4L-61.9 93.4L-61.9 84.1L-75.5 85.3L-66.2 68.6L-71.8 69.9L-64.3 54.4L-68 55.6ZM2.6 24.2L12.7 44.5L8 43.7L17.4 62.4L10.4 61.6L22.1 81.9L4.9 81.2L4.9 92.9L0.2 92.9L0.2 81.2L-16.9 82.7L-5.2 61.6L-12.3 63.2L-2.9 43.7L-7.6 45.3ZM69.6 35.9L77.8 52.2L74 51.6L81.5 66.6L75.9 66L85.3 82.2L71.5 81.6L71.5 91L67.8 91L67.8 81.6L54 82.9L63.4 66L57.7 67.2L65.3 51.6L61.5 52.8ZM128.2 20.1L139 41.7L134.1 40.9L144 60.9L136.6 60L149 81.6L130.7 80.8L130.7 93.3L125.7 93.3L125.7 80.8L107.5 82.5L119.9 60L112.5 61.7L122.4 40.9L117.4 42.6ZM176.1 40.2L183.9 55.7L180.3 55.1L187.5 69.4L182.1 68.8L191.1 84.3L177.9 83.7L177.9 92.7L174.3 92.7L174.3 83.7L161.2 84.9L170.2 68.8L164.8 70L172 55.1L168.4 56.3ZM204.1 22.3L214.9 44L209.9 43.1L219.9 63.1L212.4 62.3L224.9 83.9L206.6 83.1L206.6 95.6L201.6 95.6L201.6 83.1L183.3 84.8L195.8 62.3L188.3 64L198.3 43.1L193.3 44.8ZM237.2 25.4L247.7 46.6L242.9 45.7L252.6 65.2L245.3 64.4L257.5 85.5L239.6 84.7L239.6 96.9L234.7 96.9L234.7 84.7L216.9 86.4L229.1 64.4L221.8 66.1L231.5 45.7L226.6 47.4ZM311.1 45.8L319 61.7L315.4 61L322.7 75.7L317.2 75L326.3 90.9L312.9 90.3L312.9 99.4L309.3 99.4L309.3 90.3L295.9 91.5L305 75L299.5 76.3L306.8 61L303.2 62.3ZM380.5 49.5L388.5 65.6L384.8 64.9L392.3 79.8L386.7 79.2L396 95.3L382.4 94.7L382.4 104L378.6 104L378.6 94.7L365 95.9L374.3 79.2L368.7 80.4L376.2 64.9L372.4 66.2ZM451.8 51.7L460.2 68.6L456.3 67.9L464.1 83.5L458.3 82.9L468 99.8L453.7 99.2L453.7 108.9L449.8 108.9L449.8 99.2L435.5 100.5L445.3 82.9L439.4 84.2L447.2 67.9L443.3 69.2ZM503.7 25.4L517 51.9L510.9 50.9L523.1 75.3L513.9 74.3L529.2 100.8L506.8 99.8L506.8 115L500.7 115L500.7 99.8L478.3 101.8L493.5 74.3L484.4 76.3L496.6 50.9L490.5 52.9ZM575.2 50.1L585 69.7L580.5 69L589.6 87.1L582.8 86.4L594.1 106L577.5 105.3L577.5 116.6L572.9 116.6L572.9 105.3L556.3 106.8L567.6 86.4L560.8 87.9L569.9 69L565.4 70.5ZM631.2 60.3L639.7 77.3L635.7 76.6L643.6 92.3L637.7 91.7L647.5 108.7L633.1 108L633.1 117.8L629.2 117.8L629.2 108L614.8 109.3L624.6 91.7L618.7 93L626.6 76.6L622.7 77.9ZM668.8 43.2L680.2 66L675 65.2L685.5 86.3L677.6 85.4L690.8 108.2L671.5 107.3L671.5 120.5L666.2 120.5L666.2 107.3L646.9 109.1L660 85.4L652.1 87.1L662.7 65.2L657.4 66.9ZM741.5 67.1L749.2 82.3L745.6 81.7L752.7 95.8L747.4 95.2L756.2 110.4L743.3 109.9L743.3 118.6L739.8 118.6L739.8 109.9L726.9 111L735.7 95.2L730.4 96.4L737.4 81.7L733.9 82.9ZM793.1 72.7L799.7 85.9L796.7 85.4L802.8 97.6L798.2 97L805.8 110.2L794.6 109.7L794.6 117.3L791.6 117.3L791.6 109.7L780.4 110.7L788 97L783.5 98.1L789.6 85.4L786.5 86.4ZM858.1 33.5L870.8 58.8L864.9 57.8L876.6 81.2L867.8 80.2L882.4 105.5L861 104.5L861 119.1L855.2 119.1L855.2 104.5L833.8 106.4L848.4 80.2L839.7 82.1L851.3 57.8L845.5 59.8ZM887.8 37.5L899.6 61.1L894.1 60.2L905 81.9L896.8 81L910.4 104.6L890.5 103.7L890.5 117.3L885.1 117.3L885.1 103.7L865.1 105.5L878.7 81L870.6 82.8L881.4 60.2L876 62ZM944.5 42.4L955 63.4L950.1 62.6L959.8 82L952.6 81.2L964.7 102.2L946.9 101.4L946.9 113.5L942.1 113.5L942.1 101.4L924.3 103L936.4 81.2L929.1 82.8L938.8 62.6L934 64.2ZM1009.7 62.9L1016.2 75.9L1013.2 75.4L1019.2 87.5L1014.7 87L1022.2 100L1011.2 99.5L1011.2 107L1008.1 107L1008.1 99.5L997.1 100.5L1004.6 87L1000.1 88L1006.1 75.4L1003.1 76.4ZM1067.2 53.4L1074.7 68.3L1071.3 67.7L1078.1 81.4L1073 80.9L1081.6 95.8L1069 95.2L1069 103.8L1065.5 103.8L1065.5 95.2L1052.9 96.3L1061.5 80.9L1056.4 82L1063.2 67.7L1059.8 68.9ZM1117.4 21.3L1129.6 45.5L1124 44.6L1135.2 67L1126.8 66.1L1140.8 90.3L1120.2 89.4L1120.2 103.4L1114.6 103.4L1114.6 89.4L1094.1 91.2L1108.1 66.1L1099.7 67.9L1110.9 44.6L1105.3 46.5ZM1166.9 46.1L1174.5 61.3L1171 60.8L1178 74.8L1172.8 74.2L1181.6 89.4L1168.7 88.8L1168.7 97.6L1165.2 97.6L1165.2 88.8L1152.3 90L1161.1 74.2L1155.8 75.4L1162.9 60.8L1159.3 61.9ZM1195.7 31.2L1205.5 50.8L1201 50L1210 68L1203.2 67.3L1214.5 86.8L1198 86.1L1198 97.3L1193.5 97.3L1193.5 86.1L1177 87.6L1188.2 67.3L1181.5 68.8L1190.5 50L1186 51.5ZM1232.4 22.8L1243.2 44.5L1238.2 43.6L1248.2 63.7L1240.7 62.8L1253.2 84.5L1234.9 83.7L1234.9 96.2L1229.9 96.2L1229.9 83.7L1211.5 85.4L1224 62.8L1216.5 64.5L1226.5 43.6L1221.5 45.3ZM1303.7 34.5L1312.2 51.6L1308.3 50.9L1316.1 66.7L1310.2 66L1320.1 83.1L1305.6 82.4L1305.6 92.3L1301.7 92.3L1301.7 82.4L1287.2 83.8L1297.1 66L1291.2 67.3L1299.1 50.9L1295.1 52.2ZM1334.1 34.5L1342.5 51.4L1338.6 50.7L1346.4 66.3L1340.5 65.7L1350.3 82.5L1336 81.9L1336 91.6L1332.1 91.6L1332.1 81.9L1317.8 83.2L1327.6 65.7L1321.7 67L1329.5 50.7L1325.6 52ZM1373.1 22.7L1383.4 43.3L1378.6 42.5L1388.1 61.5L1381 60.7L1392.9 81.3L1375.5 80.5L1375.5 92.4L1370.7 92.4L1370.7 80.5L1353.3 82.1L1365.2 60.7L1358.1 62.3L1367.6 42.5L1362.8 44.1ZM1406.7 22.4L1417 43.1L1412.2 42.3L1421.8 61.4L1414.6 60.6L1426.6 81.3L1409.1 80.5L1409.1 92.4L1404.3 92.4L1404.3 80.5L1386.8 82.1L1398.7 60.6L1391.6 62.2L1401.1 42.3L1396.3 43.9ZM1435.7 46.1L1442.2 59.2L1439.2 58.7L1445.2 70.8L1440.7 70.3L1448.3 83.4L1437.2 82.9L1437.2 90.4L1434.2 90.4L1434.2 82.9L1423.1 83.9L1430.6 70.3L1426.1 71.3L1432.2 58.7L1429.1 59.7ZM1498.2 29.4L1507.7 48.4L1503.3 47.7L1512.1 65.3L1505.5 64.6L1516.5 83.6L1500.4 82.9L1500.4 93.8L1496 93.8L1496 82.9L1479.9 84.3L1490.9 64.6L1484.3 66L1493.1 47.7L1488.7 49.2ZM1546.2 13.6L1558.6 38.4L1552.9 37.5L1564.4 60.4L1555.8 59.4L1570.1 84.2L1549.1 83.2L1549.1 97.6L1543.4 97.6L1543.4 83.2L1522.4 85.2L1536.7 59.4L1528.1 61.3L1539.5 37.5L1533.8 39.4ZM1607.7 37.4L1616.7 55.5L1612.5 54.8L1620.9 71.5L1614.6 70.8L1625.1 89L1609.8 88.3L1609.8 98.7L1605.6 98.7L1605.6 88.3L1590.2 89.7L1600.7 70.8L1594.4 72.2L1602.8 54.8L1598.6 56.2ZM1651.3 23.2L1663.1 46.8L1657.6 45.9L1668.5 67.7L1660.3 66.8L1674 90.4L1654 89.5L1654 103.1L1648.5 103.1L1648.5 89.5L1628.5 91.3L1642.2 66.8L1634 68.6L1644.9 45.9L1639.4 47.7Z"/></svg></div></div>
+<div class="plateau">
+<h2>Pour moi</h2>
+<p class="intro">Deux projets personnels, menés entre août et octobre 2026.</p>
 
-    <!-- ==================== À PROPOS, STACK, CONTACT ==================== -->
-    <!-- Une page <dialog> comme celles des projets, ouverte par #a-propos, #competences ou
-         #contact (script.js ouvre la page qui contient l'ancre, puis fait défiler jusqu'à elle). -->
-    <dialog class="work about" id="a-propos" aria-labelledby="t-a-propos">
-        <nav class="work-bar" aria-label="Navigation de la page">
-            <a class="btn light ghost small" href="#projets"><svg class="i back" aria-hidden="true"><use href="#i-arrow"/></svg>Retour</a>
-            <p>Dorian Vidal</p>
-            <a class="btn light small" href="#contact">Contact<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </nav>
-        <section>
-            <header class="head">
-                <p class="tag">Qui suis-je</p>
-                <h2 class="big" id="t-a-propos">À propos</h2>
-            </header>
-            <div class="cols">
-                <div class="cards">
-                    <a class="card red" href="#livreo">
-                        <p class="tag">En ce moment</p>
-                        <p>Je travaille en équipe sur Livreo, un système de gestion de tournées de livraison : une API Spring Boot et une application Android.</p>
-                        <span class="link">Voir Livreo<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-                    </a>
-                    <dl class="card light stats">
-                        <div><dt>année de BUT</dt><dd>3<sup>e</sup></dd></div>
-                        <div><dt>projets</dt><dd>7</dd></div>
-                        <div><dt>langages pratiqués</dt><dd>5</dd></div>
-                    </dl>
-                </div>
-                <div class="text">
-                    <p class="tag">En bref</p>
-                    <p class="lowdown">Artisan du code et curieux de nature, je me spécialise dans le développement d'applications web et logicielles. Mon parcours à l'IUT m'a permis d'acquérir des bases solides en algorithmique, bases de données et développement web.</p>
-                    <p>Au-delà du code, je m'intéresse à l'expérience utilisateur et au design d'interface. Je crois en des solutions simples et bien pensées, où chaque ligne de code a un but précis.</p>
-                    <p>En ce moment, je travaille en équipe sur Livreo, un système de gestion de tournées de livraison : une API Spring Boot et une application Android, dans le cadre d'une SAE de 3<sup>e</sup> année.</p>
-                    <div class="lists">
-                        <div>
-                            <p class="tag">Parcours</p>
-                            <ul>
-                                <li>BUT Informatique (3<sup>e</sup> année)</li>
-                                <li>Stage — avril à août 2026</li>
-                                <li>Rodez, France</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <p class="tag">Intérêts</p>
-                            <ul>
-                                <li>Applications</li>
-                                <li>Bases de données</li>
-                                <li>Web</li>
-                                <li>Algorithmie</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <p class="tag">Disponibilité</p>
-                            <ul>
-                                <li>Stage</li>
-                                <li>Alternance</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <blockquote>« Des solutions simples et bien pensées. »</blockquote>
-                </div>
-            </div>
-        </section>
+<article class="projet moyen">
+<div class="box" data-stage aria-hidden="true">
+<div class="l" data-z="-4" data-h="0"><svg viewBox="0 0 600 400"><path fill="url(#p-night)" d="M-60 -60h720v520h-720z"/></svg></div>
+<div class="l" data-z="-2" data-h="6"><svg viewBox="0 0 600 400"><path fill="url(#p-sun)" d="M128 78L474 74L476 268L126 270Z"/></svg></div>
+<div class="l" data-z="1" data-h="5"><svg viewBox="0 0 600 400"><path fill="url(#p-ochre)" d="M140 262L140 220C151.7 211.7 188.3 170.8 210 170C231.7 169.2 248.3 218.3 270 215C291.7 211.7 318.3 151.7 340 150C361.7 148.3 379.7 199.7 400 205C420.3 210.3 451.7 185.8 462 182V262Z"/><path fill="url(#p-brick)" d="M274.8 140.8L271.8 148.2L266.4 154.2L259.4 158.4L251.3 160.2L243.3 159.1L235.8 155.6L230 150.4L226 143.3L223.8 135.3L225.1 127.2L228.2 119.7L233.6 113.9L240.8 109.8L248.7 107.8L256.8 108.8L264 112L270.4 117.7L274.4 124.8L275.8 132.7Z"/></svg></div>
+<div class="l" data-z="6" data-h="8"><svg viewBox="0 0 600 400"><path fill="url(#p-brick)" d="M-60 -60L150 -60L152 60L136 150L104 214L88 232L110 300L122 380L124 460L-60 460Z"/><path fill="url(#p-rust)" d="M40 -60L47 -60L34.8 205L31.8 205ZM78 -60L85 -60L62.2 205L59.2 205ZM116 -60L123 -60L89.5 205L86.5 205ZM40 460L47 460L50 250L47 250ZM72 460L79 460L75.6 250L72.6 250ZM102 460L109 460L99.6 250L96.6 250Z"/><path fill="url(#p-rust)" d="M-60 214L96 220L98 240L-60 238Z"/><path fill="url(#p-brick)" d="M660 -60L450 -60L448 60L464 150L496 214L512 232L490 300L478 380L476 460L660 460Z"/><path fill="url(#p-rust)" d="M560 -60L553 -60L565.2 205L568.2 205ZM522 -60L515 -60L537.8 205L540.8 205ZM484 -60L477 -60L510.5 205L513.5 205ZM560 460L553 460L550 250L553 250ZM528 460L521 460L524.4 250L527.4 250ZM498 460L491 460L500.4 250L503.4 250Z"/><path fill="url(#p-rust)" d="M660 214L504 220L502 240L660 238Z"/></svg></div>
+<div class="l" data-z="12" data-h="8"><svg viewBox="0 0 600 400"><path fill="url(#p-fir)" d="M4 396v-90q26 -34 52 0v90zM72 396v-90q26 -34 52 0v90zM140 396v-90q26 -34 52 0v90zM208 396v-90q26 -34 52 0v90zM276 396v-90q26 -34 52 0v90zM344 396v-90q26 -34 52 0v90zM412 396v-90q26 -34 52 0v90zM480 396v-90q26 -34 52 0v90zM548 396v-90q26 -34 52 0v90z"/></svg></div>
+<div class="l" data-z="15" data-h="8"><svg viewBox="0 0 600 400"><path fill="url(#p-ochre)" d="M214.1 294.1L212 299.3L207.8 303.3L202.3 305.2L196.6 305.1L191.4 302.6L187.4 298.5L185.6 293.1L185.9 287.3L188.2 282L192.2 278.1L197.7 276.1L203.4 276.5L208.7 278.7L212.6 282.9L214.7 288.4ZM193.7 301.2L206.3 301.2L225.2 318L227.3 378L172.7 378L174.8 318ZM277.9 301.7L272.9 304.6L267.2 305.3L261.7 304L257.2 300.6L254.3 295.5L253.5 289.9L254.8 284.4L258.3 279.9L263.1 276.8L268.8 275.9L274.3 277.4L278.9 280.8L282 285.8L282.5 291.5L281.4 297.1ZM261.7 301.2L274.3 301.2L293.2 318L295.3 378L240.7 378L242.8 318ZM454.5 292.3L452.8 297.8L449.3 302.2L444.2 304.8L438.4 305.2L433 303.7L428.6 299.9L425.9 294.8L425.5 289.1L427 283.7L430.8 279.1L435.9 276.5L441.6 276.2L447 277.8L451.5 281.5L454.2 286.6ZM433.7 301.2L446.3 301.2L465.2 318L467.3 378L412.7 378L414.8 318Z"/></svg></div>
+<div class="l" data-z="21" data-h="9"><svg viewBox="0 0 600 400"><path fill="url(#p-leaf)" d="M-32.5 436v-90q32.5 -42.5 65 0v90zM53.5 436v-90q32.5 -42.5 65 0v90zM139.5 436v-90q32.5 -42.5 65 0v90zM225.5 436v-90q32.5 -42.5 65 0v90zM311.5 436v-90q32.5 -42.5 65 0v90zM397.5 436v-90q32.5 -42.5 65 0v90zM483.5 436v-90q32.5 -42.5 65 0v90zM569.5 436v-90q32.5 -42.5 65 0v90z"/></svg></div>
+<div class="l mat" data-z="0" data-h="13"><svg viewBox="0 0 600 400"><path fill="url(#p-fir)" fill-rule="evenodd" d="M-6 -6h612v412h-612zM41.1 367.8L43.1 89.9L42.6 61L63.3 80.2L83.8 88.3L107.6 75.6L125.6 60.8L151.1 75.9L170.1 87.1L190.8 79.8L213.9 57.8L234.8 78.4L256.7 86.9L276.7 79.5L299.3 60.7L322.1 77.6L342.4 87.4L366.7 79.4L386.3 59L405.3 80.4L430 87.6L449.7 78.5L474.4 61.7L494 77L514.6 87.9L535.9 78.9L558.5 62L559.5 90.9L553.5 366.8Z"/></svg></div>
+</div>
+<div class="legende">
+<h3><a href="#watchd">Watchd</a></h3>
+<p>Une application web pour gérer sa collection de films et de séries, branchée sur l'API TMDB.</p>
+<p class="technos">PHP, SQLite, API TMDB</p>
+</div>
+</article>
 
-        <!-- ==================== STACK ==================== -->
-        <section id="competences">
-            <header class="head">
-                <p class="tag">Langages et outils</p>
-                <h2 class="big">Stack</h2>
-            </header>
-            <dl class="stack">
-                <div><dt class="tag">Langages<sup>[ 5 ]</sup></dt><dd><ul><li>Java</li><li>PHP</li><li>SQL</li><li>Python</li><li>C#</li></ul></dd></div>
-                <div><dt class="tag">Frontend<sup>[ 4 ]</sup></dt><dd><ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li></ul></dd></div>
-                <div><dt class="tag">Backend<sup>[ 5 ]</sup></dt><dd><ul><li>JavaFX</li><li>ASP.NET Core</li><li>REST API</li><li>OAuth2</li><li>JSON</li></ul></dd></div>
-                <div><dt class="tag">Données<sup>[ 2 ]</sup></dt><dd><ul><li>SQL</li><li>MongoDB</li></ul></dd></div>
-                <div><dt class="tag">Outils<sup>[ 8 ]</sup></dt><dd><ul><li>IntelliJ</li><li>PHPStorm</li><li>Git</li><li>GitHub</li><li>SQL Developer</li><li>Docker</li><li>Linux</li><li>Figma</li></ul></dd></div>
-            </dl>
-        </section>
+<article class="projet petit bas">
+<div class="box" data-stage aria-hidden="true">
+<div class="l" data-z="-4" data-h="0"><svg viewBox="0 0 600 400"><path fill="url(#p-sky)" d="M-60 -60h720v520h-720z"/></svg></div>
+<div class="l" data-z="-2" data-h="5"><svg viewBox="0 0 600 400"><path fill="url(#p-paper)" d="M496.4 120.9L493 130.4L486.7 138.9L479.9 146.3L470.7 150.9L461.1 153.8L451 153.8L441.1 151.9L432.1 147.5L424.4 140.4L418.1 132.4L414.9 123.1L413.4 113.1L413.8 102.9L417.2 93.5L422.9 85L430.1 78.4L439 73.6L448.9 70.7L459.1 70.2L468.9 72L477.8 76.9L485.8 83.2L491.9 91.5L495.4 101L496.6 110.9Z"/></svg></div>
+<div class="l" data-z="1" data-h="6"><svg viewBox="0 0 600 400"><path fill="url(#p-sun)" d="M-60 460L-60 60C-40 65 20 75 60 90C100 105 140 133.3 180 150C220 166.7 256.7 175 300 190C343.3 205 380 223.3 440 240C500 256.7 623.3 281.7 660 290V460Z"/></svg></div>
+<div class="l" data-z="5" data-h="8"><svg viewBox="0 0 600 400"><path fill="url(#p-ochre)" d="M-60 460L-60 110L6 110L6 132L72 132L72 162L138 162L138 174L204 174L204 212L270 212L270 232L336 232L336 254L402 254L402 284L468 284L468 296L534 296L534 334L600 334L600 354L700 354L700 460Z"/></svg></div>
+<div class="l" data-z="10" data-h="8"><svg viewBox="0 0 600 400"><path fill="url(#p-brick)" d="M-60 460L-60 170L14 170L14 204L88 204L88 218L162 218L162 248L236 248L236 270L310 270L310 304L384 304L384 318L458 318L458 348L532 348L532 370L606 370L606 404L700 404L700 460Z"/></svg></div>
+<div class="l" data-z="12" data-h="8"><svg viewBox="0 0 600 400"><path fill="url(#p-night)" d="M502 214h5v120h-5z"/><path fill="url(#p-paper)" d="M507 216L556 230L507 246Z"/></svg></div>
+<div class="l" data-z="16" data-h="9"><svg viewBox="0 0 600 400"><path fill="url(#p-leaf)" d="M-60 460L-60 240L22 240L22 260L104 260L104 292L186 292L186 308L268 308L268 334L350 334L350 354L432 354L432 386L514 386L514 402L596 402L596 428L700 428L700 460Z"/><path fill="url(#p-night)" d="M159.1 209.5L155.4 212.4L150.8 212.8L146.5 211.2L143.7 207.4L143.1 202.8L144.8 198.5L148.6 195.7L153.2 195.1L157.5 196.9L160.3 200.6L161 205.2Z"/><path fill="url(#p-night)" d="M143 214L160 214L166 234L160 236L158 250L166 272L158 273L150 254L142 273L134 272L143 248L142 232L134 240L130 236Z"/></svg></div>
+<div class="l" data-z="22" data-h="9"><svg viewBox="0 0 600 400"><path fill="url(#p-night)" d="M-60 460L-60 330C-33.3 332 40 335 100 342C160 349 236.7 368 300 372C363.3 376 420 369.7 480 366C540 362.3 630 352.7 660 350V460Z"/><path fill="url(#p-night)" d="M60 272L71.7 295.4L66.3 294.5L77.1 316.1L69 315.2L82.5 338.6L62.7 337.7L62.7 351.2L57.3 351.2L57.3 337.7L37.5 339.5L51 315.2L42.9 317L53.7 294.5L48.3 296.3Z"/><path fill="url(#p-night)" d="M100 294L108.5 310.9L104.5 310.2L112.3 325.9L106.5 325.2L116.2 342.1L102 341.4L102 351.2L98 351.2L98 341.4L83.8 342.8L93.5 325.2L87.7 326.5L95.5 310.2L91.5 311.6Z"/></svg></div>
+<div class="l mat" data-z="0" data-h="13"><svg viewBox="0 0 600 400"><path fill="url(#p-fir)" fill-rule="evenodd" d="M-6 -6h612v412h-612zM43.6 366.4L43.6 191.9L43.6 164.6L59.1 138.5L76.9 110.9L104.1 91.3L135.1 72.6L170.2 52.8L212 44.9L253.7 37.6L302.2 32.7L345.3 37.3L388.1 41.9L427.8 56.2L467.3 70.3L495.6 91.3L524.8 110.7L542.8 138.6L556 163L557.9 190.4L555.4 362.5Z"/></svg></div>
+</div>
+<div class="legende">
+<h3><a href="#gestionprojet">GestionProjet-IUT</a></h3>
+<p>Un outil web de suivi de projet agile : heures de travail, sprints GitHub, burndown et diagramme de Gantt.</p>
+<p class="technos">Python, FastAPI, React, TypeScript</p>
+</div>
+</article>
+</div>
+</section>
 
-        <footer id="contact" class="foot">
-        <svg class="mark" viewBox="0 0 1000 118" aria-hidden="true">
-            <text x="0" y="112" textLength="1000" lengthAdjust="spacingAndGlyphs">DORIAN<tspan>.</tspan>VIDAL</text>
-        </svg>
-        <div class="foot-main">
-            <div class="foot-grid">
-                <div class="reach">
-                    <p class="tag">Écrire</p>
-                    <p class="mail">
-                        <a href="mailto:dorian.vidal@iut-rodez.fr">dorian.vidal@iut-rodez.fr</a>
-                        <button type="button" class="btn light ghost small copy" aria-live="polite">Copier</button>
-                    </p>
-                    <p>Je suis actuellement à la recherche d'une alternance pour poursuivre mon parcours. N'hésitez pas à me contacter pour discuter de vos projets ou opportunités.</p>
-                </div>
-                <div>
-                    <p class="tag">Où</p>
-                    <p>BUT Informatique<br>IUT de Rodez<br>Rodez, France</p>
-                </div>
-                <div>
-                    <p class="tag">Réseaux</p>
-                    <ul>
-                        <li><a href="https://www.linkedin.com/in/dorian-vidal-08867138a/" target="_blank" rel="noopener">LinkedIn</a></li>
-                        <li><a href="https://github.com/vidal-dorian" target="_blank" rel="noopener">GitHub</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <p class="tag">Nav</p>
-                    <ul>
-                        <li><a href="#projets">Projets</a></li>
-                        <li><a href="#a-propos">À propos</a></li>
-                        <li><a href="#competences">Stack</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="foot-end">
-                <a class="talk" href="mailto:dorian.vidal@iut-rodez.fr">Parlons-en<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                <p>© Dorian Vidal 2026 / HTML, CSS et JavaScript, sans framework / <a href="#a-propos">Haut</a></p>
-            </div>
-        </div>
-        </footer>
-    </dialog>
+<!-- ==================== À PROPOS ==================== -->
+<section class="feuille f4" id="a-propos">
+<div class="cut" data-stage aria-hidden="true"><div class="l" data-z="4" data-h="9"><svg viewBox="0 0 1600 140"><path fill="url(#p-sky)" d="M-80 158V26q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0V158Z"/></svg></div><div class="l" data-z="10" data-h="9"><svg viewBox="0 0 1600 140"><path fill="url(#p-sun)" d="M-80 158V48q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0V158Z"/></svg></div><div class="l" data-z="16" data-h="9"><svg viewBox="0 0 1600 140"><path fill="url(#p-paper)" d="M-80 158V70q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0q40 -78 80 0V158Z"/></svg></div></div>
+<div class="plateau">
+<h2>À propos</h2>
+<div class="bio">
+<p class="chapo">Je développe surtout des applications web et logicielles. L'IUT m'a donné des bases solides en algorithmique, en bases de données et en développement web.</p>
+<p>Au-delà du code, je m'intéresse à l'expérience utilisateur et au design d'interface. Je préfère les solutions simples, où chaque ligne de code a un but précis.</p>
+<p>En ce moment, je travaille en équipe sur <a href="#livreo">Livreo</a>, un système de gestion de tournées de livraison : une API Spring Boot et une application Android.</p>
+</div>
+<div class="bureau">
+<div class="box" data-stage aria-hidden="true">
+<div class="l" data-z="-4" data-h="0"><svg viewBox="0 0 600 400"><path fill="url(#p-sky)" d="M-60 -60h720v520h-720z"/></svg></div>
+<div class="l" data-z="-2" data-h="4"><svg viewBox="0 0 600 400"><path fill="url(#p-sun)" d="M232.6 152.7L224.1 157.7L214.2 159.7L204.2 159.7L194.7 156.6L185.9 151.5L178.8 145.1L173.3 136.3L170.4 126.7L170.5 116.7L172.3 106.8L176.3 97.9L183.2 90.1L191.5 84.8L200.8 80.7L210.8 79.8L220.8 81.3L230 85.4L237.8 91.3L243.9 99.3L248.5 108.3L250.1 118.3L249.1 128.3L246 137.7L240.4 146.4Z"/></svg></div>
+<div class="l" data-z="1" data-h="5"><svg viewBox="0 0 600 400"><path fill="url(#p-ochre)" d="M-60 460L-60 200C-30 195 60 169.2 120 170C180 170.8 240 205.8 300 205C360 204.2 420 167.5 480 165C540 162.5 630 185.8 660 190V460Z"/><path fill="url(#p-ochre)" fill-rule="evenodd" d="M376 212.8L376 154L374.9 153.4L374.9 151.2L377.1 150.9L377.1 126L376 125.4L376 123.2L379.9 122.9L380.5 103.6L379.4 103L379.4 101.1L383.3 100.8L383.8 93L386.4 92.1L386.6 86.2L388.6 84L389.2 80.6L388.3 77.3L389.4 75.6L390 72.8L390.8 75.6L391.7 77.3L390.8 80.6L391.4 84L393.4 86.2L393.6 92.1L396.2 93L396.7 100.8L400.6 101.1L400.6 103L399.5 103.6L400.1 122.9L404 123.2L404 125.4L402.9 126L402.9 150.9L405.1 151.2L405.1 153.4L404 154L404 212.8ZM375.7 123.5L375.7 120.2L377.1 116.2L378.5 120.2L378.5 123.5ZM401.5 123.5L401.5 120.2L402.9 116.2L404.3 120.2L404.3 123.5ZM379.5 101.4L379.5 98.8L380.5 95.8L381.5 98.8L381.5 101.4ZM398.5 101.4L398.5 98.8L399.5 95.8L400.5 98.8L400.5 101.4ZM381.6 146.2L381.6 134.5L383.8 129.9L386.1 134.5L386.1 146.2ZM387.8 146.2L387.8 133.3L390 128.2L392.2 133.3L392.2 146.2ZM393.9 146.2L393.9 134.5L396.2 129.9L398.4 134.5L398.4 146.2ZM383.6 119.3L383.6 110.4L385.5 107L387.5 110.4L387.5 119.3ZM389.2 119.3L389.2 109.6L391.1 105.8L393.1 109.6L393.1 119.3ZM394.9 118.7L394.9 110.7L396.2 107.5L397.4 110.7L397.4 118.7ZM387.1 99.4L387.1 95.8L388 94.4L389 95.8L389 99.4ZM391 99.4L391 95.8L392 94.4L392.9 95.8L392.9 99.4ZM382.7 179.2L382.7 165.1L384.4 159.6L386.1 165.1L386.1 179.2ZM393.9 179.2L393.9 165.1L395.6 159.6L397.3 165.1L397.3 179.2Z"/></svg></div>
+<div class="l" data-z="3" data-h="6"><svg viewBox="0 0 600 400"><path fill="url(#p-moss)" d="M-60 460L-60 248C-25 243.7 83.3 221.7 150 222C216.7 222.3 255 250.3 340 250C425 249.7 606.7 225 660 220V460Z"/><path fill="url(#p-moss)" d="M118 214.4h4v24h-4zM133 201.6L133.1 207.9L129.6 214.3L124.9 217.2L120 219.1L114.5 217.2L110.9 213.6L107.4 208.2L106.4 201.6L106.9 195.2L110.5 189L115 185.7L120 184.2L124.9 185L129.4 190.5L132.2 195.3Z"/><path fill="url(#p-moss)" d="M278.8 237.6h2.4v13.2h-2.4zM280 190.8L284.8 208.8L286.6 225.6L284.2 240L275.8 240L273.4 226.8L275.8 207.6Z"/></svg></div>
+<div class="l" data-z="7" data-h="8"><svg viewBox="0 0 600 400"><path fill="url(#p-paper)" fill-rule="evenodd" d="M-60 -60h720v520h-720zM96 60h196v196h-196zM306 60h196v196h-196z"/></svg></div>
+<div class="l" data-z="13" data-h="9"><svg viewBox="0 0 600 400"><path fill="url(#p-brick)" d="M-60 312h720v160h-720z"/><path fill="url(#p-night)" d="M222 308L214 204L386 204L378 308Z"/><path fill="url(#p-night)" d="M196 304h208v10h-208z"/><path fill="url(#p-sun)" d="M236 222h50v5h-50zM248 236h72v5h-72zM248 250h44v5h-44zM260 264h66v5h-66zM236 278h34v5h-34z"/></svg></div>
+<div class="l" data-z="18" data-h="9"><svg viewBox="0 0 600 400"><path fill="url(#p-leaf)" d="M472.5 263.9Q455.9 248.6 433.3 249.9Q450 265.2 472.5 263.9ZM472.5 263.9Q492.3 253 498.4 231.3Q478.5 242.1 472.5 263.9ZM466.3 237.4Q451.6 221.8 430.1 222.4Q444.8 238 466.3 237.4ZM466.3 237.4Q485.9 228.4 492.2 207.9Q472.6 216.8 466.3 237.4ZM461.5 210.6Q448.6 194.8 428.2 194.9Q441.1 210.7 461.5 210.6ZM461.5 210.6Q480.6 203.5 487.1 184.2Q468 191.3 461.5 210.6ZM458 183.6Q447 167.8 427.6 167.4Q438.7 183.3 458 183.6ZM458 183.6Q476.6 178.3 483.1 160.2Q464.6 165.5 458 183.6ZM480 288L472.5 261.9L466.3 235.4L461.5 208.6L458 181.6L458 185.6L461.5 212.6L466.3 239.4L472.5 265.9L480 292Z"/><path fill="url(#p-leaf)" d="M495.1 265.2Q492.2 242.8 474.1 229.3Q477 251.7 495.1 265.2ZM495.1 265.2Q517.2 269.7 535.9 256.9Q513.7 252.4 495.1 265.2ZM507.4 240.9Q506.2 219.5 489.4 206.1Q490.6 227.6 507.4 240.9ZM507.4 240.9Q528.1 246.7 546.2 235.1Q525.5 229.3 507.4 240.9ZM521 217.3Q521.3 196.9 505.7 183.9Q505.3 204.3 521 217.3ZM521 217.3Q540.2 224.3 557.6 213.7Q538.4 206.7 521 217.3ZM535.7 194.5Q537.5 175.2 522.9 162.5Q521.1 181.7 535.7 194.5ZM535.7 194.5Q553.3 202.4 570 192.7Q552.4 184.8 535.7 194.5ZM484 288L495.1 263.2L507.4 238.9L521 215.3L535.7 192.5L535.7 196.5L521 219.3L507.4 242.9L495.1 267.2L484 292Z"/><path fill="url(#p-leaf)" d="M483.8 264.6Q474 245.8 453.8 239.7Q463.5 258.5 483.8 264.6ZM483.8 264.6Q504.7 261.4 517.1 244.2Q496.1 247.3 483.8 264.6ZM486.9 239.2Q478.9 220.8 459.8 214.4Q467.8 232.9 486.9 239.2ZM486.9 239.2Q507 237.7 519.1 221.6Q499 223.2 486.9 239.2ZM491.2 214.1Q485 196.1 467 189.6Q473.2 207.6 491.2 214.1ZM491.2 214.1Q510.3 214 522.3 199.1Q503.2 199.2 491.2 214.1ZM496.8 189.2Q492.2 171.7 475.3 165.2Q479.9 182.7 496.8 189.2ZM496.8 189.2Q514.9 190.6 526.5 176.7Q508.4 175.4 496.8 189.2ZM503.6 164.7Q500.6 147.8 484.8 141.3Q487.8 158.2 503.6 164.7ZM503.6 164.7Q520.5 167.3 531.8 154.4Q514.9 151.8 503.6 164.7ZM482 288.1L483.8 262.7L486.9 237.4L491.2 212.2L496.8 187.4L503.6 162.8L503.6 166.5L496.8 191.1L491.2 216L486.9 241.1L483.8 266.4L482 291.9Z"/><path fill="url(#p-ochre)" d="M456 272L510 272L502 322L464 322Z"/><path fill="url(#p-fir)" d="M86 318L86 310L108 308L108 250L74 206L80 202L114 247L114 308L136 310L136 318Z"/><path fill="url(#p-fir)" d="M50 222L88 176L110 204L66 234Z"/></svg></div>
+<div class="l mat" data-z="0" data-h="13"><svg viewBox="0 0 600 400"><path fill="url(#p-paper)" fill-rule="evenodd" d="M-6 -6h612v412h-612zM566.4 201L565.3 254.8L559.3 283.1L547.7 303.1L537.5 323.1L514.2 339.4L494.2 349.1L464.7 359.3L429.5 364.3L382.5 373.1L301.8 371.9L215.5 369.5L172 366.4L138 361.5L108.8 353.1L82.6 336.4L63.5 322.1L48.4 303.2L40.5 284.9L33.8 256.7L34 197.8L34.5 145L38.3 119.3L49.3 94.9L65.7 78.6L84.7 60.7L107 47.5L138.1 42.3L169.2 31L213.9 28.6L302 30L386.5 27.1L430.8 34.3L465 42.3L490.6 47.4L517.5 63.5L535.9 75.3L550 95.9L557.8 116.1L564.7 143.7Z"/></svg></div>
+</div>
+</div>
+</div>
+</section>
 
-    <!-- ==================== PAGES PROJET ==================== -->
-    <!-- Ouvertes par script.js quand l'adresse se termine par leur #id (lien d'une diapositive,
-         « projet suivant »…). Même ordre que les diapositives : la couleur de leur en-tête
-         alterne toute seule, noir puis rouge, comme les scènes du défilé. -->
+<!-- Les technos, en couches de terrain -->
+<section class="feuille terrain" id="competences">
+<h2>Ce que j'utilise</h2>
+<dl class="strates">
+<div class="strate s-sun">
+<div class="cut" data-stage aria-hidden="true">
+<div class="l" data-z="6" data-h="9"><svg viewBox="0 0 1600 140"><path fill="url(#p-sun)" d="M-80 158L-80 66.3C-70 69.7 -40 80.9 -20 86.7C0 92.5 20 98.6 40 101.3C60 104.1 80 104.4 100 103.5C120 102.6 140 98.5 160 96C180 93.5 200 89.7 220 88.4C240 87 260 87 280 87.8C300 88.5 320 91.5 340 92.6C360 93.8 380 95.6 400 94.4C420 93.2 440 90.1 460 85.5C480 81 500 73.2 520 67.1C540 60.9 560 53 580 48.6C600 44.1 620 40.9 640 40.3C660 39.7 680 42.4 700 45C720 47.7 740 53 760 56C780 59 800 62.1 820 63.3C840 64.4 860 63.3 880 62.7C900 62 920 59.3 940 59.2C960 59.1 980 59.3 1000 62C1020 64.7 1040 70.1 1060 75.5C1080 80.9 1100 89.1 1120 94.5C1140 100 1160 105.8 1180 108.2C1200 110.6 1220 110.5 1240 108.8C1260 107.1 1280 102 1300 98.1C1320 94.2 1340 88.6 1360 85.5C1380 82.4 1400 80.4 1420 79.7C1440 79.1 1460 80.8 1480 81.3C1500 81.8 1520 83.6 1540 82.6C1560 81.7 1580 79.4 1600 75.6C1620 71.7 1650 62.2 1660 59.6V158Z"/></svg></div>
+</div>
+<dt>Langages</dt><dd>Java, PHP, SQL, Python, C#</dd>
+</div>
+<div class="strate s-sky">
+<div class="cut" data-stage aria-hidden="true">
+<div class="l" data-z="6" data-h="9"><svg viewBox="0 0 1600 140"><path fill="url(#p-sky)" d="M-80 158L-80 103C-70 100.8 -40 93.5 -20 89.8C0 86.1 20 82.5 40 80.9C60 79.3 80 79.9 100 80.2C120 80.5 140 82.9 160 82.8C180 82.6 200 82.2 220 79.5C240 76.7 260 71.5 280 66.3C300 61.2 320 53.5 340 48.6C360 43.8 380 38.8 400 37.2C420 35.7 440 36.8 460 39.3C480 41.8 500 47.9 520 52.4C540 57 560 63.3 580 66.8C600 70.3 620 72.7 640 73.6C660 74.6 680 73 700 72.7C720 72.3 740 70.7 760 71.6C780 72.5 800 74.7 820 78.3C840 81.9 860 88.2 880 93.1C900 98 920 104.5 940 107.6C960 110.7 980 112.6 1000 111.6C1020 110.6 1040 106.3 1060 101.9C1080 97.4 1100 90 1120 85C1140 80 1160 74.6 1180 71.7C1200 68.9 1220 68.2 1240 68C1260 67.7 1280 69.9 1300 70.2C1320 70.5 1340 71.1 1360 69.5C1380 67.8 1400 64.2 1420 60.3C1440 56.4 1460 50.1 1480 46.2C1500 42.4 1520 38.1 1540 37.3C1560 36.5 1580 38.1 1600 41.4C1620 44.7 1650 54.5 1660 57.2V158Z"/></svg></div>
+</div>
+<dt>Interfaces</dt><dd>HTML, CSS, JavaScript, Bootstrap, JavaFX</dd>
+</div>
+<div class="strate s-ochre">
+<div class="cut" data-stage aria-hidden="true">
+<div class="l" data-z="6" data-h="9"><svg viewBox="0 0 1600 140"><path fill="url(#p-ochre)" d="M-80 158L-80 69.7C-70 70.1 -40 72 -20 72C0 71.9 20 71.7 40 69.4C60 67.1 80 62.4 100 58.1C120 53.8 140 47.3 160 43.7C180 40.1 200 36.7 220 36.6C240 36.6 260 39.3 280 43.2C300 47.1 320 54.5 340 60.1C360 65.6 380 72.6 400 76.7C420 80.8 440 83.4 460 84.5C480 85.6 500 83.9 520 83.3C540 82.8 560 80.8 580 81.2C600 81.6 620 83.2 640 86C660 88.7 680 94 700 97.7C720 101.4 740 106.4 760 108.1C780 109.7 800 110 820 107.6C840 105.3 860 99.5 880 94C900 88.5 920 80.2 940 74.6C960 69 980 63.4 1000 60.5C1020 57.6 1040 57.2 1060 57.3C1080 57.4 1100 60.1 1120 61C1140 61.9 1160 63.3 1180 62.5C1200 61.7 1220 59 1240 56.3C1260 53.5 1280 48.5 1300 46C1320 43.5 1340 40.8 1360 41.3C1380 41.9 1400 44.9 1420 49.4C1440 53.8 1460 61.6 1480 67.9C1500 74.1 1520 82 1540 86.7C1560 91.4 1580 94.8 1600 96C1620 97.3 1650 94.6 1660 94.3V158Z"/></svg></div>
+</div>
+<dt>Serveur</dt><dd>ASP.NET Core, API REST, OAuth2, JSON</dd>
+</div>
+<div class="strate s-brick">
+<div class="cut" data-stage aria-hidden="true">
+<div class="l" data-z="6" data-h="9"><svg viewBox="0 0 1600 140"><path fill="url(#p-brick)" d="M-80 158L-80 52C-70 50.4 -40 44.1 -20 42.5C0 40.9 20 40.3 40 42.5C60 44.7 80 50.1 100 55.6C120 61.1 140 69.7 160 75.6C180 81.6 200 88 220 91.3C240 94.7 260 95.8 280 95.8C300 95.8 320 92.9 340 91.5C360 90.1 380 87.6 400 87.4C420 87.3 440 88.6 460 90.5C480 92.4 500 96.7 520 98.8C540 100.9 560 103.8 580 103.3C600 102.9 620 100.4 640 96.2C660 92 680 84.5 700 78.2C720 71.9 740 63.6 760 58.5C780 53.5 800 49.4 820 47.8C840 46.3 860 47.8 880 49.2C900 50.6 920 54.6 940 56.4C960 58.2 980 60.1 1000 60C1020 60 1040 57.8 1060 56.2C1080 54.5 1100 51 1120 50.1C1140 49.3 1160 48.9 1180 51.3C1200 53.7 1220 58.9 1240 64.5C1260 70.1 1280 78.6 1300 84.7C1320 90.8 1340 97.5 1360 100.9C1380 104.3 1400 105.4 1420 104.9C1440 104.5 1460 100.7 1480 98.1C1500 95.4 1520 91.1 1540 89.2C1560 87.3 1580 86.4 1600 86.6C1620 86.8 1650 89.9 1660 90.6V158Z"/></svg></div>
+</div>
+<dt>Données</dt><dd>SQL, MongoDB</dd>
+</div>
+<div class="strate s-rust">
+<div class="cut" data-stage aria-hidden="true">
+<div class="l" data-z="6" data-h="9"><svg viewBox="0 0 1600 140"><path fill="url(#p-rust)" d="M-80 158L-80 90.5C-70 92.8 -40 101.8 -20 104.3C0 106.7 20 106.5 40 105.2C60 103.9 80 99.3 100 96.4C120 93.5 140 89.3 160 87.6C180 85.8 200 85.5 220 85.9C240 86.3 260 89 280 89.8C300 90.7 320 92.2 340 90.9C360 89.5 380 86.2 400 81.6C420 77 440 69.4 460 63.4C480 57.4 500 49.8 520 45.6C540 41.5 560 38.8 580 38.6C600 38.5 620 41.7 640 44.8C660 47.8 680 53.6 700 57C720 60.4 740 63.9 760 65.3C780 66.8 800 66 820 65.6C840 65.1 860 62.7 880 62.7C900 62.8 920 63.1 940 65.8C960 68.6 980 73.9 1000 79.1C1020 84.4 1040 92.3 1060 97.4C1080 102.6 1100 108 1120 109.9C1140 111.8 1160 111.2 1180 109C1200 106.8 1220 101.2 1240 96.9C1260 92.6 1280 86.6 1300 83.2C1320 79.8 1340 77.6 1360 76.7C1380 75.8 1400 77.4 1420 77.8C1440 78.2 1460 79.9 1480 78.9C1500 78 1520 75.8 1540 72.1C1560 68.4 1580 61.9 1600 56.8C1620 51.6 1650 43.9 1660 41.3V158Z"/></svg></div>
+</div>
+<dt>Outils</dt><dd>IntelliJ, PhpStorm, Git, GitHub, SQL Developer, Docker, Linux, Figma</dd>
+</div>
+</dl>
+</section>
 
-    <dialog class="work project" id="api-itop" aria-labelledby="t-api-itop">
-        <nav class="work-bar" aria-label="Navigation du projet">
-            <a class="btn light ghost small" href="#projets"><svg class="i back" aria-hidden="true"><use href="#i-arrow"/></svg>Retour</a>
-            <p>Projet 01 / 07</p>
-            <a class="btn light small" href="#synchro-itop">Projet suivant<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </nav>
-        <header class="work-hero">
-            <div class="panel">
-                <p class="metas"><span>C# / ASP.NET Core</span><span>Stage</span><span class="rec">Avril – août 2026</span><span>Dorian Vidal © MMXXVI</span></p>
-                <h2 id="t-api-itop">API iTop</h2>
-                <svg class="i down" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </div>
-        </header>
-        <div class="work-body">
-            <p class="tag">En bref</p>
-            <p class="statement">Une API REST interne en C# / ASP.NET Core qui fait communiquer les applications internes de l'entreprise avec iTop, un outil ITSM/CMDB open source, pour mettre à jour la CMDB.</p>
-            <dl class="credits">
-                <div><dt>Contexte</dt><dd>Stage</dd></div>
-                <div><dt>Période</dt><dd>Avril – août 2026</dd></div>
-                <div><dt>Technos</dt><dd>C#, ASP.NET Core, RestSharp, MSTest, Swagger / OpenAPI, iTop / OQL</dd></div>
-                <div><dt>Code source</dt><dd>Projet interne, non public</dd></div>
-            </dl>
-            <div class="stage ink" data-label="Schéma du projet">
-                <div class="flow">
-                    <div class="node"><small>Source</small><b>Applications internes</b></div>
-                    <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                    <div class="node hot"><small>API REST</small><b>C# / ASP.NET Core</b></div>
-                    <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                    <div class="node"><small>ITSM / CMDB</small><b>iTop</b></div>
-                </div>
-            </div>
-            <p class="tag">Détails</p>
-            <div class="overview">
-                <p>L'API sert d'intermédiaire entre les consommateurs internes et iTop : elle dialogue avec son API REST/JSON via des requêtes OQL (Object Query Language).</p>
-                <p>Le projet suit une architecture en couches stricte (Controllers → Services → DTOs → Models), avec une modélisation métier dédiée aux entités du CMDB : serveurs, bases de données, applications web, instances logicielles.</p>
-            </div>
-            <p class="tag">Points clés</p>
-            <ol class="table">
-                <li>Architecture en couches (Controllers → Services → DTOs → Models)</li>
-                <li>Construction dynamique de requêtes OQL et gestion de leur échappement</li>
-                <li>Couverture de tests systématique (DTO, Service, Controller) avec MSTest</li>
-                <li>Documentation API via Swashbuckle / OpenAPI</li>
-                <li>Analyse statique et qualité de code (SonarQube / Roslyn)</li>
-            </ol>
-        </div>
-        <a class="next" href="#synchro-itop">
-            <span class="tag">Projet suivant — 02 / 07</span>
-            <b>Synchro iTop</b>
-        </a>
-    </dialog>
+<!-- ==================== CONTACT ==================== -->
+<footer class="feuille f5" id="contact">
+<div class="cut" data-stage aria-hidden="true"><div class="l" data-z="4" data-h="9"><svg viewBox="0 0 1600 140"><path fill="url(#p-leaf)" d="M-80 158L-80 36.8C-70 38.6 -40 46.5 -20 48C0 49.6 20 48.1 40 46.2C60 44.2 80 39.2 100 36.3C120 33.3 140 29.7 160 28.3C180 26.9 200 27.4 220 28C240 28.6 260 31.4 280 32C300 32.5 320 33.2 340 31.2C360 29.2 380 24.8 400 19.7C420 14.6 440 6.5 460 0.7C480 -5.1 500 -12 520 -15.3C540 -18.7 560 -20 580 -19.3C600 -18.5 620 -14.3 640 -10.9C660 -7.4 680 -1.7 700 1.6C720 4.8 740 7.5 760 8.5C780 9.5 800 8.1 820 7.6C840 7.1 860 4.9 880 5.3C900 5.8 920 7.1 940 10.4C960 13.8 980 19.9 1000 25.4C1020 30.8 1040 38.6 1060 43.2C1080 47.8 1100 52.1 1120 53.1C1140 54.1 1160 52.1 1180 49.1C1200 46.2 1220 40 1240 35.6C1260 31.1 1280 25.6 1300 22.6C1320 19.7 1340 18.3 1360 17.8C1380 17.3 1400 19.3 1420 19.6C1440 19.9 1460 21.1 1480 19.6C1500 18.2 1520 15 1540 10.9C1560 6.7 1580 -0.2 1600 -5.2C1620 -10.1 1650 -16.7 1660 -19V158Z"/></svg></div><div class="l" data-z="10" data-h="9"><svg viewBox="0 0 1600 140"><path fill="url(#p-fir)" d="M-80 158L-80 48.8C-70 47.4 -40 41.9 -20 40.6C0 39.2 20 40.3 40 40.6C60 40.9 80 43 100 42.4C120 41.9 140 40.6 160 37.4C180 34.2 200 28.3 220 23.3C240 18.3 260 11.2 280 7.3C300 3.4 320 0.1 340 0C360 -0.1 380 2.9 400 6.6C420 10.4 440 17.4 460 22.4C480 27.4 500 33.4 520 36.7C540 40 560 41.5 580 42.2C600 42.8 620 40.8 640 40.5C660 40.2 680 38.9 700 40.2C720 41.5 740 44.4 760 48.1C780 51.8 800 58.2 820 62.5C840 66.8 860 72.1 880 73.9C900 75.7 920 75.7 940 73.3C960 70.9 980 65 1000 59.8C1020 54.5 1040 46.7 1060 41.7C1080 36.7 1100 32.1 1120 29.8C1140 27.5 1160 27.7 1180 27.9C1200 28 1220 30.5 1240 30.7C1260 30.9 1280 31.1 1300 29.3C1320 27.4 1340 23.4 1360 19.7C1380 16 1400 10.2 1420 7.3C1440 4.4 1460 1.8 1480 2.4C1500 2.9 1520 6.4 1540 10.9C1560 15.3 1580 23.2 1600 29.1C1620 35.1 1650 43.6 1660 46.5V158Z"/></svg></div><div class="l" data-z="16" data-h="9"><svg viewBox="0 0 1600 140"><path fill="url(#p-night)" d="M-80 158L-80 52.8C-70 51.7 -40 49.3 -20 46.1C0 43 20 37.3 40 33.7C60 30.1 80 25.7 100 24.8C120 23.8 140 24.9 160 28.1C180 31.2 200 37.9 220 43.6C240 49.4 260 57.5 280 62.7C300 67.9 320 72.5 340 74.7C360 76.9 380 76.3 400 75.9C420 75.4 440 72.6 460 72C480 71.3 500 70.7 520 72C540 73.3 560 76.8 580 79.8C600 82.8 620 87.8 640 89.9C660 92 680 93.7 700 92.4C720 91 740 86.7 760 81.7C780 76.7 800 68.4 820 62.2C840 56.1 860 48.8 880 44.7C900 40.7 920 38.5 940 37.9C960 37.2 980 39.7 1000 41.1C1020 42.4 1040 45.4 1060 46C1080 46.7 1100 46.3 1120 44.8C1140 43.3 1160 39.4 1180 37.1C1200 34.8 1220 31.3 1240 31C1260 30.8 1280 32 1300 35.5C1320 39 1340 45.8 1360 51.9C1380 58 1400 66.6 1420 72.2C1440 77.8 1460 83 1480 85.3C1500 87.6 1520 87.1 1540 86.1C1560 85.1 1580 81.2 1600 79.2C1620 77.2 1650 74.9 1660 74.1V158Z"/></svg></div></div>
+<div class="plateau">
+<h2>Écrivez-moi</h2>
+<p class="intro">Je cherche une alternance, et je suis aussi ouvert à un stage. Le plus simple est de m'envoyer un mail.</p>
+<p class="mail"><a href="mailto:dorian.vidal@iut-rodez.fr">dorian.vidal@iut-rodez.fr</a></p>
+<p class="actions"><button type="button" class="etiquette claire copier" aria-live="polite">Copier l'adresse</button> <a class="etiquette" href="https://www.linkedin.com/in/dorian-vidal-08867138a/" target="_blank" rel="noopener">LinkedIn</a> <a class="etiquette" href="https://github.com/vidal-dorian" target="_blank" rel="noopener">GitHub</a></p>
+</div>
+<div class="nuit" data-stage aria-hidden="true">
 
-    <dialog class="work project" id="synchro-itop" aria-labelledby="t-synchro-itop">
-        <nav class="work-bar" aria-label="Navigation du projet">
-            <a class="btn light ghost small" href="#projets"><svg class="i back" aria-hidden="true"><use href="#i-arrow"/></svg>Retour</a>
-            <p>Projet 02 / 07</p>
-            <a class="btn light small" href="#revisst">Projet suivant<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </nav>
-        <header class="work-hero">
-            <div class="panel">
-                <p class="metas"><span>PHP / OAuth2</span><span>Stage</span><span class="rec">Avril – août 2026</span><span>Dorian Vidal © MMXXVI</span></p>
-                <h2 id="t-synchro-itop">Synchro iTop</h2>
-                <svg class="i down" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </div>
-        </header>
-        <div class="work-body">
-            <p class="tag">En bref</p>
-            <p class="statement">Une extension du framework open source de collecte de données de Combodo pour iTop, qui synchronise automatiquement des données fournisseurs et clients vers le CMDB, en remplacement d'une saisie manuelle.</p>
-            <dl class="credits">
-                <div><dt>Contexte</dt><dd>Stage</dd></div>
-                <div><dt>Période</dt><dd>Avril – août 2026</dd></div>
-                <div><dt>Technos</dt><dd>PHP, OAuth2, REST API, iTop / Combodo, ETL</dd></div>
-                <div><dt>Code source</dt><dd>Projet interne, non public</dd></div>
-            </dl>
-            <div class="stage red" data-label="Schéma du projet">
-                <div class="flow">
-                    <div class="node"><small>Sources</small><b>API externes</b></div>
-                    <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                    <div class="node hot"><small>Collecte</small><b>Collector PHP</b></div>
-                    <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                    <div class="node"><small>Export</small><b>CSV</b></div>
-                    <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                    <div class="node"><small>ITSM / CMDB</small><b>iTop</b></div>
-                </div>
-            </div>
-            <p class="tag">Pipeline de synchronisation</p>
-            <ol class="table pipe">
-                <li><span>API externe</span><small>OAuth2</small></li>
-                <li><span>Authentification</span><small>client-credentials</small></li>
-                <li><span>Collector</span><small>Prepare / Fetch</small></li>
-                <li><span>Model</span><small>mapping vers les attributs iTop</small></li>
-                <li><span>Export CSV</span><small>fichier intermédiaire</small></li>
-                <li><span>synchro_import.php</span><small>définition JSON</small></li>
-                <li><span>synchro_exec.php</span><small>réconciliation dans iTop</small></li>
-            </ol>
-            <p class="tag">Détails</p>
-            <div class="overview">
-                <p>Les données viennent d'API REST externes protégées par OAuth2 et passent par le framework <code>itop-data-collector-base</code> avant d'être réconciliées dans iTop.</p>
-                <p>Le travail a surtout porté sur la fiabilisation d'une première implémentation fragile : diagnostic d'échecs de configuration silencieux, explicitation de la gestion des erreurs HTTP, et correction d'une fuite d'identifiants OAuth2 en clair dans les logs, identifiée lors d'une revue de code.</p>
-            </div>
-            <p class="tag">Points clés</p>
-            <ol class="table">
-                <li>Authentification OAuth2 (client-credentials)</li>
-                <li>Pipeline ETL vers les webservices de réconciliation iTop</li>
-                <li>Gestion explicite des erreurs HTTP et logging structuré</li>
-                <li>Pattern reproductible pour l'ajout de nouvelles sources de données</li>
-            </ol>
-        </div>
-        <a class="next" href="#revisst">
-            <span class="tag">Projet suivant — 03 / 07</span>
-            <b>ReviSST</b>
-        </a>
-    </dialog>
+<div class="l" data-z="-3" data-h="0"><svg viewBox="0 0 1600 700"><path fill="url(#p-sun)" d="M356.6 44.2L358.5 49.3L364 49.6L359.7 53L361.1 58.3L356.6 55.2L352 58.3L353.5 53L349.2 49.6L354.6 49.3Z"/><path fill="url(#p-sun)" d="M220.4 32.8L222.3 38L227.8 38.2L223.5 41.6L224.9 46.9L220.4 43.9L215.8 46.9L217.2 41.6L212.9 38.2L218.4 38Z"/><path fill="url(#p-sun)" d="M1502.2 257.8L1504.7 264.6L1512 264.9L1506.3 269.5L1508.3 276.5L1502.2 272.5L1496.1 276.5L1498 269.5L1492.3 264.9L1499.6 264.6Z"/><path fill="url(#p-sun)" d="M332.8 179.4L334.6 184L339.4 184.2L335.6 187.3L336.9 192L332.8 189.3L328.8 192L330.1 187.3L326.2 184.2L331.1 184Z"/><path fill="url(#p-sun)" d="M250.1 46.4L251.7 50.7L256.3 50.9L252.7 53.8L253.9 58.2L250.1 55.6L246.3 58.2L247.5 53.8L243.9 50.9L248.5 50.7Z"/><path fill="url(#p-sun)" d="M1518.2 266.3L1520.8 273.3L1528.3 273.7L1522.4 278.3L1524.4 285.6L1518.2 281.4L1511.9 285.6L1513.9 278.3L1508 273.7L1515.5 273.3Z"/><path fill="url(#p-sun)" d="M1304.8 72.8L1306.5 77.5L1311.6 77.7L1307.6 80.9L1309 85.8L1304.8 83L1300.5 85.8L1301.9 80.9L1297.9 77.7L1303 77.5Z"/><path fill="url(#p-sun)" d="M1013.3 235.9L1016 243.2L1023.8 243.5L1017.7 248.3L1019.8 255.8L1013.3 251.5L1006.9 255.8L1008.9 248.3L1002.9 243.5L1010.6 243.2Z"/><path fill="url(#p-sun)" d="M1438.5 37.6L1440.8 43.7L1447.3 44L1442.2 48.1L1443.9 54.4L1438.5 50.8L1433.1 54.4L1434.8 48.1L1429.7 44L1436.2 43.7Z"/><path fill="url(#p-sun)" d="M1088.5 170.6L1090 174.7L1094.4 174.9L1091 177.7L1092.1 181.9L1088.5 179.5L1084.8 181.9L1086 177.7L1082.5 174.9L1086.9 174.7Z"/><path fill="url(#p-sun)" d="M755.6 36.2L758.5 43.8L766.6 44.1L760.2 49.2L762.4 57L755.6 52.5L748.8 57L751 49.2L744.7 44.1L752.8 43.8Z"/><path fill="url(#p-sun)" d="M1414 182.7L1415.8 187.4L1420.8 187.6L1416.9 190.7L1418.2 195.5L1414 192.8L1409.8 195.5L1411.2 190.7L1407.3 187.6L1412.3 187.4Z"/><path fill="url(#p-sun)" d="M1486.9 186.3L1489.7 193.6L1497.5 194L1491.4 198.9L1493.5 206.5L1486.9 202.1L1480.3 206.5L1482.4 198.9L1476.3 194L1484.1 193.6Z"/><path fill="url(#p-sun)" d="M1384.7 169.7L1386.7 174.9L1392.2 175.2L1387.9 178.6L1389.4 184L1384.7 180.9L1380.1 184L1381.6 178.6L1377.2 175.2L1382.8 174.9Z"/><path fill="url(#p-sun)" d="M966.2 147.5L967.7 151.5L972 151.7L968.6 154.4L969.8 158.6L966.2 156.2L962.6 158.6L963.7 154.4L960.3 151.7L964.7 151.5Z"/><path fill="url(#p-sun)" d="M472.6 266.6L473.9 270.1L477.6 270.3L474.7 272.6L475.7 276.2L472.6 274.1L469.5 276.2L470.5 272.6L467.5 270.3L471.3 270.1Z"/><path fill="url(#p-sun)" d="M37.8 207.2L39.5 211.8L44.4 212L40.6 215.1L41.9 219.8L37.8 217.1L33.7 219.8L35 215.1L31.2 212L36.1 211.8Z"/><path fill="url(#p-sun)" d="M858.2 158.7L860 163.6L865.2 163.8L861.1 167L862.5 172.1L858.2 169.2L853.8 172.1L855.2 167L851.1 163.8L856.3 163.6Z"/><path fill="url(#p-sun)" d="M1635.4 72.7L1637.4 77.9L1642.9 78.2L1638.6 81.7L1640.1 87L1635.4 83.9L1630.8 87L1632.3 81.7L1627.9 78.2L1633.5 77.9Z"/><path fill="url(#p-sun)" d="M300.5 209.2L302.2 213.8L307.1 214L303.3 217L304.6 221.7L300.5 219L296.4 221.7L297.7 217L293.9 214L298.8 213.8Z"/><path fill="url(#p-sun)" d="M557.8 244.3L559.6 249.1L564.7 249.3L560.7 252.5L562.1 257.4L557.8 254.6L553.5 257.4L554.9 252.5L550.9 249.3L556 249.1Z"/><path fill="url(#p-sun)" d="M898.3 294.6L899.7 298.4L903.8 298.6L900.6 301.1L901.7 305L898.3 302.7L895 305L896 301.1L892.9 298.6L896.9 298.4Z"/><path fill="url(#p-sun)" d="M63.5 80.6L66.1 87.4L73.4 87.7L67.6 92.3L69.6 99.3L63.5 95.3L57.4 99.3L59.4 92.3L53.7 87.7L60.9 87.4Z"/><path fill="url(#p-sun)" d="M993.9 86.3L995.7 91.1L1000.9 91.3L996.8 94.5L998.2 99.5L993.9 96.7L989.6 99.5L991 94.5L987 91.3L992.1 91.1Z"/><path fill="url(#p-sun)" d="M258.3 157L259.6 160.5L263.3 160.7L260.4 163L261.4 166.6L258.3 164.5L255.2 166.6L256.1 163L253.2 160.7L257 160.5Z"/><path fill="url(#p-sun)" d="M1131.5 286.1L1134.3 293.8L1142.6 294.1L1136.1 299.3L1138.3 307.2L1131.5 302.6L1124.6 307.2L1126.8 299.3L1120.3 294.1L1128.6 293.8Z"/><path fill="url(#p-sun)" d="M1194.6 312.4L1195.9 315.8L1199.5 316L1196.6 318.2L1197.6 321.7L1194.6 319.7L1191.6 321.7L1192.5 318.2L1189.7 316L1193.3 315.8Z"/><path fill="url(#p-sun)" d="M445.5 309L448.1 315.9L455.4 316.2L449.7 320.8L451.6 327.9L445.5 323.8L439.4 327.9L441.3 320.8L435.6 316.2L442.9 315.9Z"/><path fill="url(#p-sun)" d="M649.5 303.1L651.8 309.3L658.4 309.5L653.3 313.6L655 320L649.5 316.3L644 320L645.8 313.6L640.6 309.5L647.2 309.3Z"/><path fill="url(#p-sun)" d="M1334.1 104.6L1335.7 108.8L1340.1 109L1336.7 111.8L1337.8 116.1L1334.1 113.6L1330.4 116.1L1331.6 111.8L1328.1 109L1332.6 108.8Z"/><path fill="url(#p-sun)" d="M706.2 54.6L708.1 59.7L713.5 59.9L709.2 63.3L710.7 68.5L706.2 65.5L701.6 68.5L703.1 63.3L698.9 59.9L704.3 59.7Z"/><path fill="url(#p-sun)" d="M1575.8 117.6L1577.1 121L1580.7 121.1L1577.9 123.4L1578.8 126.8L1575.8 124.8L1572.9 126.8L1573.8 123.4L1571 121.1L1574.6 121Z"/><path fill="url(#p-sun)" d="M35.3 62.1L37.8 69L45.2 69.3L39.4 73.9L41.4 81L35.3 77L29.1 81L31.1 73.9L25.3 69.3L32.7 69Z"/><path fill="url(#p-sun)" d="M569.4 104.3L570.8 108.1L574.8 108.2L571.6 110.7L572.7 114.6L569.4 112.4L566 114.6L567.1 110.7L564 108.2L568 108.1Z"/><path fill="url(#p-sun)" d="M1609.3 145L1610.9 149.2L1615.5 149.4L1611.9 152.3L1613.1 156.6L1609.3 154.1L1605.5 156.6L1606.8 152.3L1603.2 149.4L1607.7 149.2Z"/><path fill="url(#p-sun)" d="M59.7 31L61.2 35L65.6 35.2L62.2 37.9L63.3 42.1L59.7 39.7L56.1 42.1L57.2 37.9L53.8 35.2L58.2 35Z"/><path fill="url(#p-sun)" d="M1097.1 61.1L1098.4 64.6L1102.1 64.8L1099.2 67.1L1100.2 70.7L1097.1 68.6L1094 70.7L1095 67.1L1092 64.8L1095.8 64.6Z"/><path fill="url(#p-sun)" d="M784.3 85.2L787.3 93.1L795.7 93.5L789.1 98.8L791.4 106.9L784.3 102.2L777.3 106.9L779.5 98.8L772.9 93.5L781.4 93.1Z"/></svg></div>
+<div class="l" data-z="-2" data-h="6"><svg viewBox="0 0 1600 700"><path fill="url(#p-paper)" d="M1230 70A92 92 0 1 0 1312 212A76 76 0 1 1 1230 70Z"/></svg></div>
+<div class="l" data-z="3" data-h="7"><svg viewBox="0 0 1600 700"><path fill="url(#p-fir)" d="M-120 1100L-120 430C-75 421.7 60 381.7 150 380C240 378.3 328.3 423.3 420 420C511.7 416.7 606.7 361.7 700 360C793.3 358.3 886.7 411.7 980 410C1073.3 408.3 1136.7 351.7 1260 350C1383.3 348.3 1643.3 391.7 1720 400V1100Z"/></svg></div>
+<div class="l lueur" data-z="7" data-h="6"><svg viewBox="0 0 1600 700"><path fill="url(#p-sun)" d="M541 268h42v240h-42z"/><path fill="url(#p-sun)" d="M608 418h216v90h-216z"/></svg></div>
+<div class="l" data-z="8" data-h="9"><svg viewBox="0 0 1600 700"><path fill="url(#p-leaf)" d="M-64.1 496.4L-25.7 472.4L12.7 496.4L8.6 496.4L8.6 582L-60 582L-60 496.4ZM2.7 528.4L39.3 505.6L75.9 528.4L72 528.4L72 582L6.6 582L6.6 528.4ZM60.6 521.9L89.6 490.8L118.6 521.9L115.5 521.9L115.5 582L63.7 582L63.7 521.9ZM106.5 516.9L144.6 493.1L182.6 516.9L178.6 516.9L178.6 582L110.6 582L110.6 516.9ZM174.5 499.3L203.4 481.3L232.3 499.3L229.2 499.3L229.2 582L177.6 582L177.6 499.3ZM218.7 533.7L245.8 504.7L272.9 533.7L270 533.7L270 582L221.6 582L221.6 533.7ZM262.6 519.5L301.7 488.1L340.9 519.5L336.7 519.5L336.7 582L266.8 582L266.8 519.5ZM331.5 494.9L359.1 472.7L386.7 494.9L383.8 494.9L383.8 582L334.5 582L334.5 494.9ZM378.5 515.6L408.1 491.9L437.6 515.6L434.4 515.6L434.4 582L381.7 582L381.7 515.6Z"/><path fill="url(#p-leaf)" d="M777.3 495.7L802.6 479.9L828 495.7L825.3 495.7L825.3 582L780 582L780 495.7ZM815.6 516.7L851.4 487.9L887.2 516.7L883.4 516.7L883.4 582L819.4 582L819.4 516.7ZM874.9 531.2L905 506.9L935.2 531.2L931.9 531.2L931.9 582L878.1 582L878.1 531.2ZM921.2 521.2L947.3 500.3L973.4 521.2L970.6 521.2L970.6 582L924 582L924 521.2ZM960.4 522.2L996.3 493.4L1032.2 522.2L1028.3 522.2L1028.3 582L964.3 582L964.3 522.2ZM1018.5 498.4L1041.3 474L1064.2 498.4L1061.7 498.4L1061.7 582L1021 582L1021 498.4ZM1056.6 537L1080.4 522.1L1104.3 537L1101.7 537L1101.7 582L1059.2 582L1059.2 537ZM1092.5 513.4L1130.7 472.4L1168.9 513.4L1164.8 513.4L1164.8 582L1096.6 582L1096.6 513.4ZM1160.3 532.7L1189.2 501.7L1218.1 532.7L1215 532.7L1215 582L1163.4 582L1163.4 532.7ZM1208.6 501.2L1246.9 460.2L1285.2 501.2L1281.1 501.2L1281.1 582L1212.7 582L1212.7 501.2ZM1270.2 502.8L1303.3 467.4L1336.3 502.8L1332.8 502.8L1332.8 582L1273.7 582L1273.7 502.8ZM1322.9 526.4L1360.5 502.9L1398 526.4L1394 526.4L1394 582L1327 582L1327 526.4ZM1388.4 531.9L1425.6 502L1462.9 531.9L1458.9 531.9L1458.9 582L1392.3 582L1392.3 531.9ZM1445 532.6L1483.7 508.4L1522.4 532.6L1518.3 532.6L1518.3 582L1449.2 582L1449.2 532.6ZM1506.6 529.3L1535.7 506L1564.7 529.3L1561.6 529.3L1561.6 582L1509.7 582L1509.7 529.3ZM1552 507L1574.6 492.9L1597.1 507L1594.7 507L1594.7 582L1554.5 582L1554.5 507ZM1586 523.4L1616.6 490.6L1647.3 523.4L1644 523.4L1644 582L1589.3 582L1589.3 523.4ZM1638.1 498L1662.8 478.2L1687.4 498L1684.8 498L1684.8 582L1640.7 582L1640.7 498Z"/><path fill="url(#p-leaf)" d="M-120 1100L-120 590C-50 585 180 575 300 560C420 545 510 509.2 600 500C690 490.8 740 495.7 840 505C940 514.3 1053.3 543.5 1200 556C1346.7 568.5 1633.3 576 1720 580V1100Z"/><path fill="url(#p-sun)" d="M-52 504.4h8v12h-8zM-32 504.4h8v12h-8zM-12 504.4h8v12h-8zM91.7 529.9h8v12h-8zM138.6 524.9h8v12h-8zM205.6 507.3h8v12h-8zM229.6 541.7h8v12h-8zM249.6 541.7h8v12h-8zM342.5 502.9h8v12h-8zM389.7 523.6h8v12h-8zM409.7 523.6h8v12h-8z"/><path fill="url(#p-sun)" d="M788 503.7h8v12h-8zM808 503.7h8v12h-8zM847.4 524.7h8v12h-8zM886.1 539.2h8v12h-8zM906.1 539.2h8v12h-8zM972.3 530.2h8v12h-8zM992.3 530.2h8v12h-8zM1067.2 545h8v12h-8zM1124.6 521.4h8v12h-8zM1171.4 540.7h8v12h-8zM1240.7 509.2h8v12h-8zM1260.7 509.2h8v12h-8zM1301.7 510.8h8v12h-8zM1335 534.4h8v12h-8zM1355 534.4h8v12h-8zM1375 534.4h8v12h-8zM1400.3 539.9h8v12h-8zM1457.2 540.6h8v12h-8zM1497.2 540.6h8v12h-8zM1537.7 537.3h8v12h-8zM1562.5 515h8v12h-8zM1597.3 531.4h8v12h-8zM1617.3 531.4h8v12h-8zM1648.7 506h8v12h-8z"/><path fill="url(#p-leaf)" fill-rule="evenodd" d="M600 543.2L600 415L610.1 392L816 392L829 415L829 543.2ZM613 420.8L613 383.4L615.8 371.8L618.7 383.4L618.7 420.8ZM644.6 420.8L644.6 383.4L647.5 371.8L650.4 383.4L650.4 420.8ZM676.3 420.8L676.3 383.4L679.2 371.8L682.1 383.4L682.1 420.8ZM708 420.8L708 383.4L710.9 371.8L713.8 383.4L713.8 420.8ZM739.7 420.8L739.7 383.4L742.6 371.8L745.4 383.4L745.4 420.8ZM771.4 420.8L771.4 383.4L774.2 371.8L777.1 383.4L777.1 420.8ZM803 420.8L803 383.4L805.9 371.8L808.8 383.4L808.8 420.8ZM625.2 478.4L625.2 439.5L631.7 426.6L638.2 439.5L638.2 478.4ZM656.9 478.4L656.9 439.5L663.4 426.6L669.8 439.5L669.8 478.4ZM688.6 478.4L688.6 439.5L695 426.6L701.5 439.5L701.5 478.4ZM720.2 478.4L720.2 439.5L726.7 426.6L733.2 439.5L733.2 478.4ZM751.9 478.4L751.9 439.5L758.4 426.6L764.9 439.5L764.9 478.4ZM783.6 478.4L783.6 439.5L790.1 426.6L796.6 439.5L796.6 478.4Z"/><path fill="url(#p-leaf)" fill-rule="evenodd" d="M525 544.4L525 389L522 387.5L522 381.6L528 380.9L528 315L525 313.5L525 307.6L535.4 306.9L536.8 255.8L533.9 254.3L533.9 249.1L544.2 248.4L545.7 227.7L552.4 225.5L553.1 209.9L558.3 204L559.8 195.1L557.6 186.2L560.5 181.8L562 174.4L564.2 181.8L566.4 186.2L564.2 195.1L565.7 204L570.9 209.9L571.6 225.5L578.3 227.7L579.8 248.4L590.1 249.1L590.1 254.3L587.2 255.8L588.6 306.9L599 307.6L599 313.5L596 315L596 380.9L602 381.6L602 387.5L599 389L599 544.4ZM524.3 308.3L524.3 299.7L528 289.1L531.7 299.7L531.7 308.3ZM592.3 308.3L592.3 299.7L596 289.1L599.7 299.7L599.7 308.3ZM534.2 249.9L534.2 243.2L536.8 235.1L539.4 243.2L539.4 249.9ZM584.6 249.9L584.6 243.2L587.2 235.1L589.8 243.2L589.8 249.9ZM539.8 368.3L539.8 337.4L545.7 325.4L551.6 337.4L551.6 368.3ZM556.1 368.3L556.1 334.2L562 320.9L567.9 334.2L567.9 368.3ZM572.4 368.3L572.4 337.4L578.3 325.4L584.2 337.4L584.2 368.3ZM545 297.2L545 273.8L550.2 264.7L555.3 273.8L555.3 297.2ZM559.8 297.2L559.8 271.7L565 261.7L570.1 271.7L570.1 297.2ZM575 295.8L575 274.4L578.3 266.2L581.6 274.4L581.6 295.8ZM554.3 244.7L554.3 235.1L556.8 231.4L559.3 235.1L559.3 244.7ZM564.7 244.7L564.7 235.1L567.2 231.4L569.7 235.1L569.7 244.7ZM542.8 455.6L542.8 418.3L547.2 403.8L551.6 418.3L551.6 455.6ZM572.4 455.6L572.4 418.3L576.8 403.8L581.2 418.3L581.2 455.6Z"/></svg></div>
+<div class="l" data-z="16" data-h="11"><svg viewBox="0 0 1600 700"><path fill="url(#p-ink)" d="M-120 1100L-120 610C-66.7 606.7 86.7 587.5 200 590C313.3 592.5 443.3 623.3 560 625C676.7 626.7 776.7 601.2 900 600C1023.3 598.8 1163.3 621.3 1300 618C1436.7 614.7 1650 586.3 1720 580V1100Z"/><path fill="url(#p-ink)" d="M90 502L106.9 535.8L99.1 534.5L114.7 565.7L103 564.4L122.5 598.2L93.9 596.9L93.9 616.4L86.1 616.4L86.1 596.9L57.5 599.5L77 564.4L65.3 567L80.9 534.5L73.1 537.1Z"/><path fill="url(#p-ink)" d="M140 530L151.7 553.4L146.3 552.5L157.1 574.1L149 573.2L162.5 596.6L142.7 595.7L142.7 609.2L137.3 609.2L137.3 595.7L117.5 597.5L131 573.2L122.9 575L133.7 552.5L128.3 554.3Z"/><path fill="url(#p-ink)" d="M1420 500L1438.2 536.4L1429.8 535L1446.6 568.6L1434 567.2L1455 603.6L1424.2 602.2L1424.2 623.2L1415.8 623.2L1415.8 602.2L1385 605L1406 567.2L1393.4 570L1410.2 535L1401.8 537.8Z"/><path fill="url(#p-ink)" d="M1478 526L1491 552L1485 551L1497 575L1488 574L1503 600L1481 599L1481 614L1475 614L1475 599L1453 601L1468 574L1459 576L1471 551L1465 553Z"/><path fill="url(#p-ink)" d="M1375 554L1385.4 574.8L1380.6 574L1390.2 593.2L1383 592.4L1395 613.2L1377.4 612.4L1377.4 624.4L1372.6 624.4L1372.6 612.4L1355 614L1367 592.4L1359.8 594L1369.4 574L1364.6 575.6Z"/><path fill="url(#p-ink)" d="M980 534L991.7 557.4L986.3 556.5L997.1 578.1L989 577.2L1002.5 600.6L982.7 599.7L982.7 613.2L977.3 613.2L977.3 599.7L957.5 601.5L971 577.2L962.9 579L973.7 556.5L968.3 558.3Z"/></svg></div>
+</div>
+<p class="fin">© Dorian Vidal 2026. IUT de Rodez, Aveyron. Découpé en HTML, CSS et JavaScript, sans framework.</p>
+</footer>
+</main>
 
-    <dialog class="work project" id="revisst" aria-labelledby="t-revisst">
-        <nav class="work-bar" aria-label="Navigation du projet">
-            <a class="btn light ghost small" href="#projets"><svg class="i back" aria-hidden="true"><use href="#i-arrow"/></svg>Retour</a>
-            <p>Projet 03 / 07</p>
-            <a class="btn light small" href="#wemember">Projet suivant<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </nav>
-        <header class="work-hero">
-            <img class="hero-shot" src="images/GrilleRevisst.webp" alt="" width="1276" height="850" decoding="sync">
-            <div class="panel">
-                <p class="metas"><span>Java / JavaFX</span><span>SAE</span><span class="rec">2025</span><span>Dorian Vidal © MMXXVI</span></p>
-                <h2 id="t-revisst">ReviSST</h2>
-                <svg class="i down" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </div>
-        </header>
-        <div class="work-body">
-            <p class="tag">En bref</p>
-            <p class="statement">Une application desktop JavaFX pour réviser les situations et les pictogrammes, destinée aux Sauveteurs Secouristes du Travail (SST).</p>
-            <dl class="credits">
-                <div><dt>Contexte</dt><dd>SAE du BUT Informatique</dd></div>
-                <div><dt>Période</dt><dd>2025</dd></div>
-                <div><dt>Technos</dt><dd>Java, JavaFX, JSON, SceneBuilder</dd></div>
-            </dl>
-            <div class="stage ink" data-label="Viewport — 1276 × 850">
-                <img class="shot" src="images/GrilleRevisst.webp" alt="Écran « Grille » de l'application ReviSST" width="1276" height="850" loading="lazy">
-            </div>
-            <p class="tag">Détails</p>
-            <div class="overview">
-                <p>Le projet suit une architecture MVC stricte, avec persistance des données en JSON et gestion des scores par mode de jeu et par utilisateur.</p>
-            </div>
-            <p class="tag">Points clés</p>
-            <ol class="table">
-                <li>Gestion des utilisateurs et des scores</li>
-                <li>Plusieurs modes de jeu</li>
-                <li>Persistance des données en JSON</li>
-            </ol>
-        </div>
-        <a class="next" href="#wemember">
-            <span class="tag">Projet suivant — 04 / 07</span>
-            <b>Wemember</b>
-        </a>
-    </dialog>
+<!-- ==================== FICHES PROJET ==================== -->
+<!-- Ouvertes par script.js quand l'adresse se termine par leur #id. Le diorama du haut est
+     une copie de celui de la page, faite à l'ouverture. -->
 
-    <dialog class="work project" id="wemember" aria-labelledby="t-wemember">
-        <nav class="work-bar" aria-label="Navigation du projet">
-            <a class="btn light ghost small" href="#projets"><svg class="i back" aria-hidden="true"><use href="#i-arrow"/></svg>Retour</a>
-            <p>Projet 04 / 07</p>
-            <a class="btn light small" href="#livreo">Projet suivant<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </nav>
-        <header class="work-hero">
-            <img class="hero-shot" src="images/AccueilWemember.png" alt="" width="1905" height="912" decoding="sync">
-            <div class="panel">
-                <p class="metas"><span>PHP / MySQL</span><span>SAE</span><span class="rec">2025</span><span>Dorian Vidal © MMXXVI</span></p>
-                <h2 id="t-wemember">Wemember</h2>
-                <svg class="i down" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </div>
-        </header>
-        <div class="work-body">
-            <p class="tag">En bref</p>
-            <p class="statement">Une plateforme web collaborative pour gérer une association : authentification, gestion des utilisateurs et tableau de bord administrateur.</p>
-            <dl class="credits">
-                <div><dt>Contexte</dt><dd>SAE du BUT Informatique</dd></div>
-                <div><dt>Période</dt><dd>2025</dd></div>
-                <div><dt>Technos</dt><dd>PHP, MySQL, Bootstrap, phpMyAdmin</dd></div>
-            </dl>
-            <div class="stage red" data-label="Viewport — 1905 × 912">
-                <img class="shot" src="images/AccueilWemember.png" alt="Page d'accueil de Wemember" width="1905" height="912" loading="lazy">
-            </div>
-            <p class="tag">Détails</p>
-            <div class="overview">
-                <p>L'application intègre une gestion des rôles avec différents niveaux de permissions, ainsi que la gestion des documents déposés par les utilisateurs, avec export des données au format PDF.</p>
-            </div>
-            <p class="tag">Points clés</p>
-            <ol class="table">
-                <li>Authentification sécurisée et gestion des rôles</li>
-                <li>Tableau de bord administrateur</li>
-                <li>Gestion des documents et export PDF</li>
-                <li>Interface responsive</li>
-            </ol>
-        </div>
-        <a class="next" href="#livreo">
-            <span class="tag">Projet suivant — 05 / 07</span>
-            <b>Livreo</b>
-        </a>
-    </dialog>
-
-    <dialog class="work project" id="livreo" aria-labelledby="t-livreo">
-        <nav class="work-bar" aria-label="Navigation du projet">
-            <a class="btn light ghost small" href="#projets"><svg class="i back" aria-hidden="true"><use href="#i-arrow"/></svg>Retour</a>
-            <p>Projet 05 / 07</p>
-            <a class="btn light small" href="#watchd">Projet suivant<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </nav>
-        <header class="work-hero">
-            <div class="panel">
-                <p class="metas"><span>Spring Boot / Android</span><span>SAE en cours</span><span class="rec">2026</span><span>Dorian Vidal © MMXXVI</span></p>
-                <h2 id="t-livreo">Livreo</h2>
-                <svg class="i down" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </div>
-        </header>
-        <div class="work-body">
-            <p class="tag">En bref</p>
-            <p class="statement">Un système de gestion de tournées de livraison pour l'entreprise fictive T.G.V., réalisé en équipe dans le cadre de la SAE S5.A.01 « Développement avancé » du BUT 3.</p>
-            <dl class="credits">
-                <div><dt>Contexte</dt><dd>SAE en cours, projet de groupe</dd></div>
-                <div><dt>Période</dt><dd>2026</dd></div>
-                <div><dt>Technos</dt><dd>Java 21, Spring Boot, Maven, Docker, Android, GitHub Actions, Scrum</dd></div>
-            </dl>
-            <div class="stage ink" data-label="Schéma du projet">
-                <div class="flow">
-                    <div class="node"><small>Sur PC</small><b>Interface Atelier</b></div>
-                    <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                    <div class="node hot"><small>API</small><b>Spring Boot</b></div>
-                    <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-                    <div class="node"><small>Chauffeurs</small><b>Application Android</b></div>
-                </div>
-            </div>
-            <p class="tag">Détails</p>
-            <div class="overview">
-                <p>Une interface « Atelier » sur PC permet de gérer les clients, les commandes, les pièces et les colis. Une application Android destinée aux chauffeurs affiche les colis à livrer et les points de livraison sur une carte, et fonctionne hors ligne.</p>
-                <p>Étape suivante : l'optimisation de la boucle de livraison.</p>
-            </div>
-            <p class="tag">Points clés</p>
-            <ol class="table">
-                <li>API Spring Boot (Java 21, Maven), conteneurisée avec Docker</li>
-                <li>Application Android utilisable hors ligne</li>
-                <li>Géocodage des adresses via la Géoplateforme de l'IGN</li>
-                <li>Intégration continue avec GitHub Actions</li>
-                <li>Organisation Scrum, suivi sur GitHub Projects</li>
-            </ol>
-        </div>
-        <a class="next" href="#watchd">
-            <span class="tag">Projet suivant — 06 / 07</span>
-            <b>Watchd</b>
-        </a>
-    </dialog>
-
-    <dialog class="work project" id="watchd" aria-labelledby="t-watchd">
-        <nav class="work-bar" aria-label="Navigation du projet">
-            <a class="btn light ghost small" href="#projets"><svg class="i back" aria-hidden="true"><use href="#i-arrow"/></svg>Retour</a>
-            <p>Projet 06 / 07</p>
-            <a class="btn light small" href="#gestionprojet">Projet suivant<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </nav>
-        <header class="work-hero">
-            <img class="hero-shot" src="images/Watchd.jpg" alt="" width="800" height="600" decoding="sync">
-            <div class="panel">
-                <p class="metas"><span>PHP / SQLite / TMDB</span><span>Perso</span><span class="rec">Septembre 2026</span><span>Dorian Vidal © MMXXVI</span></p>
-                <h2 id="t-watchd">Watchd</h2>
-                <svg class="i down" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </div>
-        </header>
-        <div class="work-body">
-            <p class="tag">En bref</p>
-            <p class="statement">Une application web personnelle pour gérer sa collection de films et de séries, branchée sur l'API TMDB.</p>
-            <dl class="credits">
-                <div><dt>Contexte</dt><dd>Projet personnel</dd></div>
-                <div><dt>Période</dt><dd>Septembre 2026</dd></div>
-                <div><dt>Technos</dt><dd>PHP, SQLite, PDO, API TMDB, HTML / CSS, JavaScript, Cloudflare</dd></div>
-            </dl>
-            <div class="stage red" data-label="Viewport — 800 × 600">
-                <img class="shot" src="images/Watchd.jpg" alt="Collection Watchd : grille d'affiches avec recherche et filtres" width="800" height="600" loading="lazy">
-            </div>
-            <p class="tag">Détails</p>
-            <div class="overview">
-                <p>On recherche un titre via l'API TMDB (recherche en direct, tendances) et on l'ajoute à sa collection, puis on le marque « à voir », « en cours » ou « vu », avec un suivi par saison pour les séries.</p>
-                <p>On peut noter ce qu'on a vu sur 10 et laisser un commentaire. Les films d'une même saga sont regroupés, avec une fiche détaillée (bande-annonce YouTube) et une interface « cinéma » responsive, sur mobile comme sur PC.</p>
-            </div>
-            <p class="tag">Points clés</p>
-            <ol class="table">
-                <li>Recherche en direct et tendances via l'API TMDB</li>
-                <li>Statuts « à voir », « en cours », « vu » et suivi par saison</li>
-                <li>Notes sur 10 et commentaires</li>
-                <li>Regroupement des sagas et fiches détaillées</li>
-                <li>CSS écrit à la main, responsive</li>
-            </ol>
-        </div>
-        <a class="next" href="#gestionprojet">
-            <span class="tag">Projet suivant — 07 / 07</span>
-            <b>GestionProjet-IUT</b>
-        </a>
-    </dialog>
-
-    <dialog class="work project" id="gestionprojet" aria-labelledby="t-gestionprojet">
-        <nav class="work-bar" aria-label="Navigation du projet">
-            <a class="btn light ghost small" href="#projets"><svg class="i back" aria-hidden="true"><use href="#i-arrow"/></svg>Retour</a>
-            <p>Projet 07 / 07</p>
-            <a class="btn light small" href="#api-itop">Projet suivant<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </nav>
-        <header class="work-hero">
-            <img class="hero-shot" src="images/GestionProjetDashboard.png" alt="" width="1440" height="900" decoding="sync">
-            <div class="panel">
-                <p class="metas"><span>FastAPI / React</span><span>Perso</span><span class="rec">Août – octobre 2026</span><span>Dorian Vidal © MMXXVI</span></p>
-                <h2 id="t-gestionprojet">GestionProjet-IUT</h2>
-                <svg class="i down" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </div>
-        </header>
-        <div class="work-body">
-            <p class="tag">En bref</p>
-            <p class="statement">Un outil web de suivi de projet agile (Scrum) pour des équipes étudiantes : heures de travail, sprints synchronisés depuis GitHub, burndown chart et diagramme de Gantt.</p>
-            <dl class="credits">
-                <div><dt>Contexte</dt><dd>Projet personnel</dd></div>
-                <div><dt>Période</dt><dd>Août – octobre 2026</dd></div>
-                <div><dt>Technos</dt><dd>Python, FastAPI, SQLAlchemy, MySQL, React 19, TypeScript, Vite, Docker, GitHub Actions</dd></div>
-            </dl>
-            <div class="stage ink" data-label="Viewport — 1440 × 900">
-                <img class="shot" src="images/GestionProjetDashboard.png" alt="Dashboard de GestionProjet-IUT : heures par contributeur, par user story et par catégorie" width="1440" height="900" loading="lazy">
-            </div>
-            <p class="tag">Détails</p>
-            <div class="overview">
-                <p>Les membres saisissent leurs heures de travail par catégorie, synchronisent les issues et les sprints depuis GitHub, et suivent l'avancement avec un dashboard, un burndown chart et un diagramme de Gantt.</p>
-                <p>L'outil génère aussi les comptes-rendus des cérémonies Scrum (daily, planification, review, rétrospective) en Word, et des exports Excel des heures.</p>
-            </div>
-            <div class="stage red flip" data-label="Viewport — 1440 × 900">
-                <img class="shot" src="images/GestionProjetSprints.png" alt="Page Sprints de GestionProjet-IUT : planning et burndown chart" width="1440" height="900" loading="lazy">
-            </div>
-            <p class="tag">Points clés</p>
-            <ol class="table">
-                <li>Saisie des heures par catégorie, dashboard et exports Excel</li>
-                <li>Synchronisation des issues et des sprints depuis GitHub</li>
-                <li>Burndown chart et diagramme de Gantt</li>
-                <li>Comptes-rendus de cérémonies Scrum générés en Word</li>
-                <li>Authentification par Cloudflare Access (JWT)</li>
-                <li>Docker Compose, CI/CD GitHub Actions, tests pytest</li>
-                <li>Déployé sur un Raspberry Pi via Cloudflare Tunnel</li>
-            </ol>
-        </div>
-        <a class="next" href="#api-itop">
-            <span class="tag">Projet suivant — 01 / 07</span>
-            <b>API iTop</b>
-        </a>
-    </dialog>
+<dialog class="fiche" id="api-itop" aria-labelledby="t-api-itop">
+<nav class="fiche-nav" aria-label="Navigation du projet">
+<a class="etiquette" href="#projets">Fermer</a>
+<a class="etiquette" href="#synchro-itop">Projet suivant : Synchro iTop</a>
+</nav>
+<div class="fiche-scene" aria-hidden="true"></div>
+<div class="fiche-corps">
+<h2 id="t-api-itop">API iTop</h2>
+<p class="chapo">Une API REST interne en C# / ASP.NET Core qui fait communiquer les applications internes de l'entreprise avec iTop, un outil ITSM/CMDB open source, pour mettre à jour la CMDB.</p>
+<dl class="infos">
+<div><dt>Contexte</dt><dd>Stage</dd></div>
+<div><dt>Période</dt><dd>Avril à août 2026</dd></div>
+<div><dt>Technos</dt><dd>C#, ASP.NET Core, RestSharp, MSTest, Swagger / OpenAPI, iTop / OQL</dd></div>
+<div><dt>Code source</dt><dd>Projet interne, non public</dd></div>
+</dl>
+<div class="recit">
+<p>L'API sert d'intermédiaire entre les consommateurs internes et iTop : elle dialogue avec son API REST/JSON via des requêtes OQL (Object Query Language).</p>
+<p>Le projet suit une architecture en couches stricte (Controllers, Services, DTOs, Models), avec une modélisation métier dédiée aux entités du CMDB : serveurs, bases de données, applications web, instances logicielles.</p>
+</div>
+<h3>Points clés</h3>
+<ul class="faits">
+<li>Construction dynamique de requêtes OQL et gestion de leur échappement</li>
+<li>Couverture de tests systématique (DTO, Service, Controller) avec MSTest</li>
+<li>Documentation de l'API via Swashbuckle / OpenAPI</li>
+<li>Analyse statique et qualité de code (SonarQube / Roslyn)</li>
+</ul>
+</div>
+</dialog>
+<dialog class="fiche" id="synchro-itop" aria-labelledby="t-synchro-itop">
+<nav class="fiche-nav" aria-label="Navigation du projet">
+<a class="etiquette" href="#projets">Fermer</a>
+<a class="etiquette" href="#livreo">Projet suivant : Livreo</a>
+</nav>
+<div class="fiche-scene" aria-hidden="true"></div>
+<div class="fiche-corps">
+<h2 id="t-synchro-itop">Synchro iTop</h2>
+<p class="chapo">Une extension du framework open source de collecte de données de Combodo pour iTop, qui synchronise automatiquement des données fournisseurs et clients vers le CMDB, en remplacement d'une saisie manuelle.</p>
+<dl class="infos">
+<div><dt>Contexte</dt><dd>Stage</dd></div>
+<div><dt>Période</dt><dd>Avril à août 2026</dd></div>
+<div><dt>Technos</dt><dd>PHP, OAuth2, REST API, iTop / Combodo, ETL</dd></div>
+<div><dt>Code source</dt><dd>Projet interne, non public</dd></div>
+</dl>
+<div class="recit">
+<p>Les données viennent d'API REST externes protégées par OAuth2 et passent par le framework <code>itop-data-collector-base</code> avant d'être réconciliées dans iTop.</p>
+<p>Le travail a surtout porté sur la fiabilisation d'une première implémentation fragile : diagnostic d'échecs de configuration silencieux, explicitation de la gestion des erreurs HTTP, et correction d'une fuite d'identifiants OAuth2 en clair dans les logs, identifiée lors d'une revue de code.</p>
+</div>
+<h3>Le trajet des données</h3>
+<ol class="trajet">
+<li><b>API externe</b> OAuth2</li>
+<li><b>Authentification</b> client-credentials</li>
+<li><b>Collector</b> Prepare / Fetch</li>
+<li><b>Model</b> mapping vers les attributs iTop</li>
+<li><b>Export CSV</b> fichier intermédiaire</li>
+<li><b>synchro_import.php</b> définition JSON</li>
+<li><b>synchro_exec.php</b> réconciliation dans iTop</li>
+</ol>
+<h3>Points clés</h3>
+<ul class="faits">
+<li>Authentification OAuth2 (client-credentials)</li>
+<li>Pipeline ETL vers les webservices de réconciliation iTop</li>
+<li>Gestion explicite des erreurs HTTP et logging structuré</li>
+<li>Pattern reproductible pour l'ajout de nouvelles sources de données</li>
+</ul>
+</div>
+</dialog>
+<dialog class="fiche" id="livreo" aria-labelledby="t-livreo">
+<nav class="fiche-nav" aria-label="Navigation du projet">
+<a class="etiquette" href="#projets">Fermer</a>
+<a class="etiquette" href="#revisst">Projet suivant : ReviSST</a>
+</nav>
+<div class="fiche-scene" aria-hidden="true"></div>
+<div class="fiche-corps">
+<h2 id="t-livreo">Livreo</h2>
+<p class="chapo">Un système de gestion de tournées de livraison pour l'entreprise fictive T.G.V., réalisé en équipe dans le cadre de la SAE S5.A.01 « Développement avancé » du BUT 3.</p>
+<dl class="infos">
+<div><dt>Contexte</dt><dd>SAE en cours, projet de groupe</dd></div>
+<div><dt>Période</dt><dd>2026</dd></div>
+<div><dt>Technos</dt><dd>Java 21, Spring Boot, Maven, Docker, Android, GitHub Actions, Scrum</dd></div>
+</dl>
+<div class="recit">
+<p>Une interface « Atelier » sur PC permet de gérer les clients, les commandes, les pièces et les colis. Une application Android destinée aux chauffeurs affiche les colis à livrer et les points de livraison sur une carte, et fonctionne hors ligne.</p>
+<p>Étape suivante : l'optimisation de la boucle de livraison.</p>
+</div>
+<h3>Points clés</h3>
+<ul class="faits">
+<li>API Spring Boot (Java 21, Maven), conteneurisée avec Docker</li>
+<li>Application Android utilisable hors ligne</li>
+<li>Géocodage des adresses via la Géoplateforme de l'IGN</li>
+<li>Intégration continue avec GitHub Actions</li>
+<li>Organisation Scrum, suivi sur GitHub Projects</li>
+</ul>
+</div>
+</dialog>
+<dialog class="fiche" id="revisst" aria-labelledby="t-revisst">
+<nav class="fiche-nav" aria-label="Navigation du projet">
+<a class="etiquette" href="#projets">Fermer</a>
+<a class="etiquette" href="#wemember">Projet suivant : Wemember</a>
+</nav>
+<div class="fiche-scene" aria-hidden="true"></div>
+<div class="fiche-corps">
+<h2 id="t-revisst">ReviSST</h2>
+<p class="chapo">Une application desktop JavaFX pour réviser les situations et les pictogrammes, destinée aux Sauveteurs Secouristes du Travail (SST).</p>
+<dl class="infos">
+<div><dt>Contexte</dt><dd>SAE du BUT Informatique</dd></div>
+<div><dt>Période</dt><dd>2025</dd></div>
+<div><dt>Technos</dt><dd>Java, JavaFX, JSON, SceneBuilder</dd></div>
+</dl>
+<div class="recit">
+<p>Le projet suit une architecture MVC stricte, avec persistance des données en JSON et gestion des scores par mode de jeu et par utilisateur.</p>
+</div>
+<img class="photo" src="images/GrilleRevisst.webp" alt="Écran « Grille » de l'application ReviSST" width="1276" height="850" loading="lazy">
+<h3>Points clés</h3>
+<ul class="faits">
+<li>Gestion des utilisateurs et des scores</li>
+<li>Plusieurs modes de jeu</li>
+<li>Persistance des données en JSON</li>
+</ul>
+</div>
+</dialog>
+<dialog class="fiche" id="wemember" aria-labelledby="t-wemember">
+<nav class="fiche-nav" aria-label="Navigation du projet">
+<a class="etiquette" href="#projets">Fermer</a>
+<a class="etiquette" href="#watchd">Projet suivant : Watchd</a>
+</nav>
+<div class="fiche-scene" aria-hidden="true"></div>
+<div class="fiche-corps">
+<h2 id="t-wemember">Wemember</h2>
+<p class="chapo">Une plateforme web collaborative pour gérer une association : authentification, gestion des utilisateurs et tableau de bord administrateur.</p>
+<dl class="infos">
+<div><dt>Contexte</dt><dd>SAE du BUT Informatique</dd></div>
+<div><dt>Période</dt><dd>2025</dd></div>
+<div><dt>Technos</dt><dd>PHP, MySQL, Bootstrap, phpMyAdmin</dd></div>
+</dl>
+<div class="recit">
+<p>L'application intègre une gestion des rôles avec différents niveaux de permissions, ainsi que la gestion des documents déposés par les utilisateurs, avec export des données au format PDF.</p>
+</div>
+<img class="photo" src="images/AccueilWemember.png" alt="Page d'accueil de Wemember" width="1905" height="912" loading="lazy">
+<h3>Points clés</h3>
+<ul class="faits">
+<li>Authentification sécurisée et gestion des rôles</li>
+<li>Tableau de bord administrateur</li>
+<li>Gestion des documents et export PDF</li>
+<li>Interface responsive</li>
+</ul>
+</div>
+</dialog>
+<dialog class="fiche" id="watchd" aria-labelledby="t-watchd">
+<nav class="fiche-nav" aria-label="Navigation du projet">
+<a class="etiquette" href="#projets">Fermer</a>
+<a class="etiquette" href="#gestionprojet">Projet suivant : GestionProjet-IUT</a>
+</nav>
+<div class="fiche-scene" aria-hidden="true"></div>
+<div class="fiche-corps">
+<h2 id="t-watchd">Watchd</h2>
+<p class="chapo">Une application web personnelle pour gérer sa collection de films et de séries, branchée sur l'API TMDB.</p>
+<dl class="infos">
+<div><dt>Contexte</dt><dd>Projet personnel</dd></div>
+<div><dt>Période</dt><dd>Septembre 2026</dd></div>
+<div><dt>Technos</dt><dd>PHP, SQLite, PDO, API TMDB, HTML / CSS, JavaScript, Cloudflare</dd></div>
+</dl>
+<div class="recit">
+<p>On recherche un titre via l'API TMDB (recherche en direct, tendances) et on l'ajoute à sa collection, puis on le marque « à voir », « en cours » ou « vu », avec un suivi par saison pour les séries.</p>
+<p>On peut noter ce qu'on a vu sur 10 et laisser un commentaire. Les films d'une même saga sont regroupés, avec une fiche détaillée (bande-annonce YouTube) et une interface « cinéma » responsive, sur mobile comme sur PC.</p>
+</div>
+<img class="photo" src="images/Watchd.jpg" alt="Collection Watchd : grille d'affiches avec recherche et filtres" width="800" height="600" loading="lazy">
+<h3>Points clés</h3>
+<ul class="faits">
+<li>Recherche en direct et tendances via l'API TMDB</li>
+<li>Statuts « à voir », « en cours », « vu » et suivi par saison</li>
+<li>Notes sur 10 et commentaires</li>
+<li>Regroupement des sagas et fiches détaillées</li>
+<li>CSS écrit à la main, responsive</li>
+</ul>
+</div>
+</dialog>
+<dialog class="fiche" id="gestionprojet" aria-labelledby="t-gestionprojet">
+<nav class="fiche-nav" aria-label="Navigation du projet">
+<a class="etiquette" href="#projets">Fermer</a>
+<a class="etiquette" href="#api-itop">Projet suivant : API iTop</a>
+</nav>
+<div class="fiche-scene" aria-hidden="true"></div>
+<div class="fiche-corps">
+<h2 id="t-gestionprojet">GestionProjet-IUT</h2>
+<p class="chapo">Un outil web de suivi de projet agile (Scrum) pour des équipes étudiantes : heures de travail, sprints synchronisés depuis GitHub, burndown chart et diagramme de Gantt.</p>
+<dl class="infos">
+<div><dt>Contexte</dt><dd>Projet personnel</dd></div>
+<div><dt>Période</dt><dd>Août à octobre 2026</dd></div>
+<div><dt>Technos</dt><dd>Python, FastAPI, SQLAlchemy, MySQL, React 19, TypeScript, Vite, Docker, GitHub Actions</dd></div>
+</dl>
+<div class="recit">
+<p>Les membres saisissent leurs heures de travail par catégorie, synchronisent les issues et les sprints depuis GitHub, et suivent l'avancement avec un dashboard, un burndown chart et un diagramme de Gantt.</p>
+<p>L'outil génère aussi les comptes-rendus des cérémonies Scrum (daily, planification, review, rétrospective) en Word, et des exports Excel des heures.</p>
+</div>
+<img class="photo" src="images/GestionProjetDashboard.png" alt="Dashboard de GestionProjet-IUT : heures par contributeur, par user story et par catégorie" width="1440" height="900" loading="lazy">
+<img class="photo" src="images/GestionProjetSprints.png" alt="Page Sprints de GestionProjet-IUT : planning et burndown chart" width="1440" height="900" loading="lazy">
+<h3>Points clés</h3>
+<ul class="faits">
+<li>Saisie des heures par catégorie, dashboard et exports Excel</li>
+<li>Synchronisation des issues et des sprints depuis GitHub</li>
+<li>Burndown chart et diagramme de Gantt</li>
+<li>Comptes-rendus de cérémonies Scrum générés en Word</li>
+<li>Authentification par Cloudflare Access (JWT)</li>
+<li>Docker Compose, CI/CD GitHub Actions, tests pytest</li>
+<li>Déployé sur un Raspberry Pi via Cloudflare Tunnel</li>
+</ul>
+</div>
+</dialog>
 </body>
 </html>
