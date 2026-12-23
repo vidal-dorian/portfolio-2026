@@ -1,0 +1,41 @@
+/* Salle de projection : variables générées depuis tokens.json, le fichier source du design system. */
+@font-face{font-family:"Hanken Grotesk";src:url("fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+:root{
+  color-scheme:dark;
+  --bg:#050607;
+  --band:#010101;
+  --ink:#f4f5f3;
+  --dim:#a9adac;
+  --line:#ffffff66;
+  --tick:#ffffff80;
+  --mark:#d8ff3e;
+  --on-mark:#0b0d06;
+  --veil:#000000d9;
+  --font-sans:"Hanken Grotesk", system-ui, sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, monospace;
+  --space-10:10px;
+  --space-12:12px;
+  --space-18:18px;
+  --space-26:26px;
+  --space-28:28px;
+  --space-40:40px;
+  --space-48:48px;
+  --control:46px;
+  --ruler-step:76px;
+  --gutter-max:64px;
+  --radius-none:0px;
+  --radius-control:23px;
+  /* Réglages du moteur 3D, lus au montage de la galerie */
+  --scene-tilt:0.66;
+  --scene-bend:0.42;
+  --scene-band:0.17;
+  --scene-wall-light:0.5;
+  --scene-grid:0.13;
+  --scene-marks:0.75;
+  --scene-pointer:1;
+  --scene-hold:0.18;
+  --scene-damping:6.5;
+  --scene-length:130;
+}
